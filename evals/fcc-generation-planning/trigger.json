@@ -1,0 +1,25 @@
+{
+  "should": [
+    "Turn the directing notes for shot 14 into a generation spec we can lock: beats with times, who looks where, camera, risk.",
+    "This handoff between two characters keeps failing in one clip. Should we split it, use an end frame, or just retry?",
+    "Estimate what generating scene 5 will cost with retries, and tell me if it fits the delegation budget.",
+    "Three attempts on the same shot and she still looks into the lens. What do we change before spending again?",
+    "Which operation should we use for the rooftop shot: keyframe to video, both keys, or reference-guided?",
+    "Review this generated clip against its spec and decide: accept, retry, repair in post, or re-plan.",
+    "The capability card says this model doubles people when there are four in frame. How should that change the plan for the dinner scene?",
+    "Is the spec ready to go to the gate? Run the dry check and tell me what blocks it.",
+    "Plan the vertical slice for the new location before we commit the segment budget.",
+    "The clip is fine but the exposure is darker than the neighbouring shot; regenerate?"
+  ],
+  "should_not": [
+    "Build and lock the identity reference pack for the lead character with angle-matched images.",
+    "Qualify the new video model on our five standard test shots and write the capability card.",
+    "Decide whether the scene should be played as one long take or cut in coverage.",
+    "Track who holds the letter in every shot of the scene and which hand.",
+    "Give the owner an independent verdict on the whole scene packet.",
+    "Set the season budget and the production schedule for the next three episodes.",
+    "Choose the lens and camera height for the kneeling man's close-up.",
+    "Write a Python function that parses ffprobe JSON output.",
+    "Cut the sequence and decide where the reaction shot goes."
+  ]
+}

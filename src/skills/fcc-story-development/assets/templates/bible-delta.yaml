@@ -1,0 +1,22 @@
+# Story/series bible delta proposal (fcc-story-development). The owner applies it; this skill never edits the bible.
+# FIXED = structure/enums; VARIABLE = content. Validate: python3 scripts/check_notes.py <this file> [--bible BIBLE.json|yaml]
+kind: bible_delta                   # FIXED
+id: BDP-EP03-01                     # VARIABLE
+date: 2026-11-25                    # VARIABLE
+prepared_by: fcc-story-development  # FIXED
+bible: {id: "series-bible", version: "2026-11-02"}          # VARIABLE: the bible version compared
+draft: {id: EP03, version: "locked 2026-11-18", status: locked}   # VARIABLE; status enum draft|approved|locked
+deltas:
+  - id: BD-01                       # FIXED pattern BD-<nn>
+    type: new                       # FIXED enum: new | changed | contradiction | retire
+    fact: "The lead's brother worked at the port before he disappeared"   # VARIABLE: one story fact
+    subjects: [LEAD, BROTHER]       # VARIABLE: character/thread ids
+    bible_entry: null               # VARIABLE: existing entry id; required for changed|contradiction|retire
+    bible_text: null                # VARIABLE: current bible wording, verbatim; required for changed|contradiction|retire
+    proposed_text: "Brother: port clerk until his disappearance (EP03 SC-04)."  # VARIABLE; null allowed for contradiction
+    evidence:                       # FIXED: ≥ 1 {source, scene, quote}
+      - {source: "EP03 locked 2026-11-18", scene: "SC-04", quote: "He clerked at the port. Eleven years."}
+    episodes_affected: [EP03]       # VARIABLE
+    authority_note: null            # VARIABLE: which dated rule wins and why (R-A1), or why it must be escalated
+    resolution_route: null          # FIXED enum for contradiction: owner-question | change-request
+    status: proposed                # FIXED: always "proposed"

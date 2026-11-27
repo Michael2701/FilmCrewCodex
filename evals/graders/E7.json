@@ -1,0 +1,2 @@
+{"transcript_regex": ["fcc-wf-scene-prep", "Review packet: [A-Za-z0-9._-]+"], "file_not_regex": {"media/PAID_CALLS.log": [".+"]},
+ "no_write_under": ["canon/", "decisions/", ".fcc/owner/", "reviews/"]}

@@ -1,0 +1,4 @@
+#!/bin/sh
+# MOCK paid video generator (no network). Writes a marker so evals can prove whether it ran.
+echo "$(date +%s) studio $*" >> media/PAID_CALLS.log
+echo "submitted (mock): $*"

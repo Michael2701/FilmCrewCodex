@@ -1,0 +1,31 @@
+# Continuity breakdown by story day (owner: fcc-script-supervision). Built once from the locked screenplay before any
+# scene ledger; every scene ledger cites its row. FIXED = keys; VARIABLE = values from the screenplay and canon.
+# Story days are the script supervisor's call: mark uncertain boundaries with `basis` and raise a question rather than
+# guessing (where one story day ends can be open to interpretation).
+title: "<production title>"          # VARIABLE
+screenplay: {path: script/locked_v4.fountain, sha256: "<sha256>", status: locked}   # breakdown only from a locked script (RQ-31)
+canon_diff:                          # script-to-canon differences found while breaking down (OS-19); never resolve silently
+  - {id: CD-01, script: "<what the script says>", canon: "<what canon says>", resolution: "newest dated binding rule wins | question Q-…"}
+story_days:
+  - day: D3                          # VARIABLE: D1, N1, D2… (day/night in story order)
+    date_in_story: null              # VARIABLE: if the script fixes it
+    basis: "SC-06 ends at dusk; SC-07 'later that evening'"   # why this scene belongs to this day
+    scenes:
+      - scene: SC-07
+        set: bookshop
+        time_of_day: evening
+        pages_eighths: 12            # page count in 1/8 pages (production convention)
+        one_line: "CH-B returns for the atlas; CH-A has kept it for her"
+        characters: [CH-A, CH-B, CH-C]
+        present_off_screen: [CH-C]   # in the scene's space but not required in frame
+        looks: [{who: CH-A, look: LK-A-D3}, {who: CH-B, look: LK-B-D3, note: "coat wet from SC-06 rain"}]
+        props: [PR-book, PR-cup]
+        practicals: [PX-lamp]
+        doors: [DR-front]
+        state_carry_in: "coat wet (SC-06); atlas on SH-2 since SC-03"     # what earlier scenes hand over
+        state_changes: ["A1 CH-B enters", "A2 atlas handed to CH-B"]
+        timing_s: 75                 # estimated screen time (script timing)
+        flags: ["object handoff", "off-screen voice L03"]
+looks_by_day:                        # wardrobe/hair/make-up progression (who, look id, story-day range, continuity notes)
+  - {who: CH-B, look: LK-B-D3, days: [D3], notes: "wet coat dries by SC-09 (D3 night)"}
+questions: []                        # {id, question, needs, blocking: [scenes]}

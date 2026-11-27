@@ -1,0 +1,40 @@
+# Attempt log / review entry — one entry per paid attempt of a unit (owner: fcc-generation-planning)
+# Append-only working record in the plans area (e.g. prep/<scene>/attempts/<unit>.yaml). The instrument's job ledger
+# and analytics stay authoritative for spend and results: store their ids, never copy their numbers from memory.
+# FIXED = keys and vocabularies; VARIABLE = values. Observation and hypothesis are separate fields on purpose.
+unit: SC-07/S03                     # VARIABLE
+attempts:
+  - attempt: 1                      # VARIABLE: 1-based; the gate counts paid attempts (G-RETRY)
+    date: "2026-11-25"
+    spec: {path: prep/SC-07/gen/S03_v1.yaml, version: 1, sha256: "<sha256 of the spec file>"}
+    lock: state/locks/SC-07__S03.json            # the lock the gate checked (G-REF-FRAME)
+    gate: {check: "fcc check generation.video.submit SC-07/S03 --estimate 25", result: "ALLOW", log: state/gates.jsonl}
+    changed_variable: null          # attempt 1: none. Later attempts: exactly one named variable (or a method change)
+    hypothesis: null                # why the changed variable should fix the previous failure (written BEFORE the call)
+    estimate: 25                    # VARIABLE: reserved by the gate
+    actual: null                    # VARIABLE: from analytics.spend / the instrument ledger after the call
+    job_id: "<instrument job id>"
+    output: {path: "<clip path>", sha256: "<sha256>", asset_id: "<draft asset id>"}
+    review:                         # whole frame, whole used interval, against the spec's acceptance list
+      used_interval_s: [0.5, 4.0]
+      observations:                 # what is seen, with times; no causes here
+        - "3.1 s: CH-B's hands close on the atlas before CH-A's arms are extended"
+        - "4.2 s: CH-B's look lands camera-side of CH-A"
+      acceptance: {AC1: pass, AC2: pass, AC3: fail, AC4: pass, AC5: unknown}   # pass | fail | unknown per criterion
+      findings:                     # fcc-findings lines with check ids
+        - "F1 | SC-07/S03 B4 | gaze lands ~10° camera-side of CH-A at 4.2 s | spec beat B4 gaze_target CH-A (CK-18.M1)"
+      verdict: FAIL                 # PASS | FAIL | UNKNOWN — a review PASS is not owner acceptance
+    failure_class: behaviour-miss   # FIXED vocabulary (generation_spec $defs.failure_class)
+    origin: performance             # FIXED vocabulary: fcc-correction-loop defect origins
+    diagnosis: "spec names the target; camera spec puts CH-A 35° off axis; first occurrence → behaviour-miss, not yet model-limitation"
+    decision: change-variable       # accept | retry | change-variable | split | re-cover | insert | composite |
+                                    # route-post | route-upstream | escalate
+    next_change: "B4 mechanics: 'eyes lift to CH-A's face, then chin'; nothing else changes"
+    waste_class: null               # if rejected: superseded-upstream | rejected-before-lock | planning-defect |
+                                    # model-limitation | stochastic | editorial (fcc-production-economics)
+    accepted_by: null               # owner | director | null — an agent pick is never 'accepted' (RQ-21)
+summary:                            # VARIABLE: updated after each attempt
+  attempts: 1
+  spent: null                       # from the instrument, not from estimates
+  status: needs-correction          # production-state unit status
+  cost_per_accepted: null

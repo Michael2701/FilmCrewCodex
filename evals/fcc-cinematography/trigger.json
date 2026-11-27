@@ -1,0 +1,26 @@
+{
+  "should": [
+    "Design the coverage for the confession scene: which shots, what sizes, lenses and camera heights.",
+    "This high angle on the kneeling man feels wrong to me. What should the camera do instead?",
+    "Which lens and distance for her close-up if I still want to see the harbour behind her?",
+    "Write the camera spec for shot 3, and be explicit about whose eye level we're at.",
+    "Plan the lighting for a night scene lit only by an oil lamp and keep it consistent on the reverse.",
+    "Should this shot push in or stay locked off? I want the move to mean something.",
+    "At the end of the walk-in the actor's head gets cut off at the top of frame. How do we fix it?",
+    "What look intent should we hand the colourist for the flashback scenes?",
+    "Turn the director's notes for scene 9 into a camera requirement for every shot.",
+    "The kid's single and the father's single don't feel like the same conversation. Can you rework the framing?"
+  ],
+  "should_not": [
+    "Run the collision checks on this blocking, including the door swings, before we generate anything.",
+    "Measure whether the mannequin heights and seated eye heights in the scene match canon.",
+    "Write the beats for scene 12 and what each character wants in it.",
+    "Give the cabin set its exact dimensions, door hinges and furniture positions.",
+    "Do the final grade on reel two and export the show LUT.",
+    "Track who holds the cup and which hand it's in across shots 3 to 7.",
+    "Pick the cut point between the two singles so the reaction lands.",
+    "Package the reference images and write the video-model prompt for shot 7.",
+    "Recommend a mirrorless camera I should buy for vlogging.",
+    "Fix the off-by-one error in our frame-number parser."
+  ]
+}

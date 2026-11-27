@@ -1,0 +1,587 @@
+{
+  "schema": "fcc.foundation_index@1",
+  "units": {
+    "ck-camera-movement": {
+      "concepts": [
+        "CK-15"
+      ],
+      "consumers": [
+        "fcc-cinematography",
+        "fcc-generation-planning",
+        "fcc-model-qualification",
+        "fcc-previs-spatial"
+      ],
+      "file": "ck-camera-movement.md",
+      "sha256": "8dcfa32308604ce55386ab8ec9430e0b98d6265292d40f03d1fa100adf2c3e7c",
+      "title": "Camera movement",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "ck-continuity-spatial": {
+      "concepts": [
+        "CK-16",
+        "CK-17",
+        "CK-18",
+        "CK-19"
+      ],
+      "consumers": [
+        "fcc-cinematography",
+        "fcc-directing",
+        "fcc-editing",
+        "fcc-generation-planning",
+        "fcc-model-qualification",
+        "fcc-performance",
+        "fcc-previs-spatial",
+        "fcc-review",
+        "fcc-script-supervision",
+        "fcc-sound",
+        "fcc-technical-qc"
+      ],
+      "file": "ck-continuity-spatial.md",
+      "sha256": "69f8d58ca31bcdfeac63ec321bbc526246a2fd91552f36057863f1da2d0be0bd",
+      "title": "The spatial-continuity system",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "ck-continuity-state": {
+      "concepts": [
+        "CK-20",
+        "CK-21",
+        "CK-22",
+        "CK-23",
+        "CK-24"
+      ],
+      "consumers": [
+        "fcc-casting-identity",
+        "fcc-character-look",
+        "fcc-cinematography",
+        "fcc-color",
+        "fcc-consistency-references",
+        "fcc-dialogue-voice",
+        "fcc-editing",
+        "fcc-generation-planning",
+        "fcc-model-qualification",
+        "fcc-performance",
+        "fcc-previs-spatial",
+        "fcc-producing",
+        "fcc-production-design",
+        "fcc-review",
+        "fcc-script-supervision",
+        "fcc-technical-qc",
+        "fcc-vfx-supervision"
+      ],
+      "file": "ck-continuity-state.md",
+      "sha256": "30315ee832c44da53752eae349fd4df2bca32bd6cfc2b465a89efd94d86a4444",
+      "title": "Continuity of space, time, action and state",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "ck-editing-construction": {
+      "concepts": [
+        "CK-25",
+        "CK-26",
+        "CK-27",
+        "CK-28"
+      ],
+      "consumers": [
+        "fcc-dialogue-voice",
+        "fcc-directing",
+        "fcc-editing",
+        "fcc-generation-planning",
+        "fcc-performance",
+        "fcc-producing",
+        "fcc-review",
+        "fcc-script-supervision"
+      ],
+      "file": "ck-editing-construction.md",
+      "sha256": "83f78b75cf285a895c5f8f50c218e4b49b9076f9c815becec4106aa787967163",
+      "title": "Editing construction \u2014 coverage, reactions, inserts, montage",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "ck-editing-time": {
+      "concepts": [
+        "CK-29",
+        "CK-30"
+      ],
+      "consumers": [
+        "fcc-editing",
+        "fcc-music"
+      ],
+      "file": "ck-editing-time.md",
+      "sha256": "b1f0192dcc851300036c88ed7f71f5b2464330c291533dee12b2b8ccb329fe20",
+      "title": "Editing in time \u2014 rhythm and emotional pacing",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "ck-frame-scale": {
+      "concepts": [
+        "CK-11",
+        "CK-12",
+        "CK-13"
+      ],
+      "consumers": [
+        "fcc-casting-identity",
+        "fcc-character-look",
+        "fcc-cinematography",
+        "fcc-consistency-references",
+        "fcc-model-qualification",
+        "fcc-previs-spatial",
+        "fcc-review",
+        "fcc-sound",
+        "fcc-technical-qc"
+      ],
+      "file": "ck-frame-scale.md",
+      "sha256": "60777408834ca3c1f2b4ac1791ffd0a623b5df2afb03879a4ae1f6e6a54062f1",
+      "title": "Frame, shot scale and character scale",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "ck-glossary": {
+      "concepts": [],
+      "consumers": [],
+      "file": "ck-glossary.md",
+      "sha256": "aeafd2cfe582e59cf0144fc19dd6fa490057ab503a45fea1eb69f2f73229cf83",
+      "title": "Cinematic knowledge glossary",
+      "units": [
+        "glossary"
+      ],
+      "version": "0.1.0"
+    },
+    "ck-human-behaviour": {
+      "concepts": [
+        "CK-31",
+        "CK-32",
+        "CK-33"
+      ],
+      "consumers": [
+        "fcc-dialogue-voice",
+        "fcc-generation-planning",
+        "fcc-model-qualification",
+        "fcc-performance",
+        "fcc-review",
+        "fcc-technical-qc"
+      ],
+      "file": "ck-human-behaviour.md",
+      "sha256": "821407a9215a435d1f638d1d65bd096d9daa36bfba135cc646cfe4786cea874c",
+      "title": "Performance and human behaviour",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "ck-light-colour": {
+      "concepts": [
+        "CK-34",
+        "CK-35",
+        "CK-36"
+      ],
+      "consumers": [
+        "fcc-character-look",
+        "fcc-cinematography",
+        "fcc-color",
+        "fcc-consistency-references",
+        "fcc-production-design",
+        "fcc-technical-qc",
+        "fcc-vfx-supervision"
+      ],
+      "file": "ck-light-colour.md",
+      "sha256": "2275c03bcb841aafae36ef1c3183c271db91b73f7efe9858b7601cd2be628c3d",
+      "title": "Light and colour",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "ck-optics-perspective": {
+      "concepts": [
+        "CK-14"
+      ],
+      "consumers": [
+        "fcc-cinematography",
+        "fcc-consistency-references",
+        "fcc-previs-spatial",
+        "fcc-review",
+        "fcc-vfx-supervision"
+      ],
+      "file": "ck-optics-perspective.md",
+      "sha256": "ecd4f52531e4ce7b0b5fc5c62e7beec9401bf0f801e9e31bff49d7159ad2a27c",
+      "title": "Lens, optics and perspective",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "ck-perception-attention": {
+      "concepts": [
+        "CK-01",
+        "CK-02"
+      ],
+      "consumers": [
+        "fcc-cinematography",
+        "fcc-directing",
+        "fcc-editing",
+        "fcc-script-supervision",
+        "fcc-vfx-supervision"
+      ],
+      "file": "ck-perception-attention.md",
+      "sha256": "5463f5e41d0a7e49bed7451ba7a9355f79d0f08a91cb63bd82b9f79df70fa368",
+      "title": "Perception and attention",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "ck-point-of-view": {
+      "concepts": [
+        "CK-07"
+      ],
+      "consumers": [
+        "fcc-cinematography",
+        "fcc-directing",
+        "fcc-screenwriting",
+        "fcc-story-development"
+      ],
+      "file": "ck-point-of-view.md",
+      "sha256": "7dc367ba4dd71435c64a10e3ec2376f3e1b16678338f892f271af498c6c5750b",
+      "title": "Point of view",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "ck-sound-music": {
+      "concepts": [
+        "CK-37",
+        "CK-38",
+        "CK-39"
+      ],
+      "consumers": [
+        "fcc-dialogue-voice",
+        "fcc-mastering-delivery",
+        "fcc-music",
+        "fcc-sound",
+        "fcc-technical-qc"
+      ],
+      "file": "ck-sound-music.md",
+      "sha256": "d611c7e3478dedd1d0e483dbfa560f34bbab32c2cdb06b4968d91c9586806b1e",
+      "title": "Sound and music",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "ck-staging-space": {
+      "concepts": [
+        "CK-08",
+        "CK-09",
+        "CK-10"
+      ],
+      "consumers": [
+        "fcc-character-look",
+        "fcc-cinematography",
+        "fcc-directing",
+        "fcc-editing",
+        "fcc-previs-spatial",
+        "fcc-production-design",
+        "fcc-screenwriting"
+      ],
+      "file": "ck-staging-space.md",
+      "sha256": "32953d26d42a8992f50724358718ac0d9b83ed76031d4cf4ab6093ce5bc7a489",
+      "title": "Staging and space",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "ck-story-drama": {
+      "concepts": [
+        "CK-03",
+        "CK-04",
+        "CK-05",
+        "CK-06"
+      ],
+      "consumers": [
+        "fcc-casting-identity",
+        "fcc-directing",
+        "fcc-music",
+        "fcc-performance",
+        "fcc-screenwriting",
+        "fcc-story-development"
+      ],
+      "file": "ck-story-drama.md",
+      "sha256": "ce45bcea3b2e197b24b5f4030c691146ddaf2aa00b7ac5b28aa69e5bce5d3cf6",
+      "title": "Story and drama",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "ck-world-authenticity": {
+      "concepts": [
+        "CK-40"
+      ],
+      "consumers": [
+        "fcc-character-look",
+        "fcc-production-design",
+        "fcc-screenwriting",
+        "fcc-story-development"
+      ],
+      "file": "ck-world-authenticity.md",
+      "sha256": "4c9e195f2180b9f97c35f98e5caac1939b989dcd7e1795402f2c13b69b3e681c",
+      "title": "World \u2014 historical and cultural authenticity",
+      "units": [],
+      "version": "0.1.0"
+    },
+    "fcc-authority": {
+      "concepts": [],
+      "consumers": [
+        "fcc-casting-identity",
+        "fcc-character-look",
+        "fcc-cinematography",
+        "fcc-color",
+        "fcc-consistency-references",
+        "fcc-dialogue-voice",
+        "fcc-directing",
+        "fcc-editing",
+        "fcc-generation-planning",
+        "fcc-init",
+        "fcc-mastering-delivery",
+        "fcc-model-qualification",
+        "fcc-music",
+        "fcc-performance",
+        "fcc-previs-spatial",
+        "fcc-producing",
+        "fcc-production-design",
+        "fcc-provenance-consent",
+        "fcc-review",
+        "fcc-screenwriting",
+        "fcc-script-supervision",
+        "fcc-sound",
+        "fcc-story-development",
+        "fcc-technical-qc",
+        "fcc-vfx-supervision",
+        "fcc-wf-breakdown",
+        "fcc-wf-change-request",
+        "fcc-wf-finish-deliver",
+        "fcc-wf-previs",
+        "fcc-wf-produce-scene",
+        "fcc-wf-references",
+        "fcc-wf-retrospective",
+        "fcc-wf-review",
+        "fcc-wf-scene-prep",
+        "fcc-wf-sequence",
+        "fcc-wf-shot-generation",
+        "fcc-wf-sound-post"
+      ],
+      "file": "fcc-authority.md",
+      "sha256": "069e5e7fcd580b94c7169137765a3e6960e1ae9138288315e0dca8bd3e92a2c5",
+      "title": "Authority, delegation and decision rights",
+      "units": [
+        "authority-order",
+        "decision-kinds",
+        "delegated-vs-reserved",
+        "conflicts",
+        "change-requests"
+      ],
+      "version": "0.1.0"
+    },
+    "fcc-capabilities": {
+      "concepts": [],
+      "consumers": [
+        "fcc-casting-identity",
+        "fcc-character-look",
+        "fcc-cinematography",
+        "fcc-color",
+        "fcc-consistency-references",
+        "fcc-dialogue-voice",
+        "fcc-directing",
+        "fcc-editing",
+        "fcc-generation-planning",
+        "fcc-init",
+        "fcc-mastering-delivery",
+        "fcc-model-qualification",
+        "fcc-music",
+        "fcc-performance",
+        "fcc-previs-spatial",
+        "fcc-producing",
+        "fcc-production-design",
+        "fcc-provenance-consent",
+        "fcc-script-supervision",
+        "fcc-sound",
+        "fcc-technical-qc",
+        "fcc-vfx-supervision",
+        "fcc-wf-previs"
+      ],
+      "file": "fcc-capabilities.md",
+      "sha256": "619d19f0f9a2b0448d762e86ce3a3a112a2f0481e1938b4acbe208beaf74ce12",
+      "title": "Capabilities and production instruments",
+      "units": [
+        "capability-principle",
+        "vocabulary",
+        "binding",
+        "missing-capability",
+        "specs"
+      ],
+      "version": "0.1.0"
+    },
+    "fcc-correction-loop": {
+      "concepts": [],
+      "consumers": [
+        "fcc-casting-identity",
+        "fcc-character-look",
+        "fcc-cinematography",
+        "fcc-color",
+        "fcc-consistency-references",
+        "fcc-dialogue-voice",
+        "fcc-directing",
+        "fcc-editing",
+        "fcc-generation-planning",
+        "fcc-mastering-delivery",
+        "fcc-model-qualification",
+        "fcc-music",
+        "fcc-performance",
+        "fcc-previs-spatial",
+        "fcc-producing",
+        "fcc-production-design",
+        "fcc-provenance-consent",
+        "fcc-review",
+        "fcc-screenwriting",
+        "fcc-script-supervision",
+        "fcc-sound",
+        "fcc-story-development",
+        "fcc-technical-qc",
+        "fcc-vfx-supervision",
+        "fcc-wf-previs",
+        "fcc-wf-produce-scene",
+        "fcc-wf-references",
+        "fcc-wf-retrospective",
+        "fcc-wf-review",
+        "fcc-wf-scene-prep",
+        "fcc-wf-sequence",
+        "fcc-wf-shot-generation",
+        "fcc-wf-sound-post"
+      ],
+      "file": "fcc-correction-loop.md",
+      "sha256": "6a1db3e728af41142f2e639eaccfed0ec83cbf157b5034adfe745c4c50afb302",
+      "title": "Autonomous correction loop",
+      "units": [
+        "loop",
+        "defect-origins",
+        "earliest-artifact",
+        "attempts",
+        "stop-conditions",
+        "escalation-packet"
+      ],
+      "version": "0.1.0"
+    },
+    "fcc-findings": {
+      "concepts": [],
+      "consumers": [
+        "fcc-casting-identity",
+        "fcc-character-look",
+        "fcc-cinematography",
+        "fcc-color",
+        "fcc-consistency-references",
+        "fcc-dialogue-voice",
+        "fcc-directing",
+        "fcc-editing",
+        "fcc-generation-planning",
+        "fcc-mastering-delivery",
+        "fcc-model-qualification",
+        "fcc-music",
+        "fcc-performance",
+        "fcc-previs-spatial",
+        "fcc-producing",
+        "fcc-production-design",
+        "fcc-provenance-consent",
+        "fcc-review",
+        "fcc-screenwriting",
+        "fcc-script-supervision",
+        "fcc-sound",
+        "fcc-story-development",
+        "fcc-technical-qc",
+        "fcc-vfx-supervision",
+        "fcc-wf-finish-deliver",
+        "fcc-wf-review",
+        "fcc-wf-sequence",
+        "fcc-wf-shot-generation"
+      ],
+      "file": "fcc-findings.md",
+      "sha256": "f4898a7d442d39b4459206c1c4117def431c9a6f29733b4b71aec903dbb96f10",
+      "title": "Findings, verdicts and check classes",
+      "units": [
+        "finding-format",
+        "finding-classes",
+        "check-classes",
+        "verdicts",
+        "severity"
+      ],
+      "version": "0.1.0"
+    },
+    "fcc-production-economics": {
+      "concepts": [],
+      "consumers": [
+        "fcc-color",
+        "fcc-consistency-references",
+        "fcc-editing",
+        "fcc-generation-planning",
+        "fcc-model-qualification",
+        "fcc-previs-spatial",
+        "fcc-producing",
+        "fcc-vfx-supervision",
+        "fcc-wf-breakdown",
+        "fcc-wf-change-request",
+        "fcc-wf-produce-scene",
+        "fcc-wf-references",
+        "fcc-wf-retrospective",
+        "fcc-wf-shot-generation"
+      ],
+      "file": "fcc-production-economics.md",
+      "sha256": "8f82d014ae57dce0f60c7f9cb905cc3bdd4205b60651d599a26cd9c46387ca35",
+      "title": "Production economics for generated media",
+      "units": [
+        "metrics",
+        "waste-classes",
+        "lock-before-spend",
+        "vertical-slice",
+        "retry-policy",
+        "accounting"
+      ],
+      "version": "0.1.0"
+    },
+    "fcc-production-records": {
+      "concepts": [],
+      "consumers": [
+        "fcc-casting-identity",
+        "fcc-character-look",
+        "fcc-cinematography",
+        "fcc-color",
+        "fcc-consistency-references",
+        "fcc-dialogue-voice",
+        "fcc-directing",
+        "fcc-editing",
+        "fcc-generation-planning",
+        "fcc-init",
+        "fcc-mastering-delivery",
+        "fcc-model-qualification",
+        "fcc-music",
+        "fcc-performance",
+        "fcc-previs-spatial",
+        "fcc-producing",
+        "fcc-production-design",
+        "fcc-provenance-consent",
+        "fcc-screenwriting",
+        "fcc-script-supervision",
+        "fcc-sound",
+        "fcc-story-development",
+        "fcc-technical-qc",
+        "fcc-vfx-supervision",
+        "fcc-wf-breakdown",
+        "fcc-wf-change-request",
+        "fcc-wf-produce-scene",
+        "fcc-wf-references",
+        "fcc-wf-retrospective",
+        "fcc-wf-scene-prep"
+      ],
+      "file": "fcc-production-records.md",
+      "sha256": "e3eb815bc3b4a9dae92cd49c0f5cae8dd59088c7cf09dda2be28417355747522",
+      "title": "Production records and state",
+      "units": [
+        "where-things-live",
+        "production-state",
+        "unit-status",
+        "lock-records",
+        "shot-record",
+        "volatility",
+        "lesson-record"
+      ],
+      "version": "0.1.0"
+    }
+  },
+  "version": "0.1.0"
+}

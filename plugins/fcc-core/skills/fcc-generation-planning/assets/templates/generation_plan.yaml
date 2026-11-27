@@ -1,0 +1,37 @@
+# Scene generation plan — the spend plan for one scene (owner: fcc-generation-planning; budget figures come from the
+# signed delegation, never from this file). FIXED = keys/vocabularies; VARIABLE = values.
+scene: SC-07                         # VARIABLE
+delegation: DLG-2026-11-25-01        # VARIABLE: the signed delegation id this plan works inside (never created here)
+budget: {unit: credits, authorized: 400, reserved_so_far: 0}   # VARIABLE: copied from the delegation; analytics is authoritative
+retry_limit: 3                       # VARIABLE: delegation retry_limit (attempts per unit and operation)
+vertical_slice:                      # one representative hard unit taken to an accepted, cut-in shot first
+  unit: SC-07/S03
+  why: "hardest unit: two-person handoff with a look"
+  measured: {attempts: null, cost_per_accepted: null, failure_origins: []}   # filled after the slice
+lock_sequence:                       # gate order; a unit enters 'generating' only when every row before it is done
+  - {step: directing-locked, evidence: "approved directing brief id"}
+  - {step: geometry-validated, evidence: "blocking.validate + camera.verify reports, PASS"}
+  - {step: ledger-verified, evidence: "check_ledger.py PASS"}
+  - {step: animatic-reviewed, evidence: "sequence review of the animatic (E-checks)"}
+  - {step: references-locked, evidence: "reference pack approval/lock ids"}
+  - {step: start-frames-approved, evidence: "signed approval or delegated lock with hashes"}
+  - {step: specs-checked, evidence: "check_generation_spec.py PASS per unit + independent review when required"}
+  - {step: gate-dry-run, evidence: "fcc check <capability> <unit> --estimate N: ALLOW"}
+units:                               # VARIABLE: one row per generated unit, in generation order
+  - {unit: SC-07/S01, operation: video.from-key, route: single, risk: medium, duration_s: 4.0, estimate: 20, attempts_planned: 2,
+     spec: prep/SC-07/gen/S01_v1.yaml, status: planned}
+  - {unit: SC-07/S02, operation: video.from-key, route: single, risk: low, duration_s: 5.0, estimate: 25, attempts_planned: 1,
+     spec: prep/SC-07/gen/S02_v1.yaml, status: planned}
+  - {unit: SC-07/S03, operation: video.from-key, route: single, risk: high, duration_s: 5.0, estimate: 25, attempts_planned: 3,
+     spec: prep/SC-07/gen/S03_v1.yaml, fallback: "split S03a/S03b", status: planned}
+totals: {planned: 140, contingency: 60, within_budget: true}   # planned + contingency <= authorized; else escalate first
+stop_rules:                          # fcc-correction-loop stop conditions, made concrete for this scene
+  - "a unit reaches retry_limit → method change (fallback) or escalate; never a further plain retry"
+  - "the same failure class twice with a correct spec → model-limitation → method change"
+  - "an upstream change → dependent units to needs-recheck; their paid work is listed with its cost in the change request"
+metrics:                             # filled from analytics.spend after generation (never from memory)
+  cost_per_accepted_shot: null
+  attempts_per_accepted: null
+  first_attempt_acceptance: null
+  waste_by_class: {superseded-upstream: null, rejected-before-lock: null, planning-defect: null, model-limitation: null,
+                   stochastic: null, editorial: null}

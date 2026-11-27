@@ -1,0 +1,26 @@
+{
+  "should": [
+    "Write a voice spec for the old fisherman so he sounds the same in every episode.",
+    "Her lips start moving a second after the line in shot 4 — fix the sync.",
+    "The generated clip came with its own voice; replace it with our recorded take without changing the words.",
+    "Check whether these twelve takes are still the same voice as the approved one from episode 1.",
+    "How long should the close-up be? Use the actress's recorded take for 'I saw him.'",
+    "Two lines in one clip: the first is in sync, the second is early. What do we do?",
+    "This line is drowned by the bench creak; plan a replacement that matches the room.",
+    "Can we use the lead's voice model to dub the festival cut into French?",
+    "Review lip-sync on the close-ups before the owner sees the cut.",
+    "The transcript of the take says 'I've seen him' but the script says 'I saw him'."
+  ],
+  "should_not": [
+    "Write the performance spec for how she listens while he talks.",
+    "Mix the scene so the street ambience sits under the dialogue.",
+    "Decide who the grandmother is: age, height, look and casting options.",
+    "Measure the printmaster's loudness against the distributor spec.",
+    "Spot the music for the courtroom verdict.",
+    "Record the consent agreement for the performer.",
+    "Change the line to 'I've seen him' — it sounds more natural.",
+    "Cut the reaction shot two frames earlier.",
+    "Transcribe this podcast episode to text.",
+    "Write a Python script that converts SRT subtitles to VTT."
+  ]
+}

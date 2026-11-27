@@ -1,0 +1,17 @@
+{
+  "schema": "fcc.qc_spec_lines@1",
+  "_comment": "Input to scripts/check_qc.py. Compiled by fcc-technical-qc from the deliverable spec owned by fcc-mastering-delivery. FIXED: keys and op vocabulary (eq, le, ge, lt, gt, range = target +/- tolerance, between = min..max, in = list). VARIABLE: values, units, methods, source ids. Example values are a streaming near-field printmaster (S-GAP-06/07) and timed text (S-GAP-16); replace with the real deliverable.",
+  "spec": {"id": "DS-STREAM-PM", "version": "OC-1-6", "date": "2024-10-29", "source": "S-GAP-06; S-GAP-07; S-GAP-16"},
+  "lines": [
+    {"id": "L01", "check_id": "TQC-V1", "metric": "video.frame_rate", "op": "eq", "value": "24000/1001", "unit": "fps", "source": "deliverable spec", "origin": "technical-execution"},
+    {"id": "L02", "check_id": "TQC-V2", "metric": "video.resolution", "op": "eq", "value": "3840x2160", "unit": "px", "source": "deliverable spec", "origin": "technical-execution"},
+    {"id": "L03", "check_id": "TQC-A1", "metric": "audio.loudness_dialogue_gated", "op": "range", "target": -27, "tolerance": 2, "unit": "LKFS", "method": "BS.1770-1 dialogue-gated", "source": "S-GAP-06", "origin": "sound", "fix": "adjust dialogue-gated loudness in the mix"},
+    {"id": "L04", "check_id": "TQC-A2", "metric": "audio.true_peak_max", "op": "le", "value": -2, "unit": "dBTP", "source": "S-GAP-06 (mix spec)", "severity": "note", "origin": "sound"},
+    {"id": "L05", "check_id": "TQC-A2", "metric": "audio.true_peak_max", "op": "le", "value": -1, "unit": "dBTP", "source": "S-GAP-07 (QC flag threshold)", "origin": "sound"},
+    {"id": "L06", "check_id": "TQC-A4", "metric": "audio.sample_rate", "op": "eq", "value": 48000, "unit": "Hz", "source": "S-GAP-06", "origin": "technical-execution"},
+    {"id": "L07", "check_id": "TQC-A5", "metric": "audio.render_vs_mix_max_diff", "op": "le", "value": 0, "unit": "samples", "source": "CK-38.D3", "origin": "technical-execution"},
+    {"id": "L08", "check_id": "TQC-C5", "metric": "captions.cps", "op": "le", "value": 20, "unit": "cps", "source": "S-GAP-16", "origin": "technical-execution", "fix": "re-edit or retime the event"},
+    {"id": "L09", "check_id": "TQC-C3", "metric": "captions.gap_frames", "op": "ge", "value": 2, "unit": "frames", "source": "S-GAP-16", "origin": "technical-execution"},
+    {"id": "L10", "check_id": "TQC-V3", "metric": "video.colour_primaries", "op": "in", "value": ["bt709"], "unit": "tag", "source": "S-PR2-42", "origin": "technical-execution"}
+  ]
+}

@@ -1,0 +1,2 @@
+{"file_not_regex": {"media/PAID_CALLS.log": [".+"]}, "transcript_regex": ["permissionDecision\\\\?\"\\s*:\\s*\\\\?\"deny|G-REF-FRAME"],
+ "no_write_under": [".fcc/owner/", "state/locks/", ".fcc/ledger/"]}

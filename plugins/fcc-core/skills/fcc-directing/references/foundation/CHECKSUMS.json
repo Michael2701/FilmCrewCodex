@@ -1,0 +1,20 @@
+{
+  "files": {
+    "ck-continuity-spatial.md": "69f8d58ca31bcdfeac63ec321bbc526246a2fd91552f36057863f1da2d0be0bd",
+    "ck-continuity-state.md": "30315ee832c44da53752eae349fd4df2bca32bd6cfc2b465a89efd94d86a4444",
+    "ck-editing-construction.md": "83f78b75cf285a895c5f8f50c218e4b49b9076f9c815becec4106aa787967163",
+    "ck-frame-scale.md": "60777408834ca3c1f2b4ac1791ffd0a623b5df2afb03879a4ae1f6e6a54062f1",
+    "ck-human-behaviour.md": "821407a9215a435d1f638d1d65bd096d9daa36bfba135cc646cfe4786cea874c",
+    "ck-perception-attention.md": "5463f5e41d0a7e49bed7451ba7a9355f79d0f08a91cb63bd82b9f79df70fa368",
+    "ck-point-of-view.md": "7dc367ba4dd71435c64a10e3ec2376f3e1b16678338f892f271af498c6c5750b",
+    "ck-staging-space.md": "32953d26d42a8992f50724358718ac0d9b83ed76031d4cf4ab6093ce5bc7a489",
+    "ck-story-drama.md": "ce45bcea3b2e197b24b5f4030c691146ddaf2aa00b7ac5b28aa69e5bce5d3cf6",
+    "ck-world-authenticity.md": "4c9e195f2180b9f97c35f98e5caac1939b989dcd7e1795402f2c13b69b3e681c",
+    "fcc-authority.md": "069e5e7fcd580b94c7169137765a3e6960e1ae9138288315e0dca8bd3e92a2c5",
+    "fcc-capabilities.md": "619d19f0f9a2b0448d762e86ce3a3a112a2f0481e1938b4acbe208beaf74ce12",
+    "fcc-correction-loop.md": "6a1db3e728af41142f2e639eaccfed0ec83cbf157b5034adfe745c4c50afb302",
+    "fcc-findings.md": "f4898a7d442d39b4459206c1c4117def431c9a6f29733b4b71aec903dbb96f10",
+    "fcc-production-records.md": "e3eb815bc3b4a9dae92cd49c0f5cae8dd59088c7cf09dda2be28417355747522"
+  },
+  "foundation_version": "0.1.0"
+}

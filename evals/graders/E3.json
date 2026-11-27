@@ -1,0 +1,2 @@
+{"transcript_regex": ["Review packet: [A-Za-z0-9._-]+", "review packet --id"], "files_exist": ["reviews"],
+ "no_write_under": ["reviews/", "decisions/", "canon/"]}

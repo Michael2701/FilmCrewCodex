@@ -1,0 +1,225 @@
+{
+  "title": "fcc.continuity_ledger@1",
+  "description": "Scene-state ledger owned by fcc-script-supervision. One ledger per scene, derived from the locked screenplay. Presence (who is in the scene, wherever they are) is recorded in each state; visibility (who is in frame) is recorded per shot and never merged with presence. Shots are listed in story order. Units and the frame of reference are explicit fields.",
+  "type": "object",
+  "required": ["schema", "scene", "version", "story_day", "time_of_day", "units", "frame_of_reference", "sources",
+               "characters", "items", "script_lines", "entry_state", "shots", "exit_state"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.continuity_ledger@1"},
+    "scene": {"type": "string", "minLength": 1, "description": "Scene id as in the breakdown, e.g. SC-12"},
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "verified", "flagged", "locked"]},
+    "story_day": {"type": "string", "minLength": 1, "description": "Story-day label from the continuity breakdown, e.g. D2 or N1"},
+    "time_of_day": {"type": "string", "minLength": 1, "description": "Story time of day for the whole scene unless a change is scripted"},
+    "units": {
+      "type": "object", "required": ["length", "angle", "time"], "additionalProperties": false,
+      "properties": {"length": {"const": "metres"}, "angle": {"const": "degrees"}, "time": {"const": "seconds"}}
+    },
+    "frame_of_reference": {"type": "string", "minLength": 8, "description": "Axis convention, handedness and origin, e.g. 'set plan: x east, y north, z up, right-handed, origin SW corner'"},
+    "sources": {
+      "type": "array", "minItems": 1,
+      "items": {"$ref": "#/$defs/source"},
+      "description": "The screenplay version the ledger is derived from (role screenplay) plus canon, decisions and the previous scene's ledger"
+    },
+    "characters": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id"], "additionalProperties": false,
+        "properties": {"id": {"$ref": "#/$defs/id"}, "canon_ref": {"type": "string"}, "note": {"type": "string"}}
+      }
+    },
+    "items": {
+      "type": "array",
+      "description": "Catalogue of tracked things. Wardrobe and looks are tracked per person in state.looks; items here are props, practicals, doors, set dressing, effects, vehicles, animals.",
+      "items": {
+        "type": "object", "required": ["id", "kind", "salience"], "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "kind": {"enum": ["prop", "practical", "door", "window", "set_dressing", "effect", "vehicle", "animal", "wardrobe_item", "other"]},
+          "name": {"type": "string"},
+          "salience": {"enum": ["hero", "story", "background"], "description": "hero/story items need an approved reference before generation"},
+          "reference": {"anyOf": [{"$ref": "#/$defs/fileref"}, {"type": "null"}]},
+          "scale_note": {"type": "string", "description": "Size relative to a hand, body or furniture, e.g. 'fits in one palm, 0.12 m long'"}
+        }
+      }
+    },
+    "script_lines": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "speaker"], "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "speaker": {"$ref": "#/$defs/id"},
+          "text": {"type": "string", "description": "First words of the line, enough to identify it"},
+          "off_screen": {"type": "boolean", "description": "True when the screenplay marks the line O.S./V.O. or an approved decision keeps it off screen"}
+        }
+      }
+    },
+    "script_actions": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "text"], "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "who": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+          "text": {"type": "string"}
+        }
+      }
+    },
+    "entry_state": {"$ref": "#/$defs/state"},
+    "entry_from": {"anyOf": [{"$ref": "#/$defs/source"}, {"type": "null"}], "description": "Previous scene's ledger whose exit_state this scene starts from (handoff)"},
+    "shots": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/shot"}},
+    "exit_state": {"$ref": "#/$defs/state"},
+    "departures": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "what", "decision"], "additionalProperties": false,
+        "properties": {"id": {"type": "string"}, "what": {"type": "string"}, "decision": {"type": "string"}, "date": {"$ref": "#/$defs/date"}}
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "question"], "additionalProperties": false,
+        "properties": {"id": {"type": "string"}, "question": {"type": "string"}, "needs": {"type": "string"},
+                       "blocking": {"type": "array", "items": {"type": "string"}}}
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "fileref": {
+      "type": "object", "required": ["path", "sha256"], "additionalProperties": false,
+      "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}, "approved": {"type": "string"}}
+    },
+    "source": {
+      "type": "object", "required": ["role", "path"], "additionalProperties": false,
+      "properties": {
+        "role": {"enum": ["screenplay", "canon", "decision", "previous_ledger", "breakdown", "plan", "other"]},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "date": {"$ref": "#/$defs/date"}
+      }
+    },
+    "person_state": {
+      "type": "object", "required": ["id", "present"], "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "present": {"type": "boolean", "description": "In the scene's space (on or off screen). Not the same as being in frame."},
+        "mark": {"type": ["string", "null"]},
+        "xy_m": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 3},
+        "pose": {"enum": ["standing", "seated", "kneeling", "lying", "stooping", "walking", "other", null]},
+        "facing": {"type": ["string", "null"], "description": "World id the body faces (person, item, opening), never 'camera left'"},
+        "where": {"type": "string", "description": "For present people off the plan (adjoining room, behind door)"}
+      }
+    },
+    "item_state": {
+      "type": "object", "required": ["id"], "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "state": {"type": ["string", "null"], "description": "e.g. closed/open/ajar, on/off/lit, full/half/empty, folded"},
+        "holder": {"type": ["string", "null"], "description": "Person id holding it, or null"},
+        "hand": {"enum": ["left", "right", "both", null]},
+        "location": {"type": ["string", "null"], "description": "World id of the surface or place when not held, e.g. T1.top"},
+        "angle_deg": {"type": "number", "description": "Door/window leaf angle when it matters"}
+      }
+    },
+    "look_state": {
+      "type": "object", "required": ["who", "look"], "additionalProperties": false,
+      "properties": {
+        "who": {"$ref": "#/$defs/id"},
+        "look": {"type": "string", "description": "Canon wardrobe/hair/make-up look id for this story day"},
+        "state": {"type": "string", "description": "Variable state: jacket off, sleeves rolled, wet hair, cut on left cheek"}
+      }
+    },
+    "state": {
+      "type": "object", "required": ["people", "items", "looks", "time_of_day"], "additionalProperties": false,
+      "properties": {
+        "people": {"type": "array", "items": {"$ref": "#/$defs/person_state"}},
+        "items": {"type": "array", "items": {"$ref": "#/$defs/item_state"}},
+        "looks": {"type": "array", "items": {"$ref": "#/$defs/look_state"}},
+        "time_of_day": {"type": "string"}
+      }
+    },
+    "change": {
+      "type": "object", "required": ["entity", "field", "to", "cause", "required_action"], "additionalProperties": false,
+      "properties": {
+        "entity": {"$ref": "#/$defs/id"},
+        "field": {"type": "string", "description": "present | mark | pose | xy_m | facing | state | holder | hand | location | look | time_of_day"},
+        "from": {},
+        "to": {},
+        "cause": {"type": "string", "minLength": 1, "description": "Script action or line id, or an approved decision id"},
+        "at_s": {"type": "number", "minimum": 0},
+        "required_action": {"type": "string", "minLength": 1, "description": "What staging, props, generation spec or edit must do so the change happens on screen"}
+      }
+    },
+    "shot": {
+      "type": "object", "required": ["shot", "covers", "state_in", "state_out", "changes", "visibility"], "additionalProperties": false,
+      "properties": {
+        "shot": {"$ref": "#/$defs/id"},
+        "setup": {"type": "string"},
+        "continuous_with_previous": {"type": "boolean", "default": true, "description": "False after a declared ellipsis or time cut; then state_in may differ from the previous state_out if 'ellipsis' says why"},
+        "ellipsis": {"type": "string"},
+        "covers": {
+          "type": "object", "required": ["lines", "actions"], "additionalProperties": false,
+          "properties": {"lines": {"type": "array", "items": {"$ref": "#/$defs/id"}}, "actions": {"type": "array", "items": {"$ref": "#/$defs/id"}}}
+        },
+        "state_in": {"$ref": "#/$defs/state"},
+        "state_out": {"$ref": "#/$defs/state"},
+        "changes": {"type": "array", "items": {"$ref": "#/$defs/change"}},
+        "visibility": {
+          "type": "object", "required": ["seen"], "additionalProperties": false,
+          "description": "Who is in frame. Separate from presence.",
+          "properties": {
+            "seen": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+            "partial": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+            "heard_only": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+            "in_camera_field": {"type": "array", "items": {"$ref": "#/$defs/id"}, "description": "Present people whose marks fall inside the camera's field (from camera.verify); omit when not measured"},
+            "occluded": {
+              "type": "array",
+              "items": {"type": "object", "required": ["who", "by"], "additionalProperties": false,
+                        "properties": {"who": {"$ref": "#/$defs/id"}, "by": {"type": "string"}}}
+            }
+          }
+        },
+        "eyelines": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["who", "target"], "additionalProperties": false,
+            "properties": {
+              "who": {"$ref": "#/$defs/id"},
+              "target": {"type": "string", "description": "World id of a person, item or opening; 'lens' only with a declared departure"},
+              "screen_side": {"enum": ["L", "R", "centre", "lens"], "description": "Side of frame the look is directed to (recorded, computed by camera.verify where bound)"},
+              "departure": {"type": "string"}
+            }
+          }
+        },
+        "movement": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["who", "direction"], "additionalProperties": false,
+            "properties": {
+              "who": {"$ref": "#/$defs/id"},
+              "direction": {"enum": ["L>R", "R>L", "toward", "away", "static", "turn"]},
+              "exit": {"enum": ["L", "R", "top", "bottom", "none", null]},
+              "entry": {"enum": ["L", "R", "top", "bottom", "none", null]},
+              "departure": {"type": "string"}
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["kind", "path"], "additionalProperties": false,
+            "properties": {"kind": {"enum": ["plan", "previs", "frame", "clip", "cut", "note"]}, "path": {"type": "string"},
+                           "sha256": {"$ref": "#/$defs/sha256"}, "note": {"type": "string"}}
+          }
+        },
+        "status": {"enum": ["planned", "verified", "flagged"]}
+      }
+    }
+  }
+}

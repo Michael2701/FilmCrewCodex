@@ -1,0 +1,15 @@
+{
+  "name": "filmcrewcodex",
+  "owner": {
+    "name": "FilmCrewCodex"
+  },
+  "description": "FilmCrewCodex: professional filmmaking skills, workflows and production controls for AI-assisted cinema.",
+  "plugins": [
+    {
+      "name": "fcc-core",
+      "source": "./plugins/fcc-core",
+      "version": "0.2.0",
+      "description": "FilmCrewCodex: professional filmmaking skills, explicit production workflows, an independent reviewer agent and deterministic production controls for AI-assisted cinema."
+    }
+  ]
+}

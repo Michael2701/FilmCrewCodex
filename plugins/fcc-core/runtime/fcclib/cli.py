@@ -1,0 +1,365 @@
+"""`fcc` command line. Run as `python3 -I .fcc/runtime/fcc.py <command>` inside a project."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+from typing import Any
+
+from . import __version__, gate, ledger, owner, records, review, sign, state, telemetry
+from .project import ConfigError, find_root, load
+from .util import iso, now_utc, sha256_file, write_json
+
+CATALOG = Path(__file__).resolve().parent.parent / "capabilities.json"
+
+
+def _hook_anchor_args(root: Path | None) -> tuple[str | None, str | None]:
+    """Anchor flags as installed in the project's PreToolUse hook (so CLI checks match what the gate enforces)."""
+    if root is None:
+        return None, None
+    try:
+        s = json.loads((root / ".claude/settings.json").read_text(encoding="utf-8"))
+        for e in s.get("hooks", {}).get("PreToolUse", []):
+            for h in e.get("hooks", []):
+                a = list(h.get("args", []))
+                if any(".fcc/runtime/fcc.py" in x for x in a):
+                    pol = a[a.index("--anchor-policy") + 1] if "--anchor-policy" in a else None
+                    anc = a[a.index("--anchor") + 1] if "--anchor" in a else None
+                    return anc, pol
+    except (OSError, ValueError, IndexError):
+        pass
+    return None, None
+
+
+def _anchor(args: argparse.Namespace) -> tuple[Path, str]:
+    if sign.STRICT_ANCHOR.exists():
+        return sign.STRICT_ANCHOR, "strict"  # a root-owned anchor always wins; no downgrade by flag
+    anc, pol = getattr(args, "anchor", None), getattr(args, "anchor_policy", None)
+    if anc is None and pol is None and getattr(args, "cmd", "") != "hook":
+        root = Path(args.project).resolve() if getattr(args, "project", None) else find_root(Path.cwd())
+        anc, pol = _hook_anchor_args(root)
+    return (Path(anc) if anc else sign.STRICT_ANCHOR), (pol or "strict")
+
+
+def _project(args: argparse.Namespace):
+    root = Path(args.project).resolve() if getattr(args, "project", None) else find_root(Path.cwd())
+    if root is None:
+        raise SystemExit("not inside a FilmCrewCodex project (no .fcc/); run `fcc init` first")
+    return load(root)
+
+
+def _telemetry_root(root: Path | None, payload: dict) -> Path | None:
+    if root is not None:
+        return root
+    try:
+        return find_root(Path(payload.get("cwd") or os.getcwd()))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def cmd_hook(args: argparse.Namespace) -> int:
+    raw = sys.stdin.read()
+    try:
+        payload = json.loads(raw) if raw.strip() else {}
+    except ValueError:
+        if args.event == "pretooluse":
+            print(json.dumps(gate._deny("FilmCrewCodex gate received unreadable hook input; denied (fail closed).")))
+        return 0
+    if not isinstance(payload, dict) and args.event != "pretooluse":
+        return 0                         # lifecycle hooks ignore unreadable input; PreToolUse fails closed in the gate
+    anchor, policy = _anchor(args)
+    root_env = os.environ.get("CLAUDE_PROJECT_DIR")
+    root = Path(root_env) if root_env and (Path(root_env) / ".fcc").is_dir() else None
+    if args.event == "pretooluse":
+        try:
+            out = gate.handle_pretooluse(payload, anchor, policy, project_root=root)
+        except Exception as e:  # noqa: BLE001 - fail closed on any internal error
+            out = gate._deny(f"FilmCrewCodex gate internal error ({type(e).__name__}: {e}); denied (fail closed).")
+        if out:
+            print(json.dumps(out))
+        sys.stdout.flush()      # the decision is out before telemetry; telemetry can never change or delay it
+        telemetry.safe(telemetry.on_pretooluse, _telemetry_root(root, payload) if isinstance(payload, dict) else root, payload, out)
+        return 0
+    if args.event == "user-prompt":
+        telemetry.safe(telemetry.on_prompt, _telemetry_root(root, payload) if isinstance(payload, dict) else root, payload)
+        return 0
+    if args.event == "session-start":
+        r = root or find_root(Path(payload.get("cwd") or os.getcwd()))
+        if r is None:
+            return 0
+        try:
+            text = state.digest(r, anchor, policy)
+        except Exception as e:  # noqa: BLE001
+            text = f"FilmCrewCodex: state digest unavailable ({e}); read state/production.yaml before acting."
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": text}}))
+        sys.stdout.flush()
+        telemetry.safe(telemetry.on_session_start, r, payload)
+        return 0
+    if args.event == "subagent-stop":
+        r = root or find_root(Path(payload.get("cwd") or os.getcwd()))
+        if r is None:
+            return 0
+        if not gate.is_reviewer(payload.get("agent_type")):
+            telemetry.safe(telemetry.on_subagent_stop, r, payload)
+            return 0
+        try:
+            msg = review.capture(load(r), payload)
+        except Exception as e:  # noqa: BLE001
+            msg = f"review capture failed: {e}"
+        print(json.dumps({"systemMessage": f"FilmCrewCodex: {msg}"}))
+        sys.stdout.flush()
+        telemetry.safe(telemetry.on_subagent_stop, r, payload, captured=msg)
+        return 0
+    return 0
+
+
+def cmd_check(args: argparse.Namespace) -> int:
+    """Dry evaluation of a paid operation (no reservation). Useful before asking for spend."""
+    p = _project(args)
+    anchor, policy = _anchor(args)
+    d = gate.evaluate_operation(p, args.capability, args.unit, args.estimate, anchor, policy, reserve=False)
+    print(d.reason_text())
+    return 0 if d.allowed else 3
+
+
+def cmd_lock(args: argparse.Namespace) -> int:
+    p = _project(args)
+    arts = []
+    for a in args.artifacts:
+        rel = p.rel(a)
+        if rel is None or not (p.root / rel).is_file():
+            raise SystemExit(f"{a}: not a file inside the project")
+        arts.append({"path": rel, "sha256": sha256_file(p.root / rel)})
+    rec = {"schema": "fcc.lock@1", "unit": args.unit, "artifacts": arts, "locked_at": iso(now_utc()),
+           "identities": [x for x in (args.identities or "").split(",") if x] if args.identities is not None else None,
+           "note": args.note or ""}
+    if rec["identities"] is None:
+        rec.pop("identities")
+    out = p.locks_dir / f"{gate._unit_file(args.unit)}.json"
+    if out.exists() and not args.replace:
+        raise SystemExit(f"{out.relative_to(p.root)} exists; changing a lock is a new input state — use --replace "
+                         "and record the change in state (downstream work must be re-checked)")
+    write_json(out, rec)
+    print(f"locked {args.unit}: {len(arts)} artifact(s) -> {out.relative_to(p.root)}")
+    return 0
+
+
+def cmd_review(args: argparse.Namespace) -> int:
+    p = _project(args)
+    if args.action == "packet":
+        dest = review.build_packet(p, args.id, args.unit, args.artifact, args.requirement or [],
+                                   [d.strip() for d in (args.dimensions or "").split(",") if d.strip()], args.kind)
+        print(f"packet {args.id} at {dest.relative_to(p.root)}; delegate with exactly: 'Review packet: {args.id}'")
+        return 0
+    if args.action == "verify":
+        probs = review.verify_reviews(p)
+        print("\n".join(probs) or "all captured review records match the review ledger")
+        return 1 if probs else 0
+    return 2
+
+
+def cmd_state(args: argparse.Namespace) -> int:
+    p = _project(args)
+    anchor, policy = _anchor(args)
+    if args.action == "digest":
+        print(state.digest(p.root, anchor, policy))
+        return 0
+    files = state.state_files(p)
+    if not files:
+        print(f"no production state file ({p.role('state', 'state/production.yaml')})")
+        return 1
+    rc = 0
+    for scope, sp in files:
+        probs = state.validate(state.load_yaml(sp), state.director_role(p.data))
+        print("\n".join(f"{sp.relative_to(p.root)}: {x}" for x in probs) or f"{sp.relative_to(p.root)} valid")
+        rc |= 1 if probs else 0
+    return rc
+
+
+def cmd_ledger(args: argparse.Namespace) -> int:
+    p = _project(args)
+    rc = 0
+    for f in sorted(p.ledger_dir.glob("*.jsonl")):
+        st = ledger.read(f)
+        print(f"{f.name}: {len(st.entries)} entries, reserved {st.reserved:g}, chain {'OK' if st.ok else 'BROKEN: ' + st.problem}")
+        rc |= 0 if st.ok else 1
+    return rc
+
+
+def cmd_records(args: argparse.Namespace) -> int:
+    p = _project(args)
+    anchor, policy = _anchor(args)
+    a = sign.check_anchor(anchor, policy)
+    print(f"trust anchor {anchor} ({policy}): {'OK' if a.ok else 'REJECTED'} — {a.reason}")
+    if not a.ok:
+        return 1
+    st = records.load_store(p.owner_store, p.id, anchor, now_utc())
+    for r in st.approvals + st.delegations + st.revocations + st.consents:
+        flag = "VALID" if r.valid and r.id not in st.revoked_ids else ("REVOKED" if r.id in st.revoked_ids else "INVALID")
+        print(f"{r.kind:10} {r.id:28} {flag} {'; '.join(r.problems)}")
+    return 0
+
+
+def cmd_owner(args: argparse.Namespace) -> int:
+    if args.action == "setup":
+        print(owner.setup(Path(args.key) if args.key else owner.DEFAULT_KEY, args.principal))
+        return 0
+    p = _project(args)
+    if args.action == "sign":
+        dest = owner.sign_draft(p, Path(args.draft), Path(args.key) if args.key else owner.DEFAULT_KEY)
+        print(f"signed: {dest.relative_to(p.root)}")
+        return 0
+    if args.action == "draft-approval":
+        out = owner.draft_approval(p, args.unit, args.kind, args.artifact, args.statement, args.authorize or [],
+                                   [x for x in args.identities.split(",") if x] if args.identities is not None else None,
+                                   args.principal, args.days)
+    elif args.action == "draft-delegation":
+        out = owner.draft_delegation(p, args.units, args.operations, args.budget, args.budget_unit, args.retry_limit,
+                                     args.reference_lock, args.days, args.statement, args.principal,
+                                     args.constraint or [], args.reserved or [], args.require_review,
+                                     args.completion or "")
+    elif args.action == "draft-revocation":
+        out = owner.draft_revocation(p, args.revokes, args.statement, args.principal)
+    elif args.action == "draft-consent":
+        out = owner.draft_consent(p, args.identity, args.person, args.uses, args.days, args.statement,
+                                  args.principal, args.evidence or "")
+    else:
+        return 2
+    print(f"draft written: {out.relative_to(p.root)} — the owner signs it in a terminal with:\n"
+          f"  python3 -I .fcc/runtime/fcc.py owner sign {out.relative_to(p.root)}")
+    return 0
+
+
+def cmd_init(args: argparse.Namespace) -> int:
+    from . import init as _init
+    root = Path(args.target).resolve()
+    if args.uninstall:
+        for line in _init.uninstall(root):
+            print(line)
+        return 0
+    for line in _init.init(root, args.project_id or root.name.lower(), args.anchor_policy,
+                           Path(args.anchor) if args.anchor else None, args.deny or [], args.sandbox,
+                           Path(args.project_json) if args.project_json else None,
+                           Path(args.bindings) if args.bindings else None):
+        print(line)
+    return 0
+
+
+def cmd_capabilities(args: argparse.Namespace) -> int:
+    p = _project(args)
+    cat = json.loads(CATALOG.read_text(encoding="utf-8"))["capabilities"]
+    bound = p.capabilities()
+    rc = 0
+    for name, cap in bound.items():
+        if name not in cat:
+            print(f"UNKNOWN  {name}: not in the FilmCrewCodex capability catalog")
+            rc = 1
+        elif cap.get("cost_class") == "paid" and not set(cap.get("requires", [])) >= {"authorization", "budget"}:
+            print(f"WEAK     {name}: paid binding must require at least authorization and budget")
+            rc = 1
+        else:
+            print(f"BOUND    {name}: {cap.get('cost_class')} via {cap.get('entry') or cap.get('run', '?')}"
+                  + (f" (guards provided by the tool: {', '.join(cap['guards_provided'])})" if cap.get("guards_provided") else ""))
+    needed = set(args.need.split(",")) if args.need else set(cat)
+    missing = sorted(n for n in needed if n not in bound)
+    if missing:
+        print("MISSING  " + ", ".join(missing) + "\n  -> workflows that need these will report a missing capability and "
+              "fall back to a manual or recorded step (plugin docs/INTEGRATION.md §6).")
+    return rc
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    """Readiness diagnostic (fcclib.readiness): blockers vs recommendations, incl. the instrument's own checks."""
+    from . import readiness
+
+    try:
+        p = _project(args)
+    except (SystemExit, ConfigError) as e:
+        print(f"project: {e}")
+        return 1
+    anchor, policy = _anchor(args)
+    rows = readiness.diagnose(p, anchor, policy)
+    if getattr(args, "json", False):
+        print(json.dumps(rows, indent=2))
+    else:
+        print(f"FilmCrewCodex runtime {__version__} — project {p.id} at {p.root}")
+        print(readiness.render(rows))
+    return 1 if any(r["severity"] == "BLOCKER" for r in rows) else 0
+
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    from . import schema as _schema
+    sp = Path(args.schema)
+    if not sp.exists():
+        sp = Path(__file__).resolve().parent.parent / "schemas" / f"{args.schema}.schema.json"
+    sch = json.loads(sp.read_text(encoding="utf-8"))
+    fp = Path(args.file)
+    if fp.suffix in (".yaml", ".yml"):
+        data = state.load_yaml(fp)
+    else:
+        data = json.loads(fp.read_text(encoding="utf-8"))
+    errs = _schema.validate(data, sch)
+    print("\n".join(errs) or f"{fp}: valid against {sp.name}")
+    return 1 if errs else 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(prog="fcc", description="FilmCrewCodex production controls")
+    ap.add_argument("--version", action="version", version=__version__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    def common(sp: argparse.ArgumentParser) -> None:
+        sp.add_argument("--project")
+        sp.add_argument("--anchor")
+        sp.add_argument("--anchor-policy", choices=["strict", "user"])
+
+    h = sub.add_parser("hook"); h.add_argument("event", choices=["pretooluse", "session-start", "subagent-stop", "user-prompt"]); common(h)
+    h.set_defaults(fn=cmd_hook)
+    c = sub.add_parser("check"); c.add_argument("capability"); c.add_argument("unit")
+    c.add_argument("--estimate", type=float); common(c); c.set_defaults(fn=cmd_check)
+    lk = sub.add_parser("lock"); lk.add_argument("unit"); lk.add_argument("artifacts", nargs="+")
+    lk.add_argument("--identities"); lk.add_argument("--note"); lk.add_argument("--replace", action="store_true")
+    common(lk); lk.set_defaults(fn=cmd_lock)
+    rv = sub.add_parser("review"); rv.add_argument("action", choices=["packet", "verify"])
+    rv.add_argument("--id"); rv.add_argument("--unit", default=""); rv.add_argument("--kind", default="plan")
+    rv.add_argument("--artifact", action="extend", nargs="+", default=[])
+    rv.add_argument("--requirement", action="extend", nargs="+")
+    rv.add_argument("--dimensions"); common(rv); rv.set_defaults(fn=cmd_review)
+    s = sub.add_parser("state"); s.add_argument("action", choices=["digest", "validate"]); common(s); s.set_defaults(fn=cmd_state)
+    lg = sub.add_parser("ledger"); common(lg); lg.set_defaults(fn=cmd_ledger)
+    rc = sub.add_parser("records"); common(rc); rc.set_defaults(fn=cmd_records)
+    cp = sub.add_parser("capabilities"); cp.add_argument("--need"); common(cp); cp.set_defaults(fn=cmd_capabilities)
+    va = sub.add_parser("validate"); va.add_argument("schema"); va.add_argument("file"); va.set_defaults(fn=cmd_validate)
+    dr = sub.add_parser("doctor"); common(dr); dr.add_argument("--json", action="store_true"); dr.set_defaults(fn=cmd_doctor)
+    it = sub.add_parser("init"); it.add_argument("target"); it.add_argument("--project-id")
+    it.add_argument("--anchor-policy", default="strict", choices=["strict", "user"]); it.add_argument("--anchor")
+    it.add_argument("--deny", action="append"); it.add_argument("--sandbox", action="store_true")
+    it.add_argument("--uninstall", action="store_true"); it.add_argument("--project-json"); it.add_argument("--bindings")
+    it.set_defaults(fn=cmd_init)
+    ow = sub.add_parser("owner"); ow.add_argument("action", choices=["setup", "sign", "draft-approval", "draft-delegation",
+                                                                    "draft-revocation", "draft-consent"])
+    common(ow)
+    ow.add_argument("draft", nargs="?"); ow.add_argument("--key"); ow.add_argument("--principal", default="owner")
+    ow.add_argument("--unit"); ow.add_argument("--kind", default="reference_frame"); ow.add_argument("--artifact", action="append", default=[])
+    ow.add_argument("--authorize", action="append"); ow.add_argument("--identities"); ow.add_argument("--statement", default="")
+    ow.add_argument("--days", type=int); ow.add_argument("--units", nargs="*"); ow.add_argument("--operations", nargs="*")
+    ow.add_argument("--budget", type=float); ow.add_argument("--budget-unit", default="credits")
+    ow.add_argument("--retry-limit", type=int, default=2); ow.add_argument("--reference-lock", default="owner", choices=["owner", "delegated"])
+    ow.add_argument("--constraint", action="append"); ow.add_argument("--reserved", action="append")
+    ow.add_argument("--require-review", action="store_true"); ow.add_argument("--completion")
+    ow.add_argument("--revokes", nargs="*"); ow.add_argument("--identity"); ow.add_argument("--person")
+    ow.add_argument("--uses", nargs="*"); ow.add_argument("--evidence")
+    ow.set_defaults(fn=cmd_owner)
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        return int(args.fn(args) or 0)
+    except (ValueError, PermissionError, ConfigError, RuntimeError) as e:
+        print(f"fcc: {e}", file=sys.stderr)
+        return 2

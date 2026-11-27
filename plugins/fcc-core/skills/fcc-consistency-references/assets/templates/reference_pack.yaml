@@ -1,0 +1,145 @@
+# reference_pack — owned by fcc-consistency-references. Schema: runtime/schemas/reference_pack.schema.json
+# Validate structure:  python3 -I .fcc/runtime/fcc.py validate reference_pack <file>
+# Validate semantics:  python3 -I scripts/check_reference_pack.py <file> --root <project> --spec <generation_spec> \
+#                        [--previous <previous version of this pack>] [--require-roles identity,costume]
+#
+# FIXED    = once a reference is approved/locked, its path + sha256 + version never change; a new file is a new version.
+# VARIABLE = status (candidate → approved/rejected → locked → superseded), coverage, frames, notes.
+# Every value below is a fictional EXAMPLE (unit SC-04/S02 of a two-character drama). sha256 values are placeholders:
+# fill them with `sha256sum <file>`; the checker recomputes them.
+schema: fcc.reference_pack@1
+pack_id: RP-SC04                # FIXED
+project_id: example-project
+version: 2                      # VARIABLE: +1 on every change of membership, status or file
+status: in-review               # draft | in-review | approved | locked | superseded
+supersedes: RP-SC04@1
+date: "2026-11-25"
+scope_units: [SC-04/S01, SC-04/S02, SC-04/S03]
+units: {length: metres, angle: degrees, focal_length: millimetres}
+axis_convention: "right-handed, Z up, metres; yaw 0 = +Y (towards window W1), positive anticlockwise seen from above"
+canon_refs: {identity_spec: "IDS-EXAMPLE@1", set: "SET-KITCHEN@3", look_sheets: "looks/day1.md@2", style: "canon/style.md#photographic"}
+subjects:
+  - {id: CH-MOTHER, kind: character, canon_ref: "IDS-EXAMPLE#CH-MOTHER", invariants_ref: "IDS-EXAMPLE#CH-MOTHER"}
+  - {id: CH-SON, kind: character, canon_ref: "IDS-EXAMPLE#CH-SON", invariants_ref: "IDS-EXAMPLE#CH-SON"}
+  - {id: SET-KITCHEN, kind: environment, canon_ref: "SET-KITCHEN@3"}
+  - {id: PROP-KETTLE, kind: prop, canon_ref: "props.md#kettle"}
+  - {id: LIGHT-D1-MORNING, kind: lighting, canon_ref: "lighting/SC-04.md#morning"}
+references:
+  # Whole-person identity: face, body, hair and wardrobe together, at the angles and light the scene needs.
+  - id: REF-MOTHER-ID-34L
+    role: identity
+    subject: CH-MOTHER
+    path: refs/SC-04/mother_id_34L_v1.png
+    sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    version: 1
+    status: approved
+    approved_by: {kind: owner, ref: "APR-2026-11-24-07", date: "2026-11-24"}
+    provenance:
+      method: generated
+      inputs: [{ref: "casting/options-ada.md#option-B", sha256: "1111111111111111111111111111111111111111111111111111111111111111"}]
+      capability: generation.image.submit
+      spec_ref: "prep/SC-04/genspec_ref_mother.yaml@2"
+      attempt_ref: "asset:IMG-0412"
+      created: "2026-11-24"
+      rights: "synthetic character, no real-person likeness"
+    angle: {view: three-quarter-left, yaw_deg: 35, pitch_deg: 0, focal_length_mm: 50, subject_distance_m: 2.2}
+    lighting: {setup: LIGHT-D1-MORNING, key_direction: "from window W1", time_of_day: "morning", colour_temperature_k: 5600}
+    story_day: D1
+    wardrobe_state: "look D1: grey cardigan, sleeves pushed up"
+    expression: neutral, listening
+    resolution_px: [2048, 2048]
+    face_height_px: 420
+    notes: "Full figure to the knees; scar visible; reviewed on the whole frame, not a face crop"
+  - id: REF-SON-ID-FRONT
+    role: identity
+    subject: CH-SON
+    path: refs/SC-04/son_id_front_v2.png
+    sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    version: 2
+    status: approved
+    approved_by: {kind: agent-in-delegation, ref: "DLG-SC04-01/DD-031", date: "2026-11-25"}
+    provenance:
+      method: generated
+      inputs: [{ref: "REF-SON-ID-FRONT@1", sha256: "2222222222222222222222222222222222222222222222222222222222222222"}]
+      capability: generation.image.submit
+      created: "2026-11-25"
+      rights: "synthetic character"
+    angle: {view: front, yaw_deg: 0, pitch_deg: -8, focal_length_mm: 50, subject_distance_m: 2.0}
+    lighting: {setup: LIGHT-D1-MORNING, key_direction: "from window W1"}
+    story_day: D1
+    wardrobe_state: "look D1: striped jumper"
+    notes: "v1 superseded: adult head-to-body proportions (CI-D3). Shot with the mother's hand in frame for scale"
+  - id: REF-KITCHEN-PLATE-CAM-B
+    role: environment
+    subject: SET-KITCHEN
+    path: renders/SC-04/plate_camB_v3.png
+    sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    version: 3
+    status: locked
+    approved_by: {kind: owner, ref: "APR-2026-11-20-02", date: "2026-11-20"}
+    provenance: {method: render, inputs: [{ref: "SET-KITCHEN@3"}, {ref: "prep/SC-04/camera_specs.yaml#S02"}], capability: render.reference}
+    angle: {view: CAM-B, camera_ref: "SC-04/S02", yaw_deg: 212, pitch_deg: -3, focal_length_mm: 35, subject_distance_m: 3.1}
+    lighting: {setup: LIGHT-D1-MORNING}
+  - id: REF-S02-LAYOUT
+    role: layout
+    subject: SET-KITCHEN
+    path: renders/SC-04/S02_layout_mannequins_v2.png
+    sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    version: 2
+    status: approved
+    approved_by: {kind: agent-in-delegation, ref: "DLG-SC04-01/DD-033"}
+    provenance: {method: render, inputs: [{ref: "prep/SC-04/blocking.yaml@4"}, {ref: "IDS-EXAMPLE@1"}], capability: render.reference}
+    angle: {view: CAM-B, camera_ref: "SC-04/S02", focal_length_mm: 35}
+    notes: "Canon-height mannequins; geometry reference only — never passed where it can leak into the picture"
+  - id: REF-S02-START
+    role: start_frame
+    subject: SET-KITCHEN
+    path: frames/SC-04/S02_start_v4.png
+    sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    version: 4
+    status: candidate
+    approved_by: null
+    provenance:
+      method: generated
+      inputs: [{ref: REF-KITCHEN-PLATE-CAM-B}, {ref: REF-S02-LAYOUT}, {ref: REF-MOTHER-ID-34L}, {ref: REF-SON-ID-FRONT}]
+      capability: generation.image.submit
+      spec_ref: "prep/SC-04/genspec_S02_frame.yaml@3"
+    angle: {view: CAM-B, camera_ref: "SC-04/S02", focal_length_mm: 35}
+    lighting: {setup: LIGHT-D1-MORNING}
+    story_day: D1
+coverage:
+  required:
+    - {id: COV-01, subject: CH-MOTHER, role: identity, view: three-quarter-left, lighting_setup: LIGHT-D1-MORNING, story_day: D1, for_units: [SC-04/S02], priority: must}
+    - {id: COV-02, subject: CH-SON, role: identity, view: front, story_day: D1, for_units: [SC-04/S02, SC-04/S03], priority: must}
+    - {id: COV-03, subject: SET-KITCHEN, role: environment, view: CAM-B, for_units: [SC-04/S02], priority: must}
+    - {id: COV-04, subject: SET-KITCHEN, role: layout, view: CAM-B, for_units: [SC-04/S02], priority: must}
+    - {id: COV-05, subject: PROP-KETTLE, role: prop, for_units: [SC-04/S02], priority: should}
+  waived:
+    - {requirement: COV-05, reason: "kettle is in the locked plate and not handled in S02", decision_ref: "DD-034"}
+frames:
+  - unit: SC-04/S02
+    kind: start
+    reference: REF-S02-START
+    candidates: [REF-S02-START]
+    suitability:
+      checks:     # see assets/templates/frame-suitability.md for the full list and classes
+        - {id: FS-01 before-state, result: pass, evidence: "kettle on hob, cup empty, son seated (ledger L-12)"}
+        - {id: FS-02 whole-frame identity, result: pass, evidence: "both read as canon at full frame"}
+        - {id: FS-03 relative scale, result: unknown, evidence: "CK-13.M1 measurement pending"}
+        - {id: FS-04 set fidelity vs plate, result: pass}
+        - {id: FS-05 room for the action, result: pass, evidence: "son's reach path to the cup clear in frame"}
+      verdict: UNKNOWN
+drift_policy:
+  review: whole-frame
+  acceptance: reviewer-then-owner
+  metrics:
+    - {id: M-FACE, measures: "face-embedding similarity to the identity reference", role: tripwire, threshold: null,
+       margin_over_next_closest: null, calibrated: false, controls: {positive: "approved frames of each character", negative: "other cast members"}}
+lock:
+  mode: owner                   # from the delegation's reference_lock
+  lock_records: []
+  owner_approval_ref: null
+  locked_at: null
+history:
+  - {version: 1, date: "2026-11-24", change: "initial pack for SC-04", by: agent}
+  - {version: 2, date: "2026-11-25", change: "REF-SON-ID-FRONT v1 superseded (adult proportions); start frame v4 added", by: agent}

@@ -1,0 +1,34 @@
+# Qualification plan — the owner's authorization request (write to .fcc/drafts/; it authorizes nothing by itself)
+# FIXED = keys and vocabularies; VARIABLE = values. Test ids from references/test-set.md.
+plan_id: QP-mill-v32                            # VARIABLE
+card_to_write: CC-mill-v32-<YYYYMMDD>
+date: "2026-11-25"
+model: {provider: "provider-A", model: "video-model-B", model_version: "v3.2", binding: generation.video.submit}
+trigger: "reported version changed v3.1 -> v3.2"   # new model | version change | expiry | new shot class | new failure class (+ evidence)
+need:                                           # shot classes from the coming plan that depend on the answer
+  - {shot_class: "three people at the loom, 5 s", shots: [SC-31/S02, SC-31/S05, SC-33/S01, SC-33/S04]}
+  - {shot_class: "dialogue singles", shots: 22}
+  - {shot_class: "molten wax pour", shots: [SC-40/S03]}
+fixtures:                                       # project-native, hashed; reused unchanged on re-qualification
+  - {id: FX-ID-weaver, role: identity, path: canon/identity/weaver_kit_v2/, sha256: UNKNOWN}
+  - {id: FX-SF-loom3, role: start-frame, path: prep/SC-31/previs/S02_start.png, sha256: UNKNOWN}
+controls:
+  - {for: QT-IDH, good: "approved clip SC-12/S03 v2", bad: FX-CTRL-bad-face}
+  - {for: QT-MCS-3P, good: "none available -> J scoring only", bad: "planted extra person frame"}
+tests:                                          # ordered by schedule risk
+  - {id: QT-MCS-3P, operation: video.from-key, n: 2, duration_s: 5, scorer: "blind reviewer + qc.frames TQC-G1/G2", est_cost: 30}
+  - {id: QT-IDH, operation: video.from-key, n: 2, duration_s: 5, scorer: "qc.frames TQC-G2 (CAL-ID-03) + blind J", est_cost: 30}
+  - {id: QT-PHY-POUR, operation: video.from-key, n: 2, duration_s: 5, scorer: "J vs reference footage", est_cost: 30}
+budget:
+  unit: credits                                 # per the project's budget-unit policy
+  estimate: 90
+  reserve: 9                                    # infrastructure failures only; no retries
+  cap: 99
+  attempts: 6
+stop_rules:
+  - "cap reached -> stop, card with remaining tests not-run"
+  - "identity fails -> skip dependent tests"
+  - "two invalid runs on one test -> stop that test, escalate tooling/spec"
+  - "reserved decision needed -> escalation packet"
+first_item_alone: true                          # inspect the first paid run before submitting the rest
+decision_needed: "Authorize unit QUAL/CC-mill-v32: up to 99 credits, 6 attempts, valid until 2026-12-02."

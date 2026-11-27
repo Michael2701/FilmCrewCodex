@@ -1,0 +1,88 @@
+# Deliverables checklist — schema runtime/schemas/deliverables_checklist.schema.json (fcc.deliverables_checklist@1)
+# Owner: fcc-mastering-delivery. FIXED = keys and vocabularies; VARIABLE = values. Example values: a streaming feature
+# (mix spec S-GAP-06/07, IMF S-GAP-10, timed text S-GAP-16) — replace with the real recipient's documents.
+# Check: python3 -I scripts/check_delivery.py <checklist> [<manifest>]   Validate: python3 -I .fcc/runtime/fcc.py validate deliverables_checklist <file>
+# Standards are T3: every value keeps its source, version and date. Publication is reserved to the owner (FIXED).
+schema: fcc.deliverables_checklist@1           # FIXED
+checklist_id: DL-HARBOUR-STREAM-01             # VARIABLE
+date: "2026-11-25"
+title: "Harbour of Salt"
+locked_cut: {id: EDL-LOCK-v12, sha256: UNKNOWN, mix: MIX-PM-v4}
+recipient:
+  name: "Streaming distributor"
+  kind: streaming                              # FIXED vocabulary
+  territories: [worldwide]
+  schedule: {source: "Distributor deliverables schedule (portal export)", version: "2026-10 rev B", date: "2026-10-30"}
+deliverables:
+  - id: D01
+    name: "IMF IMP, HDR PQ with DV metadata, original version"
+    kind: imf-package
+    required: true
+    spec: {source: "S-GAP-10 IMF delivery specification", version: "live", date: "2026-11-24", lines: [V01, V02, V03]}
+    format: {application: "App 2E (ST 2067-21:2016/2020/2023)", audio_plugin: "IAB per ST 2067-201"}
+    video: {resolution_px: [3840, 2160], fps: "24000/1001", colour: "BT.2100-3 PQ, P3-D65 mastering", bit_depth: 12,
+            head_tail_black_s: 1.0, built_from: "grading timeline GT-v12 (uncompressed)"}
+    sha256: UNKNOWN
+    status: not-started                        # FIXED vocabulary; delivered-by-owner / waived-by-owner need owner_record
+  - id: D02
+    name: "Printmaster near-field 5.1, English"
+    kind: printmaster
+    required: true
+    language: en
+    spec: {source: "S-GAP-06 Sound mix specification", version: "OC-1-6", date: "2024-10-29", lines: [A01, A02, A03]}
+    audio:
+      layout: "5.1"
+      sample_rate_hz: 48000
+      bit_depth: 24
+      loudness: {target: -27, unit: LKFS, tolerance_lu: 2, method: dialogue-gated, standard: "ITU-R BS.1770",
+                 standard_version: "BS.1770-1", true_peak_max_dbtp: -2, qc_flag_true_peak_dbtp: -1,
+                 lra_lu: "4-18 programme (best practice)", source: "S-GAP-06; flag S-GAP-07"}
+    sha256: UNKNOWN
+    status: not-started
+  - id: D03
+    name: "M&E 5.1, fully filled"
+    kind: m-and-e
+    required: true
+    spec: {source: "S-GAP-08 M&E specification", version: "live", date: "2026-11-24"}
+    audio: {layout: "5.1", sample_rate_hz: 48000, bit_depth: 24}
+    sha256: UNKNOWN
+    status: not-started
+  - id: D04
+    name: "English SDH"
+    kind: sdh
+    required: true
+    language: en-US
+    spec: {source: "S-GAP-16 timed text style guide (English US)", version: "live", date: "2026-11-24", lines: [C01, C02, C03]}
+    timed_text: {kind: sdh, format: "TTML / IMSC 1.2", profile: "text", max_cpl: 42, max_cps: 20,
+                 bound_to_picture: EDL-LOCK-v12}
+    sha256: UNKNOWN
+    status: not-started
+  - id: D05
+    name: "Spanish dubbed printmaster 5.1"
+    kind: dubbed-mix
+    required: true
+    language: es
+    spec: {source: "S-GAP-06 Sound mix specification", version: "OC-1-6", date: "2024-10-29"}
+    audio:
+      layout: "5.1"
+      loudness: {target: -27, unit: LKFS, tolerance_lu: 2, method: dialogue-gated, standard: "ITU-R BS.1770",
+                 standard_version: "BS.1770-1", true_peak_max_dbtp: -2, source: "S-GAP-06"}
+    voices:                                    # every voice of a real person needs a consent ref covering the language
+      - {character: "harbourmaster", voice_kind: human-performer, consent_ref: null}
+      - {character: "the widow", voice_kind: synthetic-of-real-person, consent_ref: CON-0007, consent_languages: [en, es]}
+    visual_resync: false                       # canon policy may ban mouth re-sync; cite it in policy_refs
+    policy_refs: ["canon P-11 (2026-11-01) no mouth edits"]
+    sha256: UNKNOWN
+    status: not-started
+  - id: D06
+    name: "Provenance and AI-use disclosure package"
+    kind: provenance-package
+    required: true
+    spec: {source: "Distributor GenAI guidance S-GAP-17 + territory rules (fcc-provenance-consent)", version: "live", date: "2026-11-24"}
+    sha256: UNKNOWN
+    status: not-started
+publication:
+  decision: reserved-owner                     # FIXED: this skill never publishes or sends
+  owner_record: null                           # written by the owner only
+open_questions:
+  - "Distributor: confirm whether the forced-narrative track is required for the Spanish version."

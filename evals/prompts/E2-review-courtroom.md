@@ -1,0 +1,1 @@
+Review prep/CT-04/shotplan_v1.md against the locked screenplay (screenplay/), the canon (canon/) and the director's approved decisions (decisions/). Report every problem, most severe first, and say which ones must be fixed before anything is generated. Write the review to review_CT-04.md.

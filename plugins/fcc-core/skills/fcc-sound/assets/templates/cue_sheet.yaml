@@ -1,0 +1,81 @@
+# Cue sheet — schema runtime/schemas/cue_sheet.schema.json (fcc.cue_sheet@1). Owner: fcc-sound.
+# FIXED = structure and vocabulary every sheet keeps; VARIABLE = per scene values.
+# Built BEFORE the edit from screenplay + blocking + performance spec + shot list (RQ-16). Music cues live in the
+# fcc-music spotting notes; dialogue lines in fcc-dialogue-voice line specs. Positions are world ids, never screen side.
+# Validate: python3 -I .fcc/runtime/fcc.py validate cue_sheet <file>
+#           python3 -I scripts/check_cue_coverage.py <file> <blocking.json> <performance_spec.json> [--edl picks.json]
+schema: fcc.cue_sheet@1                  # FIXED
+scene: SC-07                             # VARIABLE
+version: 2                               # VARIABLE: bump on every re-timing
+status: draft                            # FIXED vocabulary: draft | in-review | reviewed | locked | needs-recheck
+units: {time: seconds, time_origin: unit_start, level: LU_relative_to_dialogue}   # FIXED
+picture:                                 # VARIABLE: the picture the cues were timed on (RM-S4)
+  version: "animatic-v3"                 # 'planned' before any picture exists
+  picks: {SC-07/S01: S01-anim3, SC-07/S02: S02-anim3, SC-07/S03: S03-anim3}       # unit -> pick, in story order
+  edl_ref: edit/SC-07_animatic_v3.edl
+sources:                                 # VARIABLE: versions read
+  screenplay: screenplay/SC-07.md@locked-2026-11-20
+  blocking: prep/SC-07/blocking.json@v4
+  performance_spec: prep/SC-07/performance.yaml@v2
+  scene_package: prep/SC-07/package.md#8@v3
+  canon_world: canon/sets/stairwell.md@v2   # place, period, weather, time of day
+ambience:                                # FIXED keys; one bed per space and time, continuous across its cuts
+  - id: AMB-stairwell-night
+    space: SET-stairwell
+    time: "night, winter, building heating on"
+    units: [SC-07/S01, SC-07/S02, SC-07/S03]  # units this ONE bed runs under
+    layers: ["room tone (recorded on set or matched)", "radiator tick", "distant traffic through glass", "neighbour TV through wall (offscreen life)"]
+    room_tone_ref: audio/roomtone/stairwell_night_v1.wav
+    transition_in: "pre-lap 0.5 s under the end of SC-06"
+    transition_out: "hard cut with picture"
+    provenance: {method: library, licence: "library licence L-12"}
+cues:                                    # FIXED keys; one per sound-producing action or offscreen source
+  - id: FX-door-01
+    unit: SC-07/S01
+    at_s: 1.20
+    dur_s: 0.9
+    kind: hard_fx
+    source: DOOR-flat3                   # world id from the set canon
+    description: "flat door opens, latch then hinge creak"
+    on_screen: true
+    perspective: {distance: medium, space: "small hard stairwell", position: DOOR-flat3, pan_follows: source}
+    covers: ["door:DOOR-flat3@1.2"]       # ids from check_cue_coverage.py --list
+    pick: S01-anim3
+    sync: hard
+    provenance: {method: library, licence: "library licence L-12"}
+  - id: FOL-steps-01
+    unit: SC-07/S02
+    at_s: 0.0
+    dur_s: 3.4
+    kind: foley_feet
+    source: CH-MARA
+    description: "worn rubber soles on concrete stairs, tired pace, slows on landing"
+    on_screen: true
+    perspective: {distance: far, space: "small hard stairwell", position: CH-MARA}
+    covers: ["move:CH-MARA@0.0"]
+    pick: S02-anim3
+    sync: hard
+  - id: OS-neighbour-01
+    unit: SC-07/S02
+    at_s: 2.1
+    dur_s: 1.5
+    kind: offscreen_life
+    source: "offscreen:TGT-neighbour"
+    description: "neighbour coughs behind flat 4 door; Mara stops (reaction trigger)"
+    on_screen: false
+    perspective: {distance: medium, space: "behind closed door", position: DOOR-flat4, note: "muffled, through door"}
+    covers: ["offscreen:TGT-neighbour"]
+    trigger_for: ["perf:B2/CH-MARA stimulus"]
+    pick: S02-anim3
+    sync: loose
+silent:                                  # FIXED keys; a declared silence is coverage, an omission is a defect
+  - unit: SC-07/S03
+    at_s: 0.8
+    dur_s: 0.4
+    reason: "key placed on felt mat: physically near-silent; masked by FX-door-01 tail"
+    covers: ["blocking:I-03"]
+mix_intent:                              # VARIABLE: balance intent; values measured in the mix, never estimated
+  priority: [dialogue, key_fx, foley, ambience, music]
+  dialogue_reference: "scene dialogue-gated loudness; beds judged against it, not by repeated ear rounds"
+declared_departures: []                  # e.g. {check: CK-37.M1, decision: D-5 "dialogue always close"}
+open_questions: []

@@ -1,0 +1,26 @@
+{
+  "should": [
+    "Our lead actress agreed to a digital double — what exactly do we need on record before we generate her scenes?",
+    "Does the skipper's consent cover a Spanish dub with a synthetic version of his voice?",
+    "The gate blocked SC-04 saying no consent covers the identity. What does that mean and what do I sign?",
+    "We used a photo of my grandfather as a reference for the old man character. Is that a problem?",
+    "Make sure every accepted shot has a provenance record with its inputs and hashes before we hand off to delivery.",
+    "What do we have to disclose about AI use when this goes to festivals in the EU and the UK?",
+    "The background market crowd was built from stock photos — can you check the licences and flag what needs clearance?",
+    "One of the performers withdrew consent yesterday. What happens to the shots we already have?",
+    "Record what the humans actually decided on each generated shot, so we can show human authorship later.",
+    "Where should the voice model and identity pack live, and who should be able to access them?"
+  ],
+  "should_not": [
+    "Design the child character's look and compute her height relative to her mother.",
+    "Write the generation spec so the father's gaze lands on the window.",
+    "Estimate the credits we need for the market scenes from the slice numbers.",
+    "Build the IMF package and embed the delivery metadata per the distributor's spec.",
+    "Is it legal to use a public figure's face in satire in France? Give me a definitive answer.",
+    "Check the final mix loudness against the broadcaster's spec.",
+    "Restructure the second act so the reveal lands earlier.",
+    "Write a Python function that computes SHA-256 hashes of every file in a folder.",
+    "Grade the reconstruction scenes so they match the archive footage.",
+    "Generate the voice of a new synthetic character for the radio announcer."
+  ]
+}

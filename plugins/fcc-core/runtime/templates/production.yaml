@@ -1,0 +1,11 @@
+schema: fcc.state@1
+project_id: {{project_id}}
+assignment: {id: null, delegation: null, goal: null, started: null}
+phase: breakdown
+units: {}
+decisions_applied: []
+open_corrections: []
+open_questions: []
+pending_approvals: []
+completed: []
+next: []

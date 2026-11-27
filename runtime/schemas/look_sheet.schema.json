@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcc.look_sheet@1",
+  "title": "look_sheet",
+  "description": "Character look sheet owned by fcc-character-look: one file per character, one look per story day (or per in-day change). Item states are the states at the first scene of the look; events change them inside the look. Progression and continuity rules are checked by src/skills/fcc-character-look/scripts/check_look_sheet.py. Identity invariants come from fcc-casting-identity canon.",
+  "type": "object",
+  "required": ["schema", "character_id", "version", "identity_ref", "identity_invariants", "items", "looks"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.look_sheet@1"},
+    "character_id": {"type": "string", "pattern": "^CH-[A-Z0-9][A-Z0-9_-]*$"},
+    "character_name": {"type": "string"},
+    "version": {"type": "integer", "minimum": 1},
+    "identity_ref": {"type": ["string", "null"]},
+    "canon_height_m": {"type": "number", "exclusiveMinimum": 0},
+    "period_locale": {"type": "object", "properties": {"period": {"type": "string"}, "place": {"type": "string"}}},
+    "identity_invariants": {"type": "array", "items": {"type": "object", "required": ["id", "description"],
+      "properties": {"id": {"type": "string", "pattern": "^INV-[A-Z0-9-]+$"}, "description": {"type": "string"},
+        "element": {"$ref": "#/$defs/kind"}}}},
+    "scenes_required": {"type": "array", "items": {"type": "string"}},
+    "items": {"type": "array", "items": {"$ref": "#/$defs/item"}},
+    "looks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/look"}},
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "kind": {"enum": ["costume", "accessory", "footwear", "headwear", "jewellery", "eyewear", "wig", "hair", "makeup",
+                      "prosthetic", "padding", "undergarment"]},
+    "level": {"enum": ["light", "moderate", "heavy"]},
+    "item_state": {"enum": ["clean", "worn", "dirty", "wet", "damp", "torn", "burnt", "bloodied", "stained", "repaired",
+                            "removed", "aged"]},
+    "injury_stage": {"enum": ["fresh", "swollen", "bruised", "yellowing", "healing", "healed", "scar"]},
+    "item": {
+      "type": "object", "required": ["id", "kind", "description"],
+      "properties": {
+        "id": {"type": "string"}, "kind": {"$ref": "#/$defs/kind"}, "description": {"type": "string", "minLength": 3},
+        "colour": {"type": "string"}, "material": {"type": "string"}, "pattern": {"type": "string"},
+        "period_check": {"enum": ["verified", "uncertain", "departure"]}, "reference_id": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "reference": {
+      "type": "object", "required": ["id", "role", "path", "approved"],
+      "properties": {
+        "id": {"type": "string"},
+        "role": {"enum": ["whole-person", "costume", "hair", "makeup", "detail", "period", "fabric"]},
+        "path": {"type": "string"}, "approved": {"type": "boolean"}, "state": {"type": "string"}
+      }
+    },
+    "approval": {
+      "type": "object", "required": ["status"],
+      "properties": {
+        "status": {"enum": ["draft", "in-review", "reviewed", "approved", "rejected", "needs-recheck"]},
+        "record": {"type": ["string", "null"]}, "by": {"type": "string"}, "date": {"type": "string"}
+      },
+      "anyOf": [
+        {"properties": {"status": {"enum": ["draft", "in-review", "reviewed", "rejected", "needs-recheck"]}}},
+        {"required": ["record"], "properties": {"status": {"const": "approved"}, "record": {"type": "string", "minLength": 3}}}
+      ]
+    },
+    "look": {
+      "type": "object",
+      "required": ["look_id", "story_day", "scenes", "change_reason", "costume", "hair", "makeup",
+                   "invariants_present", "references", "approval"],
+      "properties": {
+        "look_id": {"type": "string", "pattern": "^LK-[A-Z0-9][A-Z0-9_-]*$"},
+        "story_day": {"type": "integer", "minimum": 0},
+        "story_time": {"type": "string"},
+        "scenes": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "change_reason": {"type": "string", "minLength": 3},
+        "continuity_from": {"type": ["string", "null"]},
+        "costume": {"type": "array", "items": {"type": "object", "required": ["item", "state"],
+          "properties": {"item": {"type": "string"}, "state": {"$ref": "#/$defs/item_state"}, "wear": {"type": "string"}}}},
+        "hair": {"type": "object", "required": ["style"], "properties": {"style": {"type": "string"}, "state": {"type": "string"}}},
+        "makeup": {"type": "object", "required": ["description"], "properties": {"description": {"type": "string"}, "state": {"type": "string"}}},
+        "prosthetics": {"type": "array", "items": {"type": "object", "required": ["id", "description"],
+          "properties": {"id": {"type": "string"}, "description": {"type": "string"}, "stage": {"type": "string"}}}},
+        "injuries": {"type": "array", "items": {"type": "object", "required": ["id", "location", "stage", "cause"],
+          "properties": {"id": {"type": "string"}, "location": {"type": "string"},
+            "stage": {"$ref": "#/$defs/injury_stage"}, "cause": {"type": "string", "minLength": 3}}}},
+        "conditions": {"type": "array", "items": {"type": "object", "required": ["kind", "where", "level", "cause"],
+          "properties": {"kind": {"enum": ["wet", "damp", "dirty", "dusty", "muddy", "bloodied", "sweat", "soot", "snow", "tears", "other"]},
+            "where": {"type": "string"}, "level": {"$ref": "#/$defs/level"}, "cause": {"type": "string", "minLength": 3}}}},
+        "events": {"type": "array", "items": {"type": "object", "required": ["scene", "change"],
+          "properties": {"scene": {"type": "string"}, "change": {"type": "string"}, "item": {"type": "string"},
+            "new_state": {"$ref": "#/$defs/item_state"}}}},
+        "resets": {"type": "array", "items": {"type": "object", "required": ["target", "reason"],
+          "properties": {"target": {"type": "string", "description": "item id or injury id"}, "reason": {"type": "string", "minLength": 3}}}},
+        "invariants_present": {"type": "array", "items": {"type": "string"}},
+        "departures": {"type": "array", "items": {"type": "object", "required": ["invariant", "decision_ref"],
+          "properties": {"invariant": {"type": "string"}, "decision_ref": {"type": "string", "minLength": 3}}}},
+        "height_delta_m": {"type": "object", "properties": {"footwear": {"type": "number"}, "headwear_top": {"type": "number"},
+          "hair_top": {"type": "number"}}},
+        "bulk_note": {"type": "string"},
+        "references": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
+        "approval": {"$ref": "#/$defs/approval"}
+      }
+    }
+  }
+}

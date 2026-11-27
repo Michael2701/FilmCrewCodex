@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcc.capability_card@1",
+  "title": "Capability card (T4; owned by fcc-model-qualification)",
+  "description": "Dated, scoped record of what one model did on this project's fixtures. Provider and model are opaque project-supplied strings. A card is project data, never a craft rule, never canon, never an approval.",
+  "type": "object",
+  "required": ["schema", "card_id", "project_id", "status", "provider", "model", "model_version", "capability", "operations", "as_of", "expires", "trigger", "authorization", "budget", "fixtures", "tests", "verdicts", "limitations", "requalify_triggers"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.capability_card@1"},
+    "card_id": {"type": "string", "pattern": "^CC-[A-Za-z0-9_.\\-]+$"},
+    "project_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["draft", "current", "superseded", "expired", "retracted"]},
+    "provider": {"type": "string", "minLength": 1, "description": "Opaque string from the project's binding."},
+    "model": {"type": "string", "minLength": 1, "description": "Opaque string from the project's binding."},
+    "model_version": {"type": "string", "minLength": 1, "description": "Version as reported by the provider; 'unreported' is allowed and is itself a risk."},
+    "capability": {"type": "string", "pattern": "^generation\\.(image|video|audio)\\.[a-z_]+$"},
+    "operations": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^(still|video|audio|av|image|scene|asset)\\.[a-z][a-z-]*$"}},
+    "as_of": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "expires": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "trigger": {"type": "string", "minLength": 1, "description": "Why this qualification ran (new model, version change, expiry, new shot class, new failure class + evidence)."},
+    "supersedes": {"type": ["string", "null"]},
+    "authorization": {"type": "string", "minLength": 1, "description": "Signed owner delegation id covering the qualification unit; 'none' only for a draft card with no paid runs."},
+    "budget": {
+      "type": "object",
+      "required": ["unit", "cap", "estimated", "spent"],
+      "additionalProperties": false,
+      "properties": {
+        "unit": {"type": "string", "minLength": 1, "description": "Budget unit per the project's unit policy (credits, EUR, …)."},
+        "cap": {"type": "number", "minimum": 0},
+        "estimated": {"type": "number", "minimum": 0},
+        "spent": {"type": "number", "minimum": 0, "description": "Actual from the instrument ledger (analytics.spend), including invalid and failed runs."},
+        "ledger_ref": {"type": "string"}
+      }
+    },
+    "fixtures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "path", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "role": {"enum": ["identity", "costume", "environment", "layout", "style", "lighting", "colour", "motion", "camera", "audio-voice", "audio-timing", "start-frame", "end-frame", "control-good", "control-bad"]},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^([0-9a-f]{64}|UNKNOWN)$"}
+        }
+      }
+    },
+    "tests": {"type": "array", "items": {"$ref": "#/$defs/test"}},
+    "verdicts": {"type": "array", "items": {"$ref": "#/$defs/verdict"}},
+    "limitations": {"type": "array", "items": {"$ref": "#/$defs/limitation"}},
+    "requalify_triggers": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "observed_costs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rate", "per", "unit", "date"],
+        "additionalProperties": false,
+        "properties": {
+          "rate": {"type": "number", "minimum": 0},
+          "per": {"type": "string", "minLength": 1, "description": "e.g. 'second of output at 720p', 'call'."},
+          "unit": {"type": "string", "minLength": 1},
+          "date": {"type": "string"}
+        }
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "test": {
+      "type": "object",
+      "required": ["id", "class", "capability", "setup", "n", "passes", "result", "evidence", "cost", "scored_by", "confidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^QT-[A-Z]{3}[A-Za-z0-9-]*$"},
+        "class": {"enum": ["D", "M", "J"], "description": "Primary scoring class (fcc-findings). Mixed tests name the class that decided the result."},
+        "capability": {"type": "string", "minLength": 1, "description": "e.g. identity_hold, wardrobe_hold, physics.pour, partial_figures, offscreen_gaze, multi_character_3p, start_end_adherence, camera_move.push_in, lip_voice, text, hands."},
+        "setup": {
+          "type": "object",
+          "required": ["operation", "fixtures", "duration_s"],
+          "additionalProperties": false,
+          "properties": {
+            "operation": {"type": "string", "minLength": 1},
+            "fixtures": {"type": "array", "items": {"type": "string"}},
+            "duration_s": {"type": "number", "exclusiveMinimum": 0},
+            "shot_size": {"type": "string"},
+            "people_in_frame": {"type": "integer", "minimum": 0},
+            "camera": {"type": "string"},
+            "spec_ref": {"type": "string", "description": "Path/hash of the generation spec used."},
+            "controls": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "n": {"type": "integer", "minimum": 0},
+        "passes": {"type": "integer", "minimum": 0},
+        "result": {"enum": ["pass", "partial", "fail", "not-run", "invalid"]},
+        "evidence": {"type": "array", "items": {"type": "string"}, "description": "Asset ids/paths, QC report ids, review record ids."},
+        "cost": {
+          "type": "object",
+          "required": ["amount", "unit"],
+          "additionalProperties": false,
+          "properties": {"amount": {"type": "number", "minimum": 0}, "unit": {"type": "string", "minLength": 1}}
+        },
+        "scored_by": {"type": "string", "minLength": 1, "description": "Validator, qc.frames + human, blind reviewer id, or owner."},
+        "confidence": {"enum": ["none", "observed_once", "repeated", "measured"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["capability", "verdict", "scope", "tests"],
+      "additionalProperties": false,
+      "properties": {
+        "capability": {"type": "string", "minLength": 1},
+        "verdict": {"enum": ["qualified", "qualified-with-limits", "not-qualified", "untested"]},
+        "scope": {"type": "string", "minLength": 1, "description": "Proof scope: operation, n, shot size, people, duration, move, speakers."},
+        "tests": {"type": "array", "items": {"type": "string", "pattern": "^QT-[A-Z]{3}[A-Za-z0-9-]*$"}}
+      }
+    },
+    "limitation": {
+      "type": "object",
+      "required": ["id", "observation", "scope", "evidence", "confidence", "expires", "requalify_trigger", "rule_tier"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^L-[0-9]+$"},
+        "observation": {"type": "string", "minLength": 1, "description": "Dated observation about this model in this scope, never an imperative craft rule."},
+        "scope": {
+          "type": "object",
+          "required": ["operation"],
+          "additionalProperties": false,
+          "properties": {
+            "operation": {"type": "string", "minLength": 1},
+            "people_in_frame": {"type": "string"},
+            "shot_size": {"type": "string"},
+            "duration_s": {"type": "string"},
+            "camera": {"type": "string"},
+            "conditions": {"type": "string"}
+          }
+        },
+        "evidence": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "confidence": {"enum": ["observed_once", "repeated", "measured"]},
+        "expires": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "requalify_trigger": {"type": "string", "minLength": 1},
+        "rule_tier": {"const": "T4", "description": "Always T4: a model observation, never a T0/T1 craft rule."},
+        "workaround": {"type": "string", "description": "Production method that avoided it; a creative compromise cites the owner's decision id."},
+        "retracted": {"type": ["string", "null"], "description": "Date and evidence if retracted."}
+      }
+    }
+  }
+}

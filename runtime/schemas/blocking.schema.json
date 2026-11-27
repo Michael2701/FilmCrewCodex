@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcc.blocking@1",
+  "title": "blocking",
+  "description": "Staging as checkable data for one scene segment: characters with canon height and eye heights by pose, marks, timed tracks (positions, pose, facing, seat, gaze target), door states over time and object interactions with reach targets, plus the environment snapshot it was checked against (from scene.inspect / environment_spec). Directing owns the intent; fcc-previs-spatial owns the format and the feasibility verdict. Ground positions are [g1, g2]: the two non-up world axes in x, y, z order (up +Z: [x, y]; up +Y: [x, z]). Headings (facing, door angles) use the axes' yaw convention. Lengths m, angles deg, times s (blocking time). Template: fcc-previs-spatial assets/templates/blocking.yaml. Checked by blocking.validate (mock: fcc-previs-spatial blocking_check).",
+  "type": "object",
+  "required": ["schema", "id", "unit", "units", "axes", "duration_s", "characters", "environment", "tracks", "door_states", "interactions"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.blocking@1"},
+    "id": {"type": "string", "minLength": 1},
+    "unit": {"type": "string", "minLength": 1, "description": "Scene or segment id, e.g. SC-12"},
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "validated", "in-review", "reviewed", "locked", "needs-recheck"]},
+    "scene_model": {"$ref": "#/$defs/model_ref"},
+    "directing_ref": {"type": "string", "description": "Directing brief / staging intent this blocking realises"},
+    "units": {
+      "type": "object", "required": ["length", "angle", "time"], "additionalProperties": false,
+      "properties": {"length": {"const": "m"}, "angle": {"const": "deg"}, "time": {"const": "s"}, "focal_and_sensor": {"const": "mm"}}
+    },
+    "axes": {"$ref": "#/$defs/axes"},
+    "duration_s": {"type": "number", "exclusiveMinimum": 0},
+    "validation_depth": {
+      "type": "object", "description": "Fixed before the first review round (RQ-04, RM-PR4)",
+      "properties": {
+        "level": {"enum": ["discs", "discs_and_doors", "posed_proxies", "mesh"]},
+        "sample_step_s": {"type": "number", "exclusiveMinimum": 0},
+        "door_step_deg": {"type": "number", "exclusiveMinimum": 0},
+        "reason": {"type": "string"}
+      }
+    },
+    "characters": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/character"}},
+    "environment": {
+      "type": "object", "required": ["source", "obstacles", "doors"],
+      "properties": {
+        "source": {"type": "string", "description": "e.g. 'scene.inspect SET-FLAT v7' or environment_spec id+version"},
+        "obstacles": {"type": "array", "items": {"$ref": "#/$defs/obstacle"}},
+        "doors": {"type": "array", "items": {"$ref": "#/$defs/door"}}
+      }
+    },
+    "marks": {"type": "array", "items": {"type": "object", "required": ["id", "position_m"], "additionalProperties": false,
+      "properties": {"id": {"type": "string"}, "position_m": {"$ref": "#/$defs/vec2"}, "note": {"type": "string"}}}},
+    "tracks": {"type": "array", "items": {"$ref": "#/$defs/track"}},
+    "door_states": {"type": "array", "items": {"type": "object", "required": ["door", "keys"],
+      "properties": {"door": {"type": "string"},
+        "keys": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["t_s", "open_deg"],
+          "properties": {"t_s": {"type": "number", "minimum": 0}, "open_deg": {"type": "number", "minimum": 0}, "by": {"type": "string"}}}}}}},
+    "interactions": {"type": "array", "items": {"$ref": "#/$defs/interaction"}},
+    "declared_departures": {"type": "array", "items": {"type": "object", "required": ["check", "decision"],
+      "properties": {"check": {"type": "string"}, "decision": {"type": "string"}, "note": {"type": "string"}}}},
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "vec2": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+    "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "axis_name": {"enum": ["+X", "-X", "+Y", "-Y", "+Z", "-Z"]},
+    "direction": {"enum": ["east", "west", "north", "south", "up", "down", "stage-left", "stage-right", "upstage", "downstage", "custom"]},
+    "pose": {"enum": ["standing", "walking", "seated", "kneeling", "crouching", "lying"]},
+    "model_ref": {
+      "type": "object", "required": ["id", "version"],
+      "properties": {"id": {"type": "string"}, "version": {"type": ["string", "integer"]}, "sha256": {"type": "string"}}
+    },
+    "axes": {
+      "type": "object", "required": ["up", "handedness", "yaw_zero_axis", "yaw_positive_toward", "roll_positive", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "up": {"enum": ["+Z", "+Y"]},
+        "handedness": {"enum": ["right", "left"]},
+        "yaw_zero_axis": {"$ref": "#/$defs/axis_name"},
+        "yaw_positive_toward": {"$ref": "#/$defs/axis_name"},
+        "pitch_positive": {"const": "up"},
+        "roll_positive": {"enum": ["clockwise_from_behind", "counterclockwise_from_behind"]},
+        "floor_height_m": {"type": "number", "default": 0},
+        "x": {"$ref": "#/$defs/direction"}, "y": {"$ref": "#/$defs/direction"}, "z": {"$ref": "#/$defs/direction"},
+        "origin": {"type": "string"},
+        "description": {"type": "string", "minLength": 8}
+      }
+    },
+    "character": {
+      "type": "object", "required": ["id", "height_m", "eye_height_m", "seated_eye_above_seat_m", "head_top_above_eye_m", "body", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "canon_ref": {"type": "string", "description": "Canon character record the numbers come from"},
+        "height_m": {"type": "number", "exclusiveMinimum": 0, "description": "Canon standing height"},
+        "eye_height_m": {"type": "object", "required": ["standing"], "additionalProperties": false,
+          "description": "Absolute eye heights above floor by pose (seated is seat-dependent: see seated_eye_above_seat_m)",
+          "properties": {"standing": {"type": "number", "exclusiveMinimum": 0}, "kneeling": {"type": "number", "exclusiveMinimum": 0},
+                         "crouching": {"type": "number", "exclusiveMinimum": 0}, "lying": {"type": "number", "exclusiveMinimum": 0}}},
+        "seated_eye_above_seat_m": {"type": "number", "exclusiveMinimum": 0},
+        "head_top_above_eye_m": {"type": "number", "exclusiveMinimum": 0},
+        "shoulder_height_m": {"type": "object", "additionalProperties": false,
+          "properties": {"standing": {"type": "number", "exclusiveMinimum": 0}, "kneeling": {"type": "number", "exclusiveMinimum": 0},
+                         "crouching": {"type": "number", "exclusiveMinimum": 0}}},
+        "seated_shoulder_above_seat_m": {"type": "number", "exclusiveMinimum": 0},
+        "arm_reach_m": {"type": "number", "exclusiveMinimum": 0, "description": "Shoulder-to-grip reach (forward grip reach), canon or inspected"},
+        "body": {"type": "object", "required": ["shoulder_width_m", "depth_m"], "additionalProperties": false,
+          "properties": {"shoulder_width_m": {"type": "number", "exclusiveMinimum": 0}, "depth_m": {"type": "number", "exclusiveMinimum": 0},
+                         "seated_knee_forward_m": {"type": "number", "exclusiveMinimum": 0}}},
+        "max_speed_mps": {"type": "number", "exclusiveMinimum": 0},
+        "source": {"enum": ["canon", "inspected", "estimated"], "description": "inspected = character.inspect_geometry on the proxy"}
+      }
+    },
+    "obstacle": {
+      "type": "object", "required": ["id", "kind", "bounds_min", "bounds_max"], "additionalProperties": false,
+      "description": "Axis-aligned world box, as reported by scene.inspect (objects[].bounds_min/max). Rotated furniture must be reported by its world bounds or split.",
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"enum": ["wall", "furniture", "fixture", "appliance", "prop", "seat", "table", "other"]},
+        "bounds_min": {"$ref": "#/$defs/vec3"}, "bounds_max": {"$ref": "#/$defs/vec3"},
+        "seat_height_m": {"type": "number", "exclusiveMinimum": 0, "description": "Present for anything a character may sit on"},
+        "knee_clearance_m": {"type": "number", "minimum": 0, "description": "How far seated knees may reach under it from its edge (tables)"},
+        "occluder": {"type": "boolean", "default": true},
+        "solid": {"type": "boolean", "default": true, "description": "false for soft cloth or open shelving the body may pass"}
+      }
+    },
+    "door": {
+      "type": "object", "required": ["id", "hinge_point", "latch_point", "swing_sign", "max_open_deg"], "additionalProperties": false,
+      "description": "Hinged leaf. Closed leaf runs hinge_point -> latch_point; opening rotates it by open_deg in the yaw sense given by swing_sign.",
+      "properties": {
+        "id": {"type": "string"},
+        "hinge_point": {"$ref": "#/$defs/vec2"}, "latch_point": {"$ref": "#/$defs/vec2"},
+        "swing_sign": {"enum": ["positive", "negative"]},
+        "max_open_deg": {"type": "number", "exclusiveMinimum": 0, "maximum": 180},
+        "handle_from_hinge_m": {"type": "number", "exclusiveMinimum": 0},
+        "handle_height_m": {"type": "number", "exclusiveMinimum": 0},
+        "leaf_height_m": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "track_key": {
+      "type": "object", "required": ["t_s", "pose"], "additionalProperties": false,
+      "properties": {
+        "t_s": {"type": "number", "minimum": 0},
+        "mark": {"type": "string"}, "position_m": {"$ref": "#/$defs/vec2"},
+        "pose": {"$ref": "#/$defs/pose"},
+        "facing_deg": {"type": "number"},
+        "seat": {"type": "string", "description": "Obstacle id with seat_height_m; required when pose is seated"},
+        "look_at": {"type": "string", "description": "World identity of the gaze target (character, obstacle or mark id)"},
+        "look_at_m": {"$ref": "#/$defs/vec3"},
+        "action": {"type": "string"},
+        "motivation": {"type": "string"},
+        "exits": {"type": "boolean", "description": "The character leaves the scene at this key"}
+      }
+    },
+    "track": {
+      "type": "object", "required": ["character", "keys"], "additionalProperties": false,
+      "properties": {"character": {"type": "string"}, "keys": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/track_key"}}}
+    },
+    "interaction": {
+      "type": "object", "required": ["id", "character", "t_s", "kind"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"}, "character": {"type": "string"}, "t_s": {"type": "number", "minimum": 0},
+        "kind": {"enum": ["grasp", "touch", "place", "release", "open_door", "close_door", "hand_over"]},
+        "object": {"type": "string"}, "door": {"type": "string"},
+        "target_m": {"$ref": "#/$defs/vec3", "description": "World point the hand must reach"},
+        "hand": {"enum": ["left", "right", "either", "both"]},
+        "surface": {"type": "string", "description": "Target surface for place actions (obstacle id)"}
+      }
+    }
+  }
+}

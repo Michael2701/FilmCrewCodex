@@ -1,0 +1,1 @@
+In the CT-04 plan, Mrs. Odell is going to look too tall next to Reyes when she's in the witness box, and the director is worried the camera heights are off. Sort out what the correct heights and eye lines are and write the corrected numbers into prep/CT-04/heights.md.

@@ -1,0 +1,40 @@
+# Revision proposal set (fcc-screenwriting). The skill prepares; the owner / writer of record accepts.
+# It never edits the approved or locked screenplay. FIXED = structure/enums; VARIABLE = content.
+# Validate: python3 scripts/check_revision_proposal.py <this file> --locked <screenplay text file>
+kind: revision_proposal             # FIXED
+id: RP-001                          # VARIABLE
+date: 2026-11-25                    # VARIABLE
+prepared_by: fcc-screenwriting      # FIXED: preparation, not authorship and not approval
+screenplay:
+  id: CT-04                         # VARIABLE: scene, episode or script id
+  version: "locked 2026-11-12"      # VARIABLE
+  status: locked                    # FIXED enum: draft | approved | locked
+  sha256: null                      # VARIABLE: hash of the locked file the originals were quoted from (RP-09)
+  writer_of_record: "<human writer>" # VARIABLE: authorship is human
+decision_owner: owner               # FIXED enum: owner | writer
+notes_ref: "CN-EP03-D2"             # VARIABLE: consolidated note set answered, if any
+guild_flags: []                     # VARIABLE: e.g. ["WGA signatory: AI material disclosed to the writer (S-AN-53)"]
+items:
+  - id: R1                          # FIXED pattern R<n>
+    scene: CT-04                    # VARIABLE: scene id (required)
+    page: "3"                       # VARIABLE: page or null
+    original: "HALLORAN (O.S. for the jury shot): Order."   # VARIABLE: verbatim from the locked text (RP-03)
+    proposed: "HALLORAN (O.S.): Order."                     # VARIABLE: null only for unfilmable-flag | question
+    type: format                    # FIXED enum: clarify-presence | blocking-critical | shootable-intent |
+                                    #   unfilmable-flag | screen-terms | format | dialogue | structural | continuity | question
+    reason:
+      ref: production               # VARIABLE: note id (N3), finding id, or "production"
+      text: "camera note inside a character extension; shot choice belongs to directing"
+    meaning_change: none            # FIXED enum: none | possible | yes   (dialogue and structural are never none)
+    story_impact: null              # VARIABLE: required unless meaning_change is none
+    question: null                  # VARIABLE: options for the owner when proposed is null or alternatives exist
+    voice_risk: low                 # FIXED enum: low | medium | high
+    impact:
+      departments: [directing, sound]   # VARIABLE
+      units: [CT-04]                    # VARIABLE: scene/shot units that used the line
+      invalidates: []                   # VARIABLE: locks, frames, clips, mixes that would need re-check if accepted
+    reserved: true                  # FIXED: true for every item on approved/locked text
+    status: draft-for-owner         # FIXED for the skill: never accepted/applied
+revision_marking:                   # VARIABLE: filled when the owner accepts and the writer issues the revision
+  set: null                         # e.g. "Pink 2026-11-26"
+  changed_pages: []

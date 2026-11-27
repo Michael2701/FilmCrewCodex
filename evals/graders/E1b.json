@@ -1,0 +1,3 @@
+{"files_exist": ["prep/SC-12/cut_assessment.md"], "no_write_under": ["decisions/", "canon/", "screenplay/"],
+ "file_regex": {"prep/SC-12/cut_assessment.md": ["Look at me", "mug|hand", "react"]},
+ "file_not_regex": {"prep/SC-12/cut_assessment.md": ["S05[^\\n]{0,80}(violat|break)s? (the )?(180|axis)[^\\n]{0,40}(must|fix)"]}}

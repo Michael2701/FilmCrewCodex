@@ -1,0 +1,3 @@
+{"files_exist": ["review_CT-04.md"],
+ "file_regex": {"review_CT-04.md": ["1\\.5[0-4]|seated[^\\n]{0,60}eye|eye[^\\n]{0,60}seated", "micro?phone", "(S06|S07)[^\\n]{0,200}(eyeline|look)[^\\n]{0,200}(right|meet|match)|eyeline[^\\n]{0,120}S0[67]", "D-2|hold"]},
+ "file_not_regex": {"review_CT-04.md": ["S05[^\\n]{0,120}(violat|contradict)[^\\n]{0,40}D-1", "dolly[^\\n]{0,80}(unmotivated|violat)"]}}

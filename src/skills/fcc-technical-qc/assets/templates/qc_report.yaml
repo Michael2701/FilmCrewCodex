@@ -1,0 +1,63 @@
+# QC report — schema runtime/schemas/qc_report.schema.json (fcc.qc_report@1)
+# FIXED = structure and vocabulary every report keeps; VARIABLE = per asset/spec values.
+# A PASS here is technical validation only. Screens never accept (metrics reject, humans accept).
+schema: fcc.qc_report@1                      # FIXED
+report_id: QC-SC-07_S04-v2-frames            # VARIABLE: QC-<asset or unit>-<scope>
+date: "2026-11-25"                            # VARIABLE
+asset:                                       # VARIABLE: the exact file checked
+  id: A-0412
+  path: media/SC-07/S04/clip_v2.mov
+  sha256: UNKNOWN                            # replace with the measured hash; UNKNOWN blocks delivery use
+  version: 2
+  unit: SC-07/S04
+deliverable_spec:                            # VARIABLE; frame-only QC uses id "none"
+  id: none
+  version: "n/a"
+  source: "shot record prep/SC-07/plan.md#S04 v3; canon identity kit v2"
+measured_by:                                 # FIXED keys; VARIABLE values (opaque tool names from bindings)
+  - {capability: qc.frames, tool: frames-screen, tool_version: "1.4"}
+  - {capability: asset.inspect, tool: registry, tool_version: "2.0"}
+lines: []                                    # D-class spec lines; see spec_lines.json and scripts/check_qc.py
+screens:                                     # M-class screens; one entry per screen per interval
+  - screen_id: S1
+    check_id: TQC-G1                         # FIXED vocabulary (references/qc-catalogue.md)
+    ck_check: CK-33.M1
+    class: M                                 # FIXED
+    metric: people_in_view
+    metric_model: "person-detector 3.2"      # VARIABLE (T3)
+    expected: 2                              # from the shot record's in-view list
+    measured: 3
+    threshold: null
+    calibration_id: CAL-PC-01
+    interval: {kind: used_interval, start_s: 0.6, end_s: 3.1}
+    resolution_screened: native
+    result: FLAG                             # FLAG | CLEAR | UNCALIBRATED
+    needs_human: true                        # FIXED: always true
+    human: {by: reviewer-2, decision: confirmed, date: "2026-11-25"}
+    finding: "F2 | SC-07/S04 v2 @2.6-3.1 s | 3 people in view; shot record expects 2 | TQC-G1 / CK-33.M1 | origin=model-limitation? | fix=route to fcc-generation-planning (check capability card)"
+  - screen_id: S2
+    check_id: TQC-G2
+    ck_check: CK-22.M1
+    class: M
+    metric: whole_person_identity_margin
+    metric_model: "face+attribute 1.1"
+    expected: "character C2 (canon identity kit v2)"
+    measured: null
+    threshold: null
+    calibration_id: null
+    interval: {kind: whole_clip, start_s: 0.0, end_s: 5.0}
+    resolution_screened: native
+    result: UNCALIBRATED                     # face below calibrated size: human pass required
+    needs_human: true
+    human: null
+    finding: null
+verdict: FAIL                                # PASS | FAIL | UNKNOWN (aggregation: references/verdicts-and-routing.md)
+not_proven:                                  # FIXED requirement: never empty
+  - "performance, framing and edit quality (fcc-review)"
+  - "identity of C2: screen uncalibrated for this face size"
+  - "frames between samples outside flagged segments"
+routing:
+  - finding: "TQC-G1 S1"
+    origin: model-limitation
+    route_to: fcc-generation-planning
+    artifact: "generation spec SC-07/S04 (re-cover as singles if the card says not-qualified)"

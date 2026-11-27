@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "spotting_notes",
+  "description": "Music spotting notes, one file per reel or episode (owner: fcc-music). Every cue, silence included, has an in and an out point with its motivation, a function, a diegesis and a rights status, and is bound to the picture version it was spotted on; picture changes force re-spotting. Positions are unit + seconds from the unit start, or timecode on a locked reel. Lines under a cue are masking risks measured by fcc-sound (CK-39.D2). The scoring stance is an owner decision. Deeper checks: fcc-music scripts/check_spotting.py.",
+  "type": "object",
+  "required": ["schema", "reel", "version", "picture", "cues"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.spotting_notes@1"},
+    "production": {"type": "string"},
+    "reel": {"type": "string", "minLength": 1},
+    "version": {"type": "integer", "minimum": 1},
+    "picture": {"$ref": "#/$defs/picture"},
+    "stance": {"type": "string", "description": "Film scoring stance (reserved to the owner)."},
+    "stance_ref": {"type": "string", "description": "Decision id, owner and date of the stance."},
+    "themes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "owner", "idea"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^TH-[A-Za-z0-9_-]+$"},
+          "owner": {"type": "string", "description": "Character, place or idea the theme belongs to."},
+          "idea": {"type": "string"},
+          "appears": {"type": "array", "items": {"type": "string"}},
+          "development": {"type": "string"}
+        }
+      }
+    },
+    "cues": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/cue"}},
+    "presence_map": {"type": "string", "description": "CK-39.D1 descriptive music-presence summary, never a target curve."},
+    "open_questions": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "picture": {
+      "type": "object",
+      "required": ["version"],
+      "properties": {
+        "version": {"type": "string", "minLength": 1},
+        "edl_ref": {"type": "string", "minLength": 1}
+      }
+    },
+    "point": {
+      "type": "object",
+      "required": ["motivation"],
+      "anyOf": [{"required": ["unit", "at_s"]}, {"required": ["timecode"]}],
+      "properties": {
+        "unit": {"type": "string", "minLength": 1},
+        "at_s": {"type": "number", "minimum": 0},
+        "timecode": {"type": "string", "pattern": "^[0-9]{2}:[0-9]{2}:[0-9]{2}[:;][0-9]{2}$"},
+        "motivation": {"type": "string", "minLength": 1, "description": "The story moment the cue enters or leaves on (a look, a decision, a cut, a sound)."}
+      }
+    },
+    "cue": {
+      "type": "object",
+      "required": ["id", "in", "out", "function", "diegesis", "rights", "status"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "description": "Reel-M-number, e.g. 2M1."},
+        "in": {"$ref": "#/$defs/point"},
+        "out": {"$ref": "#/$defs/point"},
+        "function": {"enum": ["support", "counterpoint", "anempathetic", "silence"]},
+        "diegesis": {"enum": ["score", "source", "source_to_score", "score_to_source"]},
+        "theme": {"type": ["string", "null"]},
+        "dialogue_under": {"type": "array", "items": {"type": "string"}, "description": "Line ids under the cue; each is a masking risk for fcc-sound."},
+        "masking_handoff": {
+          "type": "object",
+          "description": "Record that the lines under this cue were handed to fcc-sound for masking measurement (CK-39.D2).",
+          "required": ["to"],
+          "properties": {"to": {"const": "fcc-sound"}, "ref": {"type": ["string", "null"]}, "note": {"type": "string"}}
+        },
+        "hit_points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["event"],
+            "properties": {
+              "unit": {"type": "string"}, "at_s": {"type": "number", "minimum": 0},
+              "timecode": {"type": "string"}, "event": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "intensity": {"type": "string"},
+        "instrumentation": {"type": "string"},
+        "source": {
+          "type": "object",
+          "description": "Source music: the object in the world that plays it, its position, the period check.",
+          "properties": {"object": {"type": "string"}, "position": {"type": "string"}, "period_check": {"type": "string"}}
+        },
+        "temp": {
+          "type": "object",
+          "required": ["used"],
+          "properties": {
+            "used": {"type": "boolean"},
+            "track": {"type": "string"},
+            "clearable": {"enum": ["yes", "no", "unknown"]},
+            "note": {"type": "string"}
+          }
+        },
+        "route": {"enum": ["composer", "library", "licensed_song", "generated"]},
+        "rights": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": {"enum": ["unknown", "question", "pending", "commissioned", "licensed", "cleared", "not_applicable"], "description": "Only cleared, licensed (with a record) or not_applicable may be final."},
+            "record": {"type": ["string", "null"], "description": "Licence or provenance record id."},
+            "route": {"type": "string"},
+            "needs": {"type": "string"}
+          }
+        },
+        "picture": {"$ref": "#/$defs/picture"},
+        "status": {"enum": ["spotted", "written", "approved", "conformed", "final"]},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

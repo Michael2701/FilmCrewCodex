@@ -1,0 +1,24 @@
+{
+  "should": [
+    "The provider just bumped the video model to a new version — run our qualification set before we generate anything else.",
+    "We're considering a second image model for the reverse angles. Camera-test it on our characters and sets and write it up as a capability card.",
+    "Our capability card for the video model expired last week; what do we need to re-test and what would it cost?",
+    "Three-person shots keep swapping faces with a spec we've checked twice. Qualify the model for multi-character staging so planning knows.",
+    "Before the shoot block starts, test whether the model holds wardrobe details and hands at our usual shot sizes.",
+    "Design a qualification plan for the lip-driven dialogue operation with a budget I can sign.",
+    "Re-qualify identity hold on the new version using the same fixtures as last time and supersede the old card.",
+    "The plan now has pours and falls; test those physics classes on the current model and record the results with scope.",
+    "Write up the results of yesterday's six test runs as a dated capability card with verdicts and limitations."
+  ],
+  "should_not": [
+    "Write the generation spec for the loom scene so the three weavers stay distinct.",
+    "Screen this generated clip for extra people and identity drift.",
+    "Regenerate shot 14; the gaze went to the lens.",
+    "Which video model is the best on the market right now?",
+    "Check the printmaster loudness against the streaming spec.",
+    "Review the cut for rhythm and continuity.",
+    "Estimate how many credits the whole second episode will cost.",
+    "Write a benchmark harness that computes VBench scores for a folder of videos.",
+    "Grade the generated night shots to match the camera footage."
+  ]
+}

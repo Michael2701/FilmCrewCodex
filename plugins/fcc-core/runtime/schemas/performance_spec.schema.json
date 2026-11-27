@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "performance_spec",
+  "description": "Performance as observable behaviour, per beat per character (owner: fcc-performance). Times are seconds from the beat start; gaze targets and handled objects are world entities (characters, character parts as CH-ID.part, targets), never screen terms. A beat with physical action (fight, fall, stunt, throw, dance) may carry an optional action block: timed phases, contact type and how it is sold, weight and momentum, safety logic, the split into generable pieces and the continuity it leaves. Deeper checks: fcc-performance scripts/check_performance_spec.py.",
+  "type": "object",
+  "required": ["schema", "scene", "version", "units", "register", "characters", "targets", "beats"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.performance_spec@1"},
+    "scene": {"type": "string", "minLength": 1},
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "in-review", "reviewed", "locked"]},
+    "source_versions": {
+      "type": "object",
+      "description": "Versions this spec was built from (screenplay, canon, scene package, ledger, spatial model).",
+      "properties": {
+        "screenplay": {"type": "string"}, "canon": {"type": "string"}, "scene_package": {"type": "string"},
+        "ledger": {"type": "string"}, "spatial_model": {"type": "string"}
+      }
+    },
+    "units": {
+      "type": "object",
+      "required": ["time"],
+      "additionalProperties": false,
+      "properties": {
+        "time": {"const": "seconds"},
+        "time_origin": {"const": "beat_start"},
+        "distance": {"const": "metres"}
+      }
+    },
+    "register": {
+      "type": "object",
+      "required": ["tone", "source"],
+      "properties": {
+        "tone": {"type": "string", "minLength": 1, "description": "Performance register, e.g. restrained naturalism, broad comedy."},
+        "source": {"type": "string", "minLength": 1, "description": "Canon style rule or decision id with date."},
+        "scale_rule": {"type": "string", "description": "How performance scale follows shot size in this project."}
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^CH-[A-Z0-9_-]+$"},
+          "name": {"type": "string"},
+          "behaviour_profile": {"type": "string", "description": "Reference to the character's behaviour profile."}
+        }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "description": "Non-character world entities a look, stimulus or hand can refer to.",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Z]+-[A-Z0-9_-]+$"},
+          "kind": {"enum": ["object", "prop", "location", "opening", "sound_source", "offscreen_person"]},
+          "description": {"type": "string"},
+          "position_ref": {"type": "string", "description": "Mark, surface or spatial-model id."}
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/beat"}
+    }
+  },
+  "$defs": {
+    "beat": {
+      "type": "object",
+      "required": ["id", "duration_s", "timing_source", "performances"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^B[0-9]+[A-Za-z]?$"},
+        "shot_refs": {"type": "array", "items": {"type": "string"}},
+        "duration_s": {"type": "number", "exclusiveMinimum": 0},
+        "timing_source": {"enum": ["recorded_take", "walk_time", "animatic", "estimate"]},
+        "performances": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/performance"}},
+        "action": {"$ref": "#/$defs/action"}
+      }
+    },
+    "performance": {
+      "type": "object",
+      "required": ["character", "intention", "stimulus", "reaction", "gaze", "mechanics", "continuity_in", "continuity_out"],
+      "properties": {
+        "character": {"type": "string", "pattern": "^CH-[A-Z0-9_-]+$"},
+        "intention": {"type": "string", "pattern": "^[Tt]o [a-z]", "description": "Action played on the other: to + transitive verb."},
+        "action_verb": {"type": "string", "description": "Playable transitive verb (coax, warn, test)."},
+        "subtext": {"type": "string"},
+        "stimulus": {
+          "type": "object",
+          "required": ["source", "at_s"],
+          "properties": {
+            "source": {"type": "string", "minLength": 1, "description": "Character, target, line id, sound:<cue> or internal."},
+            "description": {"type": "string"},
+            "at_s": {"type": "number", "minimum": 0}
+          }
+        },
+        "reaction": {
+          "type": "object",
+          "required": ["description", "onset_s"],
+          "properties": {
+            "description": {"type": "string", "minLength": 1},
+            "onset_s": {"type": "number", "minimum": 0},
+            "kind": {"enum": ["visible", "held_back", "delayed", "withheld_by_decision"]}
+          }
+        },
+        "gaze": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/gaze"}},
+        "mechanics": {
+          "type": "object",
+          "required": ["face", "body", "hands"],
+          "properties": {
+            "face": {"type": "string", "minLength": 1},
+            "body": {"type": "string", "minLength": 1},
+            "hands": {"type": "string", "minLength": 1},
+            "head": {"type": "string"},
+            "breath": {"type": "string"}
+          }
+        },
+        "speech": {
+          "type": "object",
+          "properties": {
+            "lines": {"type": "array", "items": {"type": "string"}},
+            "delivery": {"type": "string", "description": "Rhythm, volume, intent of the read; not voice identity."},
+            "pauses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["after", "duration_s"],
+                "properties": {"after": {"type": "string"}, "duration_s": {"type": "number", "minimum": 0}}
+              }
+            },
+            "overlap_with": {"type": "string"}
+          }
+        },
+        "listening": {"type": "string", "description": "Behaviour while another character speaks."},
+        "interactions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["object", "hand", "action"],
+            "properties": {
+              "object": {"type": "string"},
+              "hand": {"enum": ["left", "right", "both", "none"]},
+              "action": {"enum": ["grasp", "hold", "release", "touch", "push", "pull", "pass", "receive", "place", "operate"]},
+              "surface": {"type": "string"},
+              "from_s": {"type": "number", "minimum": 0},
+              "to_s": {"type": "number", "minimum": 0}
+            }
+          }
+        },
+        "continuity_in": {"$ref": "#/$defs/state"},
+        "continuity_out": {"$ref": "#/$defs/state"},
+        "continuity_break": {
+          "type": "object",
+          "required": ["reason", "decision"],
+          "properties": {"reason": {"type": "string"}, "decision": {"type": "string"}}
+        },
+        "declared_departures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["check", "decision"],
+            "properties": {"check": {"type": "string"}, "decision": {"type": "string"}, "note": {"type": "string"}}
+          }
+        },
+        "scale_note": {"type": "string", "description": "How the beat reads at the planned shot size."},
+        "reference_takes": {"type": "array", "items": {"type": "string"}, "description": "Performance-library entry ids."}
+      }
+    },
+    "action": {
+      "type": "object",
+      "description": "Physical action in the beat, phrased for camera (fcc-performance references/action-design.md). Times are seconds from the beat start.",
+      "required": ["phases", "contact"],
+      "properties": {
+        "kind": {"enum": ["fight", "fall", "stunt", "throw", "chase", "dance", "athletic", "struggle", "other"]},
+        "performers": {"type": "array", "items": {"type": "string", "pattern": "^CH-[A-Z0-9_-]+$"}},
+        "phases": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/action_phase"}},
+        "contact": {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": {"enum": ["contact", "non-contact", "cheat"], "description": "contact: real touch with controlled force (push, grab, hold, lift); non-contact: no touch and none implied; cheat: a non-contact strike sold as contact by angle, reaction and sound."},
+            "sell_angle_note": {"type": "string", "description": "Camera side in world terms, what hides the gap or shows the contact, and the reaction and sound that sell it."}
+          }
+        },
+        "weight_and_momentum": {"type": "string", "description": "Masses, where the weight starts and goes, what stops the motion; cause -> effect."},
+        "safety_note": {"type": "string", "description": "What a stunt coordinator would refuse or require here, and how that limits what is plausible on screen."},
+        "split_for_generation": {
+          "type": "array",
+          "description": "The action divided into generable or coverable pieces, agreed with fcc-generation-planning; one main movement per piece.",
+          "items": {
+            "type": "object",
+            "required": ["piece"],
+            "properties": {
+              "piece": {"type": "string", "minLength": 1},
+              "phases": {"type": "array", "items": {"enum": ["preparation", "action", "reaction", "consequence"]}},
+              "shot_ref": {"type": "string"},
+              "t_start": {"type": "number", "minimum": 0},
+              "t_end": {"type": "number", "minimum": 0},
+              "method": {"type": "string", "description": "Capability or technique by name (motion reference, pose-conditioned, insert), never a provider."}
+            }
+          }
+        },
+        "continuity_out": {
+          "type": "object",
+          "description": "State the action leaves for the ledger (fcc-script-supervision).",
+          "properties": {"injury": {"type": "string"}, "props": {"type": "string"}, "wardrobe": {"type": "string"}, "note": {"type": "string"}}
+        },
+        "consent_route": {"type": "string", "description": "Intimate or consent-sensitive physical content: fcc-provenance-consent request or record id; the human intimacy coordinator."}
+      }
+    },
+    "action_phase": {
+      "type": "object",
+      "required": ["phase", "t_start", "t_end", "mechanics"],
+      "properties": {
+        "phase": {"enum": ["preparation", "action", "reaction", "consequence"]},
+        "by": {"type": "string", "description": "Character id performing this phase."},
+        "t_start": {"type": "number", "minimum": 0},
+        "t_end": {"type": "number", "minimum": 0},
+        "mechanics": {"type": "string", "minLength": 1, "description": "Observable mechanics: weight, contact point, direction, speed."}
+      }
+    },
+    "gaze": {
+      "type": "object",
+      "required": ["target", "from_s", "to_s"],
+      "properties": {
+        "target": {"type": "string", "minLength": 1},
+        "from_s": {"type": "number", "minimum": 0},
+        "to_s": {"type": "number", "minimum": 0},
+        "mode": {"enum": ["look", "glance", "hold", "avoid", "search", "eyes_closed"]},
+        "note": {"type": "string"}
+      }
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "posture": {"type": "string"},
+        "hands": {"type": "string"},
+        "props": {"type": "object", "description": "Prop id -> hand or surface."},
+        "gaze": {"type": "string"},
+        "breath": {"type": "string"},
+        "energy": {"enum": ["low", "medium", "high"]},
+        "wardrobe_state": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

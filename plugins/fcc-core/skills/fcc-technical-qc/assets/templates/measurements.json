@@ -1,0 +1,18 @@
+{
+  "schema": "fcc.qc_measurements@1",
+  "_comment": "Output of the qc.technical capability as consumed by scripts/check_qc.py. FIXED: keys. VARIABLE: values. A measurement is a scalar, or {value, unit, method, location}, or {values: [{value, location}]} for per-item metrics (caption events). Never type a value nobody measured; omit it and the line becomes UNKNOWN.",
+  "date": "2026-11-25",
+  "asset": {"id": "A-0907", "path": "media/deliver/printmaster_v4.wav", "sha256": "UNKNOWN", "version": 4},
+  "measured_by": [{"capability": "qc.technical", "tool": "loudness-meter", "tool_version": "5.1"}],
+  "measurements": {
+    "video.frame_rate": {"value": "24000/1001", "unit": "fps"},
+    "video.resolution": {"value": "3840x2160", "unit": "px"},
+    "audio.loudness_dialogue_gated": {"value": -26.4, "unit": "LKFS", "method": "BS.1770-1 dialogue-gated", "location": "full programme"},
+    "audio.true_peak_max": {"value": -1.6, "unit": "dBTP", "location": "01:12:44:03 ch L"},
+    "audio.sample_rate": {"value": 48000, "unit": "Hz"},
+    "audio.render_vs_mix_max_diff": {"value": 0, "unit": "samples"},
+    "captions.cps": {"unit": "cps", "values": [{"value": 18.2, "location": "event 0001"}, {"value": 22.4, "location": "event 0412"}]},
+    "captions.gap_frames": {"unit": "frames", "values": [{"value": 2, "location": "event 0001"}, {"value": 1, "location": "event 1412"}]},
+    "video.colour_primaries": {"value": "bt709", "unit": "tag"}
+  }
+}

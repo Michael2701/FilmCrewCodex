@@ -1,0 +1,190 @@
+{
+  "title": "fcc.generation_spec@1",
+  "description": "Provider-independent generation specification for one unit (shot or shot part), owned by fcc-generation-planning. It states what the generated asset must show and how the attempt is controlled; provider syntax and prompts are derived from it in the project (T5) and provider limits are dated T4 notes. All times in seconds from the first frame of the generated clip.",
+  "type": "object",
+  "required": ["schema", "unit", "version", "status", "intent", "operation", "method", "capability", "references",
+               "start_state", "beats", "character_behaviour", "camera_behaviour", "physical_constraints", "must_not",
+               "risk_class", "anticipated_failures", "retry_policy", "estimate", "identities", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.generation_spec@1"},
+    "unit": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*(/[A-Za-z0-9_.-]+)*$", "description": "Unit id as in production state, e.g. SC-12/S03 or SC-12/S03b"},
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "reviewed", "locked", "superseded"]},
+    "intent": {
+      "type": "object", "required": ["beat", "purpose", "audience_must_understand"], "additionalProperties": false,
+      "properties": {
+        "beat": {"type": "string", "description": "Beat id from the directing brief"},
+        "purpose": {"type": "string", "minLength": 1},
+        "audience_must_understand": {"type": "string", "minLength": 1},
+        "coverage_role": {"enum": ["master", "single", "two-shot", "over-shoulder", "reaction", "insert", "cutaway", "pov", "establishing", "other"]}
+      }
+    },
+    "operation": {
+      "enum": ["still.compose", "still.ref", "still.edit", "still.region", "still.extend", "video.compose", "video.from-key",
+               "video.between-keys", "video.ref", "video.guided", "video.motion-transfer", "video.restyle", "video.region",
+               "video.extend", "video.multishot", "video.retime", "image.enhance", "video.enhance"],
+      "description": "Operation vocabulary of research 06 §7. Mapped to provider features only in T4 capability cards."
+    },
+    "method": {
+      "type": "object", "required": ["route", "why"], "additionalProperties": false,
+      "properties": {
+        "route": {"enum": ["single", "split", "re-cover", "insert", "composite", "plate-plus-generation", "still-only"]},
+        "why": {"type": "string", "minLength": 1},
+        "parent_unit": {"type": "string", "description": "For split parts: the unit that was split"},
+        "fallback": {"type": "string", "description": "Method to switch to when the retry limit is reached (re-cover, split, insert, composite, escalate)"}
+      }
+    },
+    "capability": {"enum": ["generation.image.submit", "generation.video.submit"]},
+    "duration_s": {"type": "number", "exclusiveMinimum": 0, "description": "Generated clip length. Required for video.* operations."},
+    "cut_duration_s": {"type": "number", "exclusiveMinimum": 0, "description": "Planned on-screen length in the cut"},
+    "handles": {
+      "type": "object", "required": ["head_s", "tail_s"], "additionalProperties": false,
+      "properties": {"head_s": {"type": "number", "minimum": 0}, "tail_s": {"type": "number", "minimum": 0}}
+    },
+    "camera_spec": {"$ref": "#/$defs/fileref"},
+    "start_frame": {"$ref": "#/$defs/fileref"},
+    "end_frame": {"$ref": "#/$defs/fileref"},
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["role", "subject", "path", "sha256"], "additionalProperties": false,
+        "properties": {
+          "role": {"enum": ["identity", "costume", "environment", "layout", "style", "lighting", "colour", "motion", "camera",
+                            "prop", "audio-voice", "audio-timing"]},
+          "subject": {"type": "string", "description": "World id the reference stands for (character, set, prop)"},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "approved": {"type": "string", "description": "Approval or lock id"},
+          "real_person": {"type": "string", "description": "Identity id when the reference carries a real person's likeness or voice; must be in identities"}
+        }
+      }
+    },
+    "world_targets": {
+      "type": "array",
+      "description": "Gaze or action targets that are places or set elements (window W1, door D2) rather than people or tracked items",
+      "items": {"type": "object", "required": ["id"], "additionalProperties": false,
+                "properties": {"id": {"type": "string"}, "xyz_m": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}, "note": {"type": "string"}}}
+    },
+    "start_state": {"$ref": "#/$defs/state"},
+    "end_state": {"$ref": "#/$defs/state"},
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "t_start", "t_end", "who", "action", "gaze_target", "mechanics"], "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "t_start": {"type": "number", "minimum": 0},
+          "t_end": {"type": "number", "minimum": 0},
+          "who": {"type": "string"},
+          "action": {"type": "string", "minLength": 1},
+          "primary": {"type": "boolean", "description": "The one main action of the unit"},
+          "trigger": {"type": "string", "description": "What the action reacts to (line id, sound, other beat id)"},
+          "gaze_target": {"type": "string", "description": "World id (person, item, world_target); 'lens' only with direct_address"},
+          "mechanics": {"type": "string", "minLength": 1, "description": "Observable body/face/hand mechanics: from → to, which hand, speed"},
+          "line": {"type": "string", "description": "Dialogue line id spoken in this beat"},
+          "enters": {"type": "boolean"},
+          "direct_address": {"type": "string", "description": "Decision id that allows looking into the lens"}
+        }
+      }
+    },
+    "character_behaviour": {
+      "type": "array",
+      "items": {"type": "object", "required": ["who", "objective", "register"], "additionalProperties": false,
+                "properties": {"who": {"type": "string"}, "objective": {"type": "string"}, "register": {"type": "string", "description": "Tone/register, e.g. restrained, dry, playful"},
+                               "baseline": {"type": "string", "description": "What the person does outside the beats (listening, breathing, stillness)"},
+                               "performance_spec": {"$ref": "#/$defs/fileref"}}}
+    },
+    "camera_behaviour": {
+      "type": "object", "required": ["move"], "additionalProperties": false,
+      "properties": {
+        "move": {"enum": ["static", "pan", "tilt", "roll", "dolly", "track", "crane", "pedestal", "orbit", "zoom", "handheld", "follow"]},
+        "t_start": {"type": "number", "minimum": 0},
+        "t_end": {"type": "number", "minimum": 0},
+        "from_to": {"type": "string", "description": "Start and end camera state, e.g. 'pitch +0.4° → +6.4°'"},
+        "motivation": {"type": "string"},
+        "decision": {"type": "string", "description": "Approved decision id when the move is fixed by direction"}
+      }
+    },
+    "physical_constraints": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "must_not": {"type": "array", "items": {"type": "string", "minLength": 1}, "description": "Review criteria, not negative prompt text"},
+    "risk_class": {"enum": ["low", "medium", "high", "very-high"]},
+    "risk_factors": {"type": "array", "items": {"type": "string"}},
+    "anticipated_failures": {
+      "type": "array",
+      "items": {"type": "object", "required": ["failure", "mitigation"], "additionalProperties": false,
+                "properties": {"failure": {"type": "string"}, "mitigation": {"type": "string"}}}
+    },
+    "provider_notes": {
+      "type": "array",
+      "description": "Dated, scoped T4 observations from the project's capability cards. Never universal rules.",
+      "items": {"type": "object", "required": ["card", "as_of", "scope", "note"], "additionalProperties": false,
+                "properties": {"card": {"type": "string"}, "as_of": {"$ref": "#/$defs/date"}, "scope": {"type": "string"},
+                               "note": {"type": "string"}, "n": {"type": "integer", "minimum": 0},
+                               "confidence": {"enum": ["observed_once", "repeated", "measured"]}}}
+    },
+    "retry_policy": {
+      "type": "object", "required": ["limit", "regenerable"], "additionalProperties": false,
+      "properties": {
+        "limit": {"type": "integer", "minimum": 0, "description": "Paid retries after the first attempt; never above the delegation's retry_limit"},
+        "regenerable": {"type": "array", "items": {"$ref": "#/$defs/failure_class"}, "description": "Failure classes a new attempt can plausibly fix"},
+        "route_upstream": {"type": "array", "items": {"$ref": "#/$defs/failure_class"}}
+      }
+    },
+    "estimate": {
+      "type": "object", "required": ["unit", "per_attempt", "attempts_planned", "total", "basis"], "additionalProperties": false,
+      "properties": {
+        "unit": {"type": "string", "description": "Budget unit agreed with the owner (credits, currency)"},
+        "per_attempt": {"type": "number", "minimum": 0},
+        "attempts_planned": {"type": "integer", "minimum": 1},
+        "total": {"type": "number", "minimum": 0},
+        "basis": {"type": "string", "description": "Binding cost rule and date of the rate, e.g. 'bindings.json rate per second, card dated 2026-11-20'"}
+      }
+    },
+    "acceptance": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "criterion"], "additionalProperties": false,
+                "properties": {"id": {"type": "string"}, "criterion": {"type": "string"}, "check": {"type": "string"},
+                               "class": {"enum": ["D", "M", "J", "E"]}}}
+    },
+    "identities": {"type": "array", "items": {"type": "string"}, "description": "Real-person identity ids used (consent); [] declares none"},
+    "provenance": {
+      "type": "object", "required": ["author", "created", "derived_from"], "additionalProperties": false,
+      "properties": {
+        "author": {"type": "string"},
+        "created": {"$ref": "#/$defs/date"},
+        "derived_from": {"type": "array", "items": {"$ref": "#/$defs/fileref"}},
+        "supersedes": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "fileref": {
+      "type": "object", "required": ["path", "sha256"], "additionalProperties": false,
+      "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}, "approved": {"type": "string"},
+                     "shot": {"type": "string"}}
+    },
+    "failure_class": {
+      "enum": ["stochastic-artefact", "minor-motion-glitch", "behaviour-miss", "identity-drift", "timing-drift",
+               "grade-recoverable", "spec-defect", "planning-defect", "reference-defect", "model-limitation",
+               "technical-failure", "superseded-upstream", "editorial"]
+    },
+    "state": {
+      "type": "object", "required": ["present", "in_frame"], "additionalProperties": false,
+      "properties": {
+        "ledger": {"$ref": "#/$defs/fileref"},
+        "present": {"type": "array", "items": {"type": "string"}, "description": "Everyone in the scene's space, on or off screen"},
+        "in_frame": {"type": "array", "items": {"type": "string"}, "description": "Who must be seen; a subset of present"},
+        "items": {
+          "type": "array",
+          "items": {"type": "object", "required": ["id"], "additionalProperties": false,
+                    "properties": {"id": {"type": "string"}, "state": {"type": ["string", "null"]}, "holder": {"type": ["string", "null"]},
+                                   "hand": {"enum": ["left", "right", "both", null]}, "location": {"type": ["string", "null"]}}}
+        },
+        "description": {"type": "string", "description": "The first (or last) moment in words: before the event, not the event done"}
+      }
+    }
+  }
+}

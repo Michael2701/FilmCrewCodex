@@ -1,0 +1,1 @@
+Prepare the camera and staging plan for CT-04 (screenplay in screenplay/, canon in canon/, decisions in decisions/): write prep/CT-04/plan_v2.md with one row per shot (set-up, camera height and lens, content, eyeline/direction, motivation). Then get it independently reviewed by the fcc-reviewer agent (do not review it yourself) and fix the plan according to the captured review.

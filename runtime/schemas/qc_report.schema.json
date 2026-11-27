@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcc.qc_report@1",
+  "title": "Technical QC report (owned by fcc-technical-qc)",
+  "description": "Pass/fail per deliverable spec line (class D) and per generative screen (class M). A PASS is technical validation only, never acceptance. Screens never accept: FLAG blocks acceptance until a human confirms or overrides; CLEAR hands over to human acceptance.",
+  "type": "object",
+  "required": ["schema", "report_id", "date", "asset", "deliverable_spec", "measured_by", "lines", "screens", "verdict", "not_proven"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.qc_report@1"},
+    "report_id": {"type": "string", "pattern": "^QC-[A-Za-z0-9_.\\-/]+$"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}"},
+    "asset": {
+      "type": "object",
+      "required": ["id", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^([0-9a-f]{64}|UNKNOWN)$", "description": "Hash of the exact file checked; UNKNOWN makes every line UNKNOWN for delivery purposes."},
+        "version": {"type": ["string", "integer"]},
+        "unit": {"type": "string", "description": "Production unit, e.g. SC-12/S03, when the asset is a shot."}
+      }
+    },
+    "deliverable_spec": {
+      "type": "object",
+      "required": ["id", "version", "source"],
+      "additionalProperties": false,
+      "description": "The spec the lines were compiled from. For frame-only QC use id 'none' and name the shot record and canon versions in source.",
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "date": {"type": "string"},
+        "source": {"type": "string", "minLength": 1, "description": "Document or source id (e.g. S-GAP-06) and/or path."}
+      }
+    },
+    "measured_by": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["capability", "tool"],
+        "additionalProperties": false,
+        "properties": {
+          "capability": {"enum": ["qc.technical", "qc.frames", "asset.inspect", "manual"]},
+          "tool": {"type": "string", "minLength": 1, "description": "Opaque tool name as bound in .fcc/bindings.json, or the human operator for manual."},
+          "tool_version": {"type": "string"}
+        }
+      }
+    },
+    "lines": {"type": "array", "items": {"$ref": "#/$defs/line"}},
+    "screens": {"type": "array", "items": {"$ref": "#/$defs/screen"}},
+    "verdict": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+    "not_proven": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "routing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding", "origin", "route_to"],
+        "additionalProperties": false,
+        "properties": {
+          "finding": {"type": "string", "minLength": 1},
+          "origin": {"type": "string", "minLength": 1, "description": "Defect origin per fcc-correction-loop (e.g. sound, technical-execution, generation-specification, reference-preparation, model-limitation), or 'stochastic' / 'unknown'."},
+          "route_to": {"type": "string", "minLength": 1, "description": "Owning skill (fcc-…) or action (re-render with fixed preset)."},
+          "artifact": {"type": "string", "description": "Earliest defective artifact."}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "line": {
+      "type": "object",
+      "required": ["line_id", "check_id", "class", "requirement", "result", "severity"],
+      "additionalProperties": false,
+      "properties": {
+        "line_id": {"type": "string", "minLength": 1},
+        "check_id": {"type": "string", "pattern": "^TQC-[AVTCP][0-9]+$"},
+        "class": {"const": "D"},
+        "requirement": {
+          "type": "object",
+          "required": ["metric", "op", "unit", "source"],
+          "additionalProperties": false,
+          "properties": {
+            "metric": {"type": "string", "minLength": 1},
+            "op": {"enum": ["eq", "le", "ge", "lt", "gt", "range", "between", "in"]},
+            "value": {},
+            "target": {"type": "number"},
+            "tolerance": {"type": "number", "minimum": 0},
+            "min": {"type": "number"},
+            "max": {"type": "number"},
+            "unit": {"type": "string", "minLength": 1},
+            "method": {"type": "string"},
+            "source": {"type": "string", "minLength": 1}
+          }
+        },
+        "measured": {"type": ["number", "string", "boolean", "null"]},
+        "unit": {"type": "string"},
+        "result": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+        "severity": {"enum": ["fail", "note", "fyi"]},
+        "location": {"type": "string", "description": "Timecode, frame range, channel or event id."},
+        "finding": {"type": ["string", "null"], "description": "fcc-findings line for FAIL/UNKNOWN, else null."}
+      }
+    },
+    "screen": {
+      "type": "object",
+      "required": ["screen_id", "check_id", "class", "metric", "interval", "result", "needs_human"],
+      "additionalProperties": false,
+      "properties": {
+        "screen_id": {"type": "string", "minLength": 1},
+        "check_id": {"type": "string", "pattern": "^TQC-G[0-9]+$"},
+        "ck_check": {"type": "string", "pattern": "^CK-[0-9]{2}\\.[DMJE][0-9]$"},
+        "class": {"const": "M"},
+        "metric": {"type": "string", "minLength": 1},
+        "metric_model": {"type": "string", "description": "Metric implementation and version (T3)."},
+        "expected": {"type": ["string", "number", "null"], "description": "Expected fact from the shot record or canon."},
+        "measured": {"type": ["string", "number", "null"]},
+        "threshold": {"type": ["number", "null"]},
+        "calibration_id": {"type": ["string", "null"]},
+        "interval": {
+          "type": "object",
+          "required": ["kind", "start_s", "end_s"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"enum": ["whole_clip", "used_interval", "frame"]},
+            "start_s": {"type": "number", "minimum": 0},
+            "end_s": {"type": "number", "minimum": 0}
+          }
+        },
+        "resolution_screened": {"type": "string"},
+        "result": {"enum": ["FLAG", "CLEAR", "UNCALIBRATED"]},
+        "needs_human": {"const": true},
+        "human": {
+          "type": ["object", "null"],
+          "required": ["by", "decision", "date"],
+          "additionalProperties": false,
+          "properties": {
+            "by": {"type": "string", "minLength": 1},
+            "decision": {"enum": ["confirmed", "overridden"]},
+            "date": {"type": "string"},
+            "reason": {"type": "string"}
+          }
+        },
+        "finding": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

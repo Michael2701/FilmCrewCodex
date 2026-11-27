@@ -1,0 +1,56 @@
+# Voice identity — schema runtime/schemas/voice_identity.schema.json (fcc.voice_identity@1). Owner: fcc-dialogue-voice.
+# FIXED = structure and vocabulary; VARIABLE = per character. Identity only: how a line is READ is fcc-performance.
+# Approval of the voice is the owner's (reserved); the agent prepares options and keeps the spec.
+# Validate: python3 -I .fcc/runtime/fcc.py validate voice_identity <file>
+schema: fcc.voice_identity@1            # FIXED
+character: CH-ODELL                     # VARIABLE: canon character id
+version: 1
+status: options-prepared                # FIXED vocabulary: draft | options-prepared | in-review | approved | superseded
+approval_ref: null                      # owner approval record id once approved; never written by the agent
+source:
+  voice_brief: casting/voice-brief-odell.md@v2      # from fcc-casting-identity
+  identity_spec: canon/characters/odell.yaml@v3
+  screenplay: screenplay/CT-04.md@locked-2026-11-19
+identity:                               # FIXED keys; listening terms, not adjectives of emotion
+  timbre: "warm, slightly husky, chest resonance; no breathiness"
+  pitch: "low-mid for a woman in her sixties; narrow habitual range, rises only under pressure"
+  age_impression: "60-65"
+  accent_dialect: "rural Midwestern US, 1950s; canon/world/period-speech.md#midwest"
+  languages: [en-US]
+  pace: {habitual: "deliberate, short phrases, pauses before names", syllables_per_s: [3.0, 4.2]}
+  register: "formal in court, plain vocabulary, careful articulation"
+  idiolect: ["breath before answering", "drops the final g in -ing words"]
+invariants:                             # what never changes without an owner change request
+  - {id: VI-ODELL-01, attribute: timbre, value: "warm husky chest voice", check: "speaker similarity M (CAL-ODELL-1) + listening J"}
+  - {id: VI-ODELL-02, attribute: accent_dialect, value: "rural Midwestern 1950s", check: "listening J against approved take T-03"}
+  - {id: VI-ODELL-03, attribute: language, value: "en-US only (consent scope)", check: "D: line spec language"}
+allowed_variation:                      # the range a performance may use
+  - {attribute: volume, range: "quiet to firm; never shouting", condition: "court decorum"}
+  - {attribute: pace, range: "slows on 'I saw him.'", condition: "beat B4 turn"}
+pronunciation:
+  - {term: Tomas, say_as: "TOH-mahs", source: "canon/characters/tomas.yaml"}
+route:
+  kind: recorded_performer              # recorded_performer | speech_to_speech | synthesis | dub | undecided
+  # capability: generation.audio.voice   # only for speech_to_speech, synthesis or dub routes
+  performer_id: ID-PERF-017             # consent identity id
+  decision_ref: D-9
+reference:
+  asset_id: A-VREF-ODELL-01
+  sha256: UNKNOWN                       # measured hash; UNKNOWN blocks generation from this reference
+  duration_s: 42.0
+  dry: true                             # close, dry; room colour leaks into every derived line
+  capture: "cardioid at 30 cm, treated booth, 48 kHz/24-bit, noise floor -62 dBFS"
+  date: "2026-11-18"
+consent:
+  status: pending                       # not_required_synthetic | pending | verified | insufficient | revoked
+  consent_ref: null
+  identities: [ID-PERF-017]
+  scope: {project: courtroom-1957, languages: [en-US], uses: [dialogue, ADR], expires: "2027-12-31"}
+  hand_off: fcc-provenance-consent      # FIXED
+continuity_checks:
+  speaker_similarity: {status: uncalibrated, metric: "speaker-embedding cosine (model per bindings)", threshold: null,
+                       calibration_id: null, next_closest: CH-HALLORAN}
+  intelligibility: "transcript of every take vs locked text; word differences listed"
+  listening_review: "blind A/B against approved takes of earlier scenes"
+history: []
+notes: "Voice options A/B/C prepared 2026-11-24; owner decision pending (Q-12)."

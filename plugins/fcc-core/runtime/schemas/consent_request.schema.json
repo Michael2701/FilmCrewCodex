@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcc.consent_request@1",
+  "title": "Consent record request and scope (owned by fcc-provenance-consent)",
+  "description": "The full scope of one real person's consent for one identity id: likeness kinds, uses as capability names, purposes, alteration types, languages, territories, media, validity, minors/post-mortem, training, revocation, replica assets and custody. Drafted by the agent; the signed release is held by the legal human (evidence_ref); the owner signs the runtime consent record (fcc owner draft-consent / sign), whose id is entered in runtime_record. The runtime gate (G-CONSENT) checks only identity x capability x validity of that record; every other dimension here is checked by fcc-provenance-consent. This document is not legal advice and not consent by itself.",
+  "type": "object",
+  "required": ["schema", "request_id", "project_id", "identity", "person", "likeness_kinds", "uses", "purposes", "alteration_types", "languages", "territories", "media", "valid_from", "valid_until", "training", "revocation", "evidence_ref", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.consent_request@1"},
+    "request_id": {"type": "string", "pattern": "^CNSQ-[A-Za-z0-9_.\\-]+$"},
+    "project_id": {"type": "string", "minLength": 1},
+    "identity": {"type": "string", "minLength": 1, "description": "Identity id used in locks, approvals and specs"},
+    "person": {
+      "type": "object", "required": ["role"], "additionalProperties": false,
+      "properties": {
+        "role": {"type": "string", "minLength": 1, "description": "e.g. 'lead performer', 'documentary subject' — no private contact data in the project"},
+        "represented_by": {"type": "string", "description": "agency / legal contact role"},
+        "minor": {"type": "boolean"},
+        "deceased": {"type": "boolean"},
+        "guardian_or_estate_ref": {"type": ["string", "null"]}
+      }
+    },
+    "likeness_kinds": {"type": "array", "minItems": 1, "items": {"enum": ["face", "body", "voice", "name", "signature-performance", "other"]}},
+    "uses": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z]+(\\.[a-z_]+)+$"}, "description": "Capability names, e.g. generation.video.submit; becomes the runtime record's uses"},
+    "purposes": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "This project; scenes/roles; promo/trailer if included"},
+    "excluded_purposes": {"type": "array", "items": {"type": "string"}},
+    "alteration_types": {"type": "array", "minItems": 1, "items": {"enum": ["none", "cosmetic", "timing", "continuity", "new-performance", "unperformed-dialogue", "translation", "dubbing-synthetic-voice", "age-change", "other"]}},
+    "languages": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "BCP 47 tags or '*' for any"},
+    "territories": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "ISO 3166 codes, region names, or 'worldwide'"},
+    "media": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "festival, theatrical, streaming, broadcast, promo, ... or '*'"},
+    "valid_from": {"$ref": "#/$defs/date"},
+    "valid_until": {"$ref": "#/$defs/date"},
+    "post_mortem": {"enum": ["not-permitted", "permitted-with-estate", "not-applicable"]},
+    "training": {"enum": ["not-permitted", "permitted-in-scope"], "description": "Default not-permitted"},
+    "revocation": {
+      "type": "object", "required": ["how", "effect_on_existing"], "additionalProperties": false,
+      "properties": {"how": {"type": "string"}, "effect_on_existing": {"type": "string"}, "revoked_on": {"type": ["string", "null"]}}
+    },
+    "replica_assets": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "kind", "custody"], "additionalProperties": false,
+                "properties": {"id": {"type": "string"}, "kind": {"enum": ["identity-pack", "voice-model", "embedding", "scan", "fine-tuned-weights", "recordings", "other"]},
+                               "custody": {"type": "string", "description": "storage class, who has access, third-party retention"},
+                               "deletion_on_revocation": {"type": "string"}}}
+    },
+    "evidence_ref": {"type": "string", "minLength": 1, "description": "Reference to the signed release held by the legal human (never the contract itself)"},
+    "status": {"enum": ["draft", "sent-to-legal", "signed", "revoked", "expired"], "description": "signed only once the owner-signed runtime record exists and verifies (fcc records)"},
+    "runtime_record": {"type": ["string", "null"], "description": "Id of the signed runtime consent record (CNS-...)"},
+    "draft_command": {"type": "string"},
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+  }
+}

@@ -1,0 +1,100 @@
+# blocking — staging as checkable data (schema: runtime/schemas/blocking.schema.json, fcc.blocking@1)
+# FIXED  = structure and conventions every blocking must keep (field names, units, axes block, enums).
+# VARIABLE = values for this scene. The values below are a fictional example (two people, one table, one door)
+#            that passes blocking_check and camera_check; replace them, never delete fields to "make it pass".
+# Validate: python3 -I .fcc/runtime/fcc.py validate blocking <file>; feasibility: blocking.validate
+#           (mock: scripts/blocking_check.py <file>).
+schema: fcc.blocking@1                     # FIXED
+id: BLK-SC-07-v1                           # VARIABLE
+unit: SC-07                                # VARIABLE: scene/segment id in production state
+version: 1
+status: draft                              # draft -> validated (all checks PASS at the declared depth) -> reviewed -> locked
+scene_model: {id: SET-EXAMPLE-ROOM, version: 3}   # VARIABLE: environment version the snapshot comes from
+directing_ref: prep/SC-07/directing-brief.md#staging   # VARIABLE: the intent this realises (directing owns it)
+units: {length: m, angle: deg, time: s}    # FIXED
+axes:                                      # FIXED structure; VARIABLE values. Identical in every camera_spec of the scene.
+  up: "+Z"
+  handedness: right
+  yaw_zero_axis: "+X"                      # yaw/facing 0 deg points +X (east)
+  yaw_positive_toward: "+Y"                # 90 deg points +Y (north): counter-clockwise seen from above
+  pitch_positive: up
+  roll_positive: clockwise_from_behind
+  floor_height_m: 0.0
+  x: east
+  y: north
+  z: up
+  origin: SW floor corner of the room
+  description: "X east, Y north, Z up, right-handed, metres, origin SW floor corner"
+duration_s: 8.0
+validation_depth:                          # FIXED before the first review round (RQ-04); scale to risk
+  level: discs_and_doors                   # discs | discs_and_doors | posed_proxies | mesh
+  sample_step_s: 0.1
+  door_step_deg: 2
+  reason: "dialogue at a table; one door entrance; no stunts or tight passes"
+characters:                                # VARIABLE values; numbers from canon or character.inspect_geometry, never guessed silently
+  - id: CHAR-A
+    canon_ref: canon/characters/char-a.md#body
+    height_m: 1.75
+    eye_height_m: {standing: 1.635, kneeling: 1.04}
+    seated_eye_above_seat_m: 0.80          # eye height above the seat surface (not a fraction of standing height)
+    head_top_above_eye_m: 0.115
+    shoulder_height_m: {standing: 1.435}
+    seated_shoulder_above_seat_m: 0.60
+    arm_reach_m: 0.744
+    body: {shoulder_width_m: 0.51, depth_m: 0.26}
+    source: canon                          # canon | inspected | estimated (estimated values are listed as assumptions)
+  - id: CHAR-B
+    canon_ref: canon/characters/char-b.md#body
+    height_m: 1.62
+    eye_height_m: {standing: 1.51, kneeling: 0.96}
+    seated_eye_above_seat_m: 0.745
+    head_top_above_eye_m: 0.11
+    shoulder_height_m: {standing: 1.33}
+    seated_shoulder_above_seat_m: 0.557
+    arm_reach_m: 0.69
+    body: {shoulder_width_m: 0.45, depth_m: 0.25}
+    source: canon
+environment:                               # snapshot from scene.inspect (world-space boxes); never typed from a description
+  source: "scene.inspect SET-EXAMPLE-ROOM v3"
+  obstacles:
+    - {id: WALL-S1, kind: wall, bounds_min: [-0.1, -0.1, 0.0], bounds_max: [0.55, 0.0, 2.7]}
+    - {id: WALL-S2, kind: wall, bounds_min: [1.45, -0.1, 0.0], bounds_max: [4.1, 0.0, 2.7]}
+    - {id: TABLE-1, kind: table, bounds_min: [1.6, 1.4, 0.0], bounds_max: [2.4, 2.2, 0.75], knee_clearance_m: 0.35}
+    - {id: CHAIR-W, kind: seat, bounds_min: [1.05, 1.575, 0.0], bounds_max: [1.5, 2.025, 0.9], seat_height_m: 0.45}
+    - {id: CHAIR-E, kind: seat, bounds_min: [2.5, 1.575, 0.0], bounds_max: [2.95, 2.025, 0.9], seat_height_m: 0.45}
+    - {id: CUP-1, kind: prop, bounds_min: [2.11, 1.66, 0.75], bounds_max: [2.19, 1.74, 0.85], occluder: true}
+  doors:
+    - id: DOOR-S                           # closed leaf runs hinge -> latch; opens into the room (+Y side)
+      hinge_point: [0.6, 0.0]
+      latch_point: [1.4, 0.0]
+      swing_sign: positive                 # opening increases the leaf heading (toward +Y here)
+      max_open_deg: 95
+      handle_from_hinge_m: 0.72
+      handle_height_m: 1.0
+      leaf_height_m: 2.05
+marks:
+  - {id: M-OUT, position_m: [1.0, -0.45], note: "corridor side of DOOR-S"}
+  - {id: M-CHAIR-W-SIDE, position_m: [0.72, 1.80], note: "beside CHAIR-W, clear of it"}
+tracks:                                    # positions interpolate linearly between keys; pose holds until the next key
+  - character: CHAR-A
+    keys:
+      - {t_s: 0.0, mark: M-OUT, pose: standing, facing_deg: 90, look_at: DOOR-S, action: "pushes DOOR-S open", motivation: "comes home late; expects an empty room"}
+      - {t_s: 1.0, mark: M-OUT, pose: standing, facing_deg: 90, look_at: CHAR-B}
+      - {t_s: 2.2, position_m: [1.0, 0.9], pose: walking, facing_deg: 90, look_at: CHAR-B}
+      - {t_s: 2.9, position_m: [0.72, 1.2], pose: walking, facing_deg: 90, look_at: CHAR-B}
+      - {t_s: 3.5, mark: M-CHAIR-W-SIDE, pose: standing, facing_deg: 0, look_at: CHAR-B}
+      - {t_s: 3.9, position_m: [1.28, 1.80], pose: seated, seat: CHAIR-W, facing_deg: 0, look_at: CHAR-B}
+  - character: CHAR-B
+    keys:
+      - {t_s: 0.0, position_m: [2.72, 1.80], pose: seated, seat: CHAIR-E, facing_deg: 180, look_at: CHAR-A}
+door_states:                               # every door in the snapshot has a state over time (RQ-07)
+  - door: DOOR-S
+    keys:
+      - {t_s: 0.0, open_deg: 0}
+      - {t_s: 0.2, open_deg: 0, by: CHAR-A}
+      - {t_s: 1.0, open_deg: 85}
+interactions:                              # every hand contact names the object/door and the hand; reach is checked
+  - {id: I-1, character: CHAR-A, t_s: 0.2, kind: open_door, door: DOOR-S, hand: right}
+  - {id: I-2, character: CHAR-B, t_s: 6.0, kind: grasp, object: CUP-1, target_m: [2.15, 1.70, 0.80], hand: left}
+declared_departures: []                    # {check, decision (id + date), note} for approved exceptions
+notes: "Example only. Replace every VARIABLE value from canon, scene.inspect and the directing brief."

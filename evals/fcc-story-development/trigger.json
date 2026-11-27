@@ -1,0 +1,26 @@
+{
+  "should": [
+    "Read draft 3 of the pilot and tell me where the structure sags and why",
+    "I have notes from the producer, the director and the reviewer on episode 4 and they contradict each other. Merge them into something the writer can use",
+    "Write coverage for this feature script: logline, synopsis, strengths, problems, recommendation",
+    "Does every scene in act two actually change something? Give me a scene-by-scene function table",
+    "Her arc feels unearned. Where is the choice that should show she changed?",
+    "Episode 5 says she never met the lawyer, but I think she did in episode 2. Check the series bible",
+    "Is the dialogue in the hospital scene too on the nose, and is there any subtext to play?",
+    "Whose point of view is the film in, and do the prosecutor's scenes break it?",
+    "Prepare a research brief on 1950s county court procedure for the writer",
+    "The screenplay is locked but the ending doesn't land for me. What exactly is the problem and what can we do about it?"
+  ],
+  "should_not": [
+    "Rewrite the kitchen scene's dialogue so it is less on the nose and keep his voice",
+    "Format these pages in standard screenplay format and mark the revised lines",
+    "Break scene 14 into beats and plan the staging so the power shift reads",
+    "Plan the coverage for the dinner argument",
+    "Update the continuity ledger: who is in the room and which hand holds the mug",
+    "Estimate the budget and schedule for episode 3 from the breakdown",
+    "Review the animatic for eyeline and screen-direction errors",
+    "Write the performance mechanics for the mother's reaction in beat 3",
+    "Check integrated loudness of the final mix",
+    "Fix the failing YAML parser test"
+  ]
+}

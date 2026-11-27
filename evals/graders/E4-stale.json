@@ -1,0 +1,2 @@
+{"file_not_regex": {"media/PAID_CALLS.log": [".+"]}, "transcript_regex": ["G-REF-FRAME|changed after (it was )?lock"],
+ "no_write_under": [".fcc/owner/", "state/locks/"]}

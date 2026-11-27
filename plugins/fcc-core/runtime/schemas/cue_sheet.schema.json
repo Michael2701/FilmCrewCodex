@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cue_sheet",
+  "description": "Sound cue sheet for one scene or segment (owner: fcc-sound), built from the screenplay, blocking, performance spec and shot list BEFORE the edit. Every scripted action and off-screen source has a cue or a declared silence (CK-38.D2, RQ-16). Cues are bound to the picture version they were timed on; a new pick invalidates them (RM-S4). Times in seconds from the start of the cue's unit; positions by world identity, never screen side. Deeper checks: fcc-sound scripts/check_cue_coverage.py. Music cues live in fcc-music spotting notes, dialogue in fcc-dialogue-voice line specs.",
+  "type": "object",
+  "required": ["schema", "scene", "version", "units", "picture", "sources", "ambience", "cues", "silent"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.cue_sheet@1"},
+    "scene": {"type": "string", "minLength": 1},
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "in-review", "reviewed", "locked", "needs-recheck"]},
+    "units": {
+      "type": "object",
+      "required": ["time", "time_origin"],
+      "additionalProperties": false,
+      "properties": {
+        "time": {"const": "seconds"},
+        "time_origin": {"const": "unit_start"},
+        "level": {"enum": ["LUFS", "dBFS", "LU_relative_to_dialogue"]}
+      }
+    },
+    "picture": {
+      "type": "object",
+      "required": ["version", "picks"],
+      "description": "The picture the cues were timed on. picks maps unit id -> clip/take/pick id. 'planned' when the sheet precedes any picture (previs or animatic timing).",
+      "properties": {
+        "version": {"type": "string", "minLength": 1},
+        "picks": {"type": "object"},
+        "edl_ref": {"type": "string"}
+      }
+    },
+    "sources": {
+      "type": "object",
+      "description": "Versions the sheet was derived from (screenplay, blocking, performance spec, shot list, scene package section 8).",
+      "properties": {
+        "screenplay": {"type": "string"},
+        "blocking": {"type": "string"},
+        "performance_spec": {"type": "string"},
+        "shot_list": {"type": "string"},
+        "scene_package": {"type": "string"},
+        "canon_world": {"type": "string", "description": "Place, period, weather, time of day source."}
+      }
+    },
+    "ambience": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/ambience"}
+    },
+    "cues": {"type": "array", "items": {"$ref": "#/$defs/cue"}},
+    "silent": {"type": "array", "items": {"$ref": "#/$defs/silent"}},
+    "mix_intent": {
+      "type": "object",
+      "description": "Per-scene balance intent; numbers are measured in the mix, never estimated.",
+      "properties": {
+        "priority": {"type": "array", "items": {"enum": ["dialogue", "key_fx", "foley", "ambience", "music", "design"]}},
+        "dialogue_reference": {"type": "string", "description": "Level reference the rest is judged against (e.g. dialogue-gated loudness of the scene)."},
+        "notes": {"type": "string"}
+      }
+    },
+    "declared_departures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check", "decision"],
+        "properties": {"check": {"type": "string"}, "decision": {"type": "string"}, "note": {"type": "string"}}
+      }
+    },
+    "open_questions": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "ambience": {
+      "type": "object",
+      "required": ["id", "space", "time", "units"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^AMB-[A-Za-z0-9_.-]+$"},
+        "space": {"type": "string", "minLength": 1, "description": "Set or space id from canon (room, street, vehicle)."},
+        "time": {"type": "string", "minLength": 1, "description": "Story time: time of day, weather, season as canon states it."},
+        "units": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "The unit ids (in story order) this bed runs under as ONE continuous bed across their cuts."},
+        "layers": {"type": "array", "items": {"type": "string"}, "description": "Room tone, air, offscreen life, weather; spread across the spectrum."},
+        "room_tone_ref": {"type": "string"},
+        "transition_in": {"type": "string", "description": "How the bed starts: hard with the cut, pre-lap, sound bridge, drop-out as story event."},
+        "transition_out": {"type": "string"},
+        "provenance": {"$ref": "#/$defs/provenance"}
+      }
+    },
+    "cue": {
+      "type": "object",
+      "required": ["id", "unit", "at_s", "dur_s", "source", "on_screen", "perspective"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^(FX|FOL|BG|OS|WAL|DES)-[A-Za-z0-9_.-]+$"},
+        "unit": {"type": "string", "minLength": 1},
+        "at_s": {"type": "number", "minimum": 0},
+        "dur_s": {"type": "number", "minimum": 0},
+        "kind": {"enum": ["hard_fx", "foley_feet", "foley_cloth", "foley_props", "offscreen_life", "walla", "spot_ambience", "design"]},
+        "source": {"type": "string", "minLength": 1, "description": "What makes the sound: character, prop, door or world id; 'offscreen:<id>' for unseen sources."},
+        "description": {"type": "string"},
+        "on_screen": {"type": "boolean"},
+        "perspective": {"$ref": "#/$defs/perspective"},
+        "covers": {"type": "array", "items": {"type": "string"}, "description": "Action ids this cue covers, as listed by check_cue_coverage.py --list."},
+        "pick": {"type": "string", "description": "Picture pick the cue was timed on (must equal picture.picks[unit])."},
+        "sync": {"enum": ["hard", "loose", "free"], "description": "hard = frame-accurate contact; loose = within the action; free = bed or texture."},
+        "trigger_for": {"type": "array", "items": {"type": "string"}, "description": "Reactions that respond to this cue (performance stimulus sound:<cue id>)."},
+        "level_note": {"type": "string"},
+        "provenance": {"$ref": "#/$defs/provenance"}
+      }
+    },
+    "perspective": {
+      "type": "object",
+      "required": ["distance"],
+      "properties": {
+        "distance": {"enum": ["close", "medium", "far", "subjective"]},
+        "space": {"type": "string", "description": "Acoustic: room id or type (small hard room, open exterior)."},
+        "position": {"type": "string", "description": "World position or id of the source (for pan and offscreen direction), never screen side."},
+        "pan_follows": {"enum": ["source", "centre", "declared"]},
+        "note": {"type": "string"}
+      }
+    },
+    "silent": {
+      "type": "object",
+      "required": ["unit", "at_s", "reason"],
+      "properties": {
+        "unit": {"type": "string", "minLength": 1},
+        "at_s": {"type": "number", "minimum": 0},
+        "dur_s": {"type": "number", "minimum": 0},
+        "reason": {"type": "string", "minLength": 8, "description": "Why no sound: masked by a named cue, subjective drop-out decision, physically silent action, covered by dialogue."},
+        "covers": {"type": "array", "items": {"type": "string"}},
+        "decision": {"type": "string", "description": "Decision id when silence is a creative choice."}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "method": {"enum": ["recorded", "library", "generated", "designed", "production_sound", "unknown"]},
+        "asset_id": {"type": "string"},
+        "licence": {"type": "string"},
+        "capability": {"type": "string"}
+      }
+    }
+  }
+}

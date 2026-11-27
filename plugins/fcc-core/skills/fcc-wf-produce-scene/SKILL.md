@@ -1,0 +1,89 @@
+---
+name: fcc-wf-produce-scene
+description: Autonomous production of an authorized scene from locked screenplay to reviewed assembled cut inside a signed delegation — preparation, previs, references, gated generation, repair, assembly, sound, records.
+metadata:
+  version: "0.1.0"
+  fcc-layer: "L5"
+  fcc-invocation: "explicit"
+  fcc-foundation: "fcc-authority,fcc-correction-loop,fcc-production-economics,fcc-production-records"
+  fcc-foundation-version: "0.1.0"
+  fcc-requires: "fcc-wf-scene-prep,fcc-wf-previs,fcc-wf-references,fcc-wf-shot-generation,fcc-wf-sequence,fcc-wf-sound-post,fcc-wf-review,fcc-wf-change-request,fcc-wf-retrospective"
+  fcc-requires-mode: "per-stage"
+disable-model-invocation: true
+---
+
+# Produce a scene (autonomous, inside delegation)
+
+**Authority.** The owner provides the creative brief and resources once, as a signed delegation; inside it the agent
+**is the director** (`authority.director: filmcrewcodex`) and produces without asking: camera, blocking, framing, set
+details, eyelines, coverage, cut points, sound — including revising an earlier director's decisions and resolving specs
+that cannot be built — are decided with rendered, compared alternatives and recorded. Reserved decisions (story,
+dialogue, identity, canon, the creative brief or a protected decision, budget, scope, consent/rights, purchases,
+release, final acceptance) are escalated with `reserved_basis` and evidence while other work continues.
+The agent never creates, extends or alters its own delegation.
+
+## When to use
+`/fcc-wf-produce-scene <scene>` when the owner has assigned a scene and a delegation exists (or the owner asks for one
+to be drafted).
+
+## Required skills
+Per stage, as in the sub-workflows: fcc-wf-scene-prep, fcc-wf-previs, fcc-wf-references, fcc-wf-shot-generation,
+fcc-wf-sequence, fcc-wf-sound-post, fcc-wf-review, fcc-wf-change-request, fcc-wf-retrospective. Load each stage's
+skills when the stage starts, not all at once (context budget).
+
+## Inputs
+Signed delegation (`python3 -I .fcc/runtime/fcc.py records`); locked screenplay; canon; approved decisions; bindings (`python3 -I .fcc/runtime/fcc.py capabilities`); state.
+Depends on: a signed delegation, an owner-approved binding configuration, a locked screenplay, canon.
+
+## Outputs
+Everything the stage workflows produce, plus an assignment record in production state and a completion report.
+
+## Decision authority
+| Who | Decides |
+|---|---|
+| Owner (signed records) | delegation scope, budget, retry limit, lock mode, reserved decisions, final acceptance |
+| Agent | all delegated production decisions (fcc-authority list), recorded in `decisions_applied` |
+| Reviewer | verification findings |
+| Tools/gate | technical validation, spend preconditions |
+
+## Steps
+0. **Authorization.** `python3 -I .fcc/runtime/fcc.py records` — find a valid delegation covering the scene's units and
+   operations. None → draft one with `owner draft-delegation` (units, operations, budget from the breakdown estimate,
+   retry limit, lock mode, expiry, reserved list) and ask the owner to sign it in a terminal; do free stages meanwhile.
+1. **Assignment.** Record `assignment` in state (id, delegation id, goal, scope, start). Check `python3 -I .fcc/runtime/fcc.py capabilities` for
+   missing capabilities and plan substitutes.
+2. **Prepare** (fcc-wf-scene-prep) → reviewed scene package.
+3. **Previs** (fcc-wf-previs) → feasibility PASS, environment approval, animatic.
+4. **References** (fcc-wf-references) → locked or signed-approved inputs per unit.
+5. **Vertical slice** if no measured cost exists: one representative unit through generation and into a cut; update
+   the estimate; if the scene cannot fit the budget, escalate with the measured numbers before continuing.
+6. **Generate and repair** (fcc-wf-shot-generation) unit by unit; respect gate denials as stage routing.
+7. **Assemble and review** (fcc-wf-sequence); route notes; minimal re-cuts.
+8. **Sound** (fcc-wf-sound-post) as far as the delegation covers.
+9. **Report and retrospective** (fcc-wf-retrospective): accepted cut for owner acceptance, spend vs budget, open
+   escalations, lessons.
+
+**Stage discipline.** At the start of every stage invoke that stage's workflow as a skill (Skill tool, e.g.
+`fcc-wf-previs`) — never run a stage from memory of the bindings — and record `stage_skill` and the stage's
+evidence (commands, renders, reports) in state. Visual stages end with a rendered preview that was inspected
+(`render.reference`), not only a numeric check. Instrument and validator code (the project's CLI, Blender scripts,
+tests) are not edited inside a production run: a tool defect is recorded as an open correction with origin
+`technical-execution` and fixed in an engineering session with independent code review.
+
+## Checks and gates
+Every paid call: G-AUTH, G-REF-FRAME, G-BUDGET, G-RETRY, G-CONSENT (G-REVIEW if required). Every stage ends with its
+validators and an independent review where the stage says so. State updated after every decision, gate result, review
+and correction (it is what survives compaction and restarts).
+
+## Failure routes
+Use each stage's failure table; correct the earliest defective artifact; escalate only on a stop condition
+(fcc-correction-loop) with the escalation packet. Never stop the whole scene for one blocked unit.
+
+## Completion criteria
+All units accepted or escalated; reviewed assembly delivered for owner acceptance; spend within budget; state and
+retrospective complete.
+
+## Carry-forward
+Autonomy inside the delegation, never outside it. Check state and the instrument's ledger before any paid call after a
+restart. Fix the earliest defective artifact. Regeneration does not fix planning defects. Review, validation and
+delegation are not owner acceptance. Load stage skills per stage.

@@ -1,0 +1,48 @@
+# Consolidated notes — one set per draft (fcc-story-development).
+# FIXED = structure and enums the validator and fcc-screenwriting rely on. VARIABLE = content.
+# Validate: python3 scripts/check_notes.py <this file>
+kind: consolidated_notes            # FIXED
+id: CN-EP03-D2                      # VARIABLE
+date: 2026-11-25                    # VARIABLE
+prepared_by: fcc-story-development  # FIXED: a preparation, not an approval
+draft:
+  id: EP03                          # VARIABLE
+  version: "draft 2, 2026-11-20"    # VARIABLE: as written on the title page or in decisions
+  sha256: null                      # VARIABLE: hash of the file analysed, if known
+  status: draft                     # FIXED enum: draft | approved | locked  (approved/locked → notes are change requests)
+  writer_of_record: "<human writer>" # VARIABLE: authorship is human
+decision_owner: owner               # FIXED enum: owner | writer (who rules on conflicts per project)
+voice_markers:                      # VARIABLE: what any rewrite must preserve (for fcc-screenwriting)
+  - "short, clipped lines for the father; he never asks direct questions"
+sources_received:                   # FIXED structure: every note set ingested, with a pointer to the actual words
+  - {id: S1, who: "owner", role: owner, date: 2026-11-21, ref: "notes/owner_2026-11-21.md"}
+  - {id: S2, who: "fcc-review", role: reviewer, date: 2026-11-21, ref: "reviews/EP03-D2.md"}
+  - {id: SD, who: "fcc-story-development", role: script-editor, date: 2026-11-25, ref: "this file"}
+keep:                               # VARIABLE: what works and must survive the rewrite
+  - {target: "SC-03", why: "the silent breakfast carries the estrangement"}
+notes:
+  - id: N1                          # FIXED pattern N<n>
+    priority: 1                     # FIXED enum: 1 must | 2 should | 3 consider (F5 never above 3)
+    class: F4                       # FIXED enum: F1..F5 (fcc-findings); F1-F3 need `rule`
+    target: "SC-14 p.31"            # VARIABLE: scene/page/line
+    sources: [S1, SD]               # FIXED: ids from sources_received (≥ 1)
+    diagnosis: "observed effect on the audience and why"   # VARIABLE, required
+    evidence: "quote or audience-read entry"                # VARIABLE
+    rule: "CK-04.D2"                # VARIABLE: check id / canon id / decision id+date; required for F1-F3
+    prescription:
+      kind: suggestion              # FIXED enum: none | suggestion | required-fix (required-fix only F1-F3)
+      options: ["show the cost earlier (SC-11)", "writer's choice"]
+    reserved: false                 # FIXED: true when the note asks to change approved/locked story, dialogue or structure
+    route: writer-note              # FIXED enum: writer-note | change-request | question | information
+    addressed_to: writer            # VARIABLE: writer | fcc-directing | owner | fcc-producing …
+conflicts:                          # FIXED structure: never resolved here when both positions are human
+  - id: Q1
+    target: "SC-20 ending"
+    positions:
+      - {source: S1, position: "end on the empty kitchen"}
+      - {source: S2, position: "end on her face"}
+    what_each_serves: "absence as final image vs her decision visible"
+    decision_owner: owner
+    question: "Which image closes the episode? Both cannot hold."
+declined:                           # FIXED structure: notes the writer/owner declined earlier; not re-raised without new_evidence
+  - {note: "open on the funeral", source: S1, declined_by: owner, date: 2026-11-10, reason: "keeps the reveal for SC-09"}

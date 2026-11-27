@@ -1,0 +1,26 @@
+{
+  "should": [
+    "There's a stranger's hand coming into frame in the kitchen clip around a second in — what's the cheapest way to get rid of it?",
+    "Plan how we should make the harbour wide: shoot the quay, render the ships, or generate the whole thing?",
+    "The sign on the shop in shot 12 is gibberish. Paint it, comp a graphic, or regenerate just that region?",
+    "Review the cleanup on S07 v3 before it goes to the director — the window looked fine on stills.",
+    "Write a repair sheet for the doubled glass on the table in SC-04/S02.",
+    "Our comp of the sky replacement looks pasted on. What doesn't match?",
+    "Can we punch in on this shot to lose the guide mannequin at the edge, or will it go soft?",
+    "The same two-person handoff failed twice with a correct spec. Do we keep regenerating or change approach?",
+    "Is region regeneration allowed for the face in S09, or does our policy forbid it?",
+    "Check this repaired clip for flicker and seams at the mask edge before we cut it in."
+  ],
+  "should_not": [
+    "Grade the night exterior so it matches the previous scene.",
+    "Write the generation spec and attempt budget for the hallway shot.",
+    "Measure the printmaster's loudness against the streaming spec.",
+    "Trim the reaction shot so the pause lands before the line.",
+    "Prepare the deliverables checklist and the IMF package for the distributor.",
+    "Does the consent record for the lead cover a Spanish dub of her voice?",
+    "Is the performance in the close-up truthful, or does the reaction feel late?",
+    "Write a Python script that converts EXR sequences to ProRes.",
+    "Design the kitchen set dressing for the 1980s apartment.",
+    "Review this cut for rhythm and whether the chase geography reads."
+  ]
+}

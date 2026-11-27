@@ -1,0 +1,7 @@
+{
+  "schema": "fcc.bindings@1",
+  "note": "Map FilmCrewCodex capabilities (runtime/capabilities.json) to this project's commands or MCP tools. Paid capabilities need entry, unit, cost and requires. See docs/INTEGRATION.md.",
+  "capabilities": {},
+  "forbidden_programs": [],
+  "forbidden_mcp_tools": []
+}

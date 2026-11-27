@@ -1,0 +1,26 @@
+{
+  "should": [
+    "Put together the reference set for scene 8 — both leads, the barn, the lantern light — so we can start generating stills.",
+    "Can you check that every image the generation spec for S04 points at is approved and locked, and that the files haven't changed?",
+    "The detective's coat looks different in every shot. Figure out which references are causing it.",
+    "Which views of the grandmother do we still need for the dining-room scenes? Make me a coverage list.",
+    "Is this start frame good enough to animate? It's for the shot where she picks up the letter.",
+    "We need an end frame that pins the cup on the table for the handoff to the next shot. Prepare it.",
+    "Version the references properly — some of these were overwritten and I can't tell which one was approved.",
+    "Lock the inputs for SC-03/S02 so the generation can run under the delegation.",
+    "Our face similarity check flags every take. Should it be blocking? Set up a sensible drift policy.",
+    "Build a cross-angle board for the corridor set before we derive anything else from it."
+  ],
+  "should_not": [
+    "How tall is the daughter and what are her eye heights sitting and standing?",
+    "Design the costume progression for the soldier from day one to the battle.",
+    "Write the prompt and choose the generation operation and retry limit for shot 12.",
+    "Does the consent record let us use the actor's likeness in the trailer?",
+    "Give an independent review verdict on the edited scene.",
+    "Model the farmhouse kitchen with correct dimensions and worn materials.",
+    "Compute the SHA-256 of every file in this folder and print it as CSV.",
+    "Choose the lens and camera height for the reverse shot.",
+    "Fix the lip sync on the second line of dialogue.",
+    "Cast the voice for the ferryman."
+  ]
+}

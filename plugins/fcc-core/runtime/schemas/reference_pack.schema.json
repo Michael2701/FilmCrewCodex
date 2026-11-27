@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fcc.reference_pack@1",
+  "description": "Reference pack (owned by fcc-consistency-references): the versioned, hashed, role-labelled set of references that conditions or guides generation for one or more units, with coverage matrix, start/end frame candidates and suitability checks, provenance and approval status per reference, drift policy and lock pointer. Paths are project-relative. Validated structurally here and semantically by scripts/check_reference_pack.py.",
+  "type": "object",
+  "required": ["schema", "pack_id", "project_id", "version", "status", "scope_units", "units", "references", "coverage"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.reference_pack@1"},
+    "pack_id": {"type": "string", "pattern": "^RP-[A-Za-z0-9_.-]+$"},
+    "project_id": {"type": "string", "minLength": 1},
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "in-review", "approved", "locked", "superseded"]},
+    "supersedes": {"type": ["string", "null"], "description": "pack_id@version replaced by this version"},
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "scope_units": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Production units (scene/shot ids) this pack serves"},
+    "units": {
+      "type": "object",
+      "required": ["length", "angle", "focal_length"],
+      "properties": {"length": {"const": "metres"}, "angle": {"const": "degrees"}, "focal_length": {"const": "millimetres"}}
+    },
+    "axis_convention": {"type": "string", "description": "World axis convention used by angle/camera fields, e.g. 'right-handed, Z up, yaw 0 = +Y, clockwise positive'"},
+    "canon_refs": {"type": "object", "description": "Pointers to the canon this pack implements: identity_spec id@version, set id, look sheets, style rules"},
+    "subjects": {"type": "array", "items": {"$ref": "#/$defs/subject"}},
+    "references": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
+    "coverage": {
+      "type": "object",
+      "required": ["required"],
+      "properties": {
+        "required": {"type": "array", "items": {"$ref": "#/$defs/requirement"}},
+        "waived": {"type": "array", "items": {"type": "object", "required": ["requirement", "reason"], "properties": {"requirement": {"type": "string"}, "reason": {"type": "string"}, "decision_ref": {"type": ["string", "null"]}}}}
+      }
+    },
+    "frames": {"type": "array", "items": {"$ref": "#/$defs/frame"}},
+    "drift_policy": {
+      "type": "object",
+      "properties": {
+        "review": {"const": "whole-frame", "description": "Identity and continuity are judged on entire frames (and in motion for clips), never on isolated crops alone"},
+        "metrics": {"type": "array", "items": {"$ref": "#/$defs/metric"}},
+        "acceptance": {"enum": ["human", "reviewer-then-owner"], "description": "Metrics reject; humans accept"}
+      }
+    },
+    "lock": {
+      "type": "object",
+      "properties": {
+        "mode": {"enum": ["owner", "delegated"], "description": "From the delegation's reference_lock (G-REF-FRAME)"},
+        "lock_records": {"type": "array", "items": {"type": "string"}},
+        "owner_approval_ref": {"type": ["string", "null"]},
+        "locked_at": {"type": ["string", "null"]}
+      }
+    },
+    "history": {"type": "array", "items": {"type": "object", "required": ["version", "date", "change"], "properties": {"version": {"type": "integer", "minimum": 1}, "date": {"type": "string"}, "change": {"type": "string"}, "by": {"type": "string"}}}},
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "subject": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"enum": ["character", "wardrobe", "prop", "environment", "camera", "lighting", "pose", "composition"]},
+        "canon_ref": {"type": "string"},
+        "invariants_ref": {"type": "string", "description": "e.g. identity_spec character id; whose invariants a reference must hold"}
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": ["id", "role", "subject", "path", "sha256", "version", "status", "provenance"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^REF-[A-Za-z0-9_.-]+$"},
+        "role": {"enum": ["identity", "costume", "prop", "environment", "layout", "lighting", "pose", "motion", "composition", "start_frame", "end_frame"]},
+        "subject": {"type": "string", "description": "subject id; a whole-person identity reference names the character"},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "version": {"type": "integer", "minimum": 1},
+        "status": {"enum": ["candidate", "approved", "rejected", "superseded", "locked"]},
+        "approved_by": {
+          "type": ["object", "null"],
+          "properties": {
+            "kind": {"enum": ["owner", "named-delegate", "agent-in-delegation", "reviewer", "automated"]},
+            "ref": {"type": "string", "description": "signed approval id, delegation id + decisions_applied id, or review record"},
+            "date": {"type": "string"}
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "required": ["method"],
+          "properties": {
+            "method": {"enum": ["generated", "render", "photo", "scan", "derived", "drawn", "supplied"]},
+            "inputs": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {"ref": {"type": "string"}, "sha256": {"type": "string"}}}},
+            "capability": {"type": "string", "description": "capability name used (never a provider), e.g. render.reference"},
+            "spec_ref": {"type": "string"},
+            "attempt_ref": {"type": "string", "description": "instrument job / asset id"},
+            "created": {"type": "string"},
+            "rights": {"type": "string", "description": "own work / licensed / consented identity id / unknown"}
+          }
+        },
+        "angle": {
+          "type": "object",
+          "properties": {
+            "view": {"type": "string", "description": "front, three-quarter-left, profile-right, back, high, low, or a camera id"},
+            "camera_ref": {"type": "string"},
+            "yaw_deg": {"type": "number"},
+            "pitch_deg": {"type": "number"},
+            "focal_length_mm": {"type": "number", "exclusiveMinimum": 0},
+            "subject_distance_m": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "lighting": {
+          "type": "object",
+          "properties": {
+            "setup": {"type": "string"},
+            "key_direction": {"type": "string", "description": "world-relative, e.g. 'from window W1'"},
+            "time_of_day": {"type": "string"},
+            "colour_temperature_k": {"type": "number"}
+          }
+        },
+        "story_day": {"type": "string"},
+        "wardrobe_state": {"type": "string"},
+        "expression": {"type": "string"},
+        "resolution_px": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+        "face_height_px": {"type": "integer", "minimum": 0},
+        "notes": {"type": "string"}
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "required": ["id", "subject", "role"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^COV-[A-Za-z0-9_.-]+$"},
+        "subject": {"type": "string"},
+        "role": {"type": "string"},
+        "view": {"type": "string"},
+        "lighting_setup": {"type": "string"},
+        "story_day": {"type": "string"},
+        "for_units": {"type": "array", "items": {"type": "string"}},
+        "priority": {"enum": ["must", "should", "prefer"]}
+      }
+    },
+    "frame": {
+      "type": "object",
+      "required": ["unit", "kind", "reference", "suitability"],
+      "properties": {
+        "unit": {"type": "string"},
+        "kind": {"enum": ["start", "end"]},
+        "reference": {"type": "string", "description": "reference id (role start_frame or end_frame)"},
+        "candidates": {"type": "array", "items": {"type": "string"}},
+        "suitability": {
+          "type": "object",
+          "required": ["checks", "verdict"],
+          "properties": {
+            "checks": {"type": "array", "items": {"type": "object", "required": ["id", "result"], "properties": {"id": {"type": "string"}, "result": {"enum": ["pass", "fail", "unknown", "n/a"]}, "evidence": {"type": "string"}}}},
+            "verdict": {"enum": ["PASS", "FAIL", "UNKNOWN"]}
+          }
+        }
+      }
+    },
+    "metric": {
+      "type": "object",
+      "required": ["id", "measures", "role"],
+      "properties": {
+        "id": {"type": "string"},
+        "measures": {"type": "string"},
+        "role": {"const": "tripwire"},
+        "threshold": {"type": ["number", "null"]},
+        "margin_over_next_closest": {"type": ["number", "null"]},
+        "calibrated": {"type": "boolean"},
+        "controls": {"type": "object", "properties": {"positive": {"type": "string"}, "negative": {"type": "string"}}},
+        "model_version": {"type": "string"}
+      }
+    }
+  }
+}

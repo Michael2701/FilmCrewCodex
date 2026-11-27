@@ -1,0 +1,37 @@
+{
+  "schema": "fcc.project@1",
+  "project_id": "REPLACE",
+  "title": "",
+  "roles": {
+    "screenplay": "screenplay/",
+    "canon": "canon/",
+    "decisions": "decisions/",
+    "plans": "prep/",
+    "state": "state/production.yaml",
+    "reviews": "reviews",
+    "changes": "changes/",
+    "media": "media/",
+    "capability_cards": "prep/capability-cards/"
+  },
+  "authority": {
+    "director": "filmcrewcodex",
+    "note": "filmcrewcodex: the agent with FilmCrewCodex directs and holds every delegated production role; external: a human director decides production questions"
+  },
+  "protected_decisions": [],
+  "protected": [
+    "canon/**",
+    "decisions/**",
+    "screenplay/**"
+  ],
+  "author_notes": [
+    "notes/**",
+    "**/*.rationale.md"
+  ],
+  "consent": {
+    "required": true
+  },
+  "units": {
+    "pattern": "<SCENE>/<SHOT>",
+    "example": "SC-12/S03"
+  }
+}

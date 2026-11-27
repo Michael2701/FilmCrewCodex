@@ -1,0 +1,26 @@
+{
+  "should": [
+    "Before we spend anything, check whether this blocking actually works in the cabin model: doors, people bumping into each other.",
+    "Does a camera at 1.35 m really see the girl's face when she kneels by the bunk?",
+    "Convert the director's staging notes into marks and timings and run them against the set.",
+    "Set up mannequins for the three characters with the right heights and seated eye levels.",
+    "Our reverse angle shows the stove on the wrong wall. Work out what the set model actually says.",
+    "Find a camera position that shows both faces at the table without the lamp blocking anyone.",
+    "Check the cuts in scene 4 for line crossings and eyelines that don't meet, from the real positions.",
+    "Cut the previs frames into an animatic with the real line durations so we can review the sequence.",
+    "The room render looks great but I'm not sure the door is on the right wall. Verify the geometry.",
+    "How deep does the collision checking need to go for a static two-hander at a table?"
+  ],
+  "should_not": [
+    "Pick a lens and camera height that make this confession feel intimate.",
+    "Write the directing brief for scene 12: beats, staging intent, coverage strategy.",
+    "Dress the kitchen so it looks lived-in and worn for the period.",
+    "Grade shot 5 warmer so it matches the reverse.",
+    "Update the continuity ledger: who has the cup after shot 3?",
+    "Trim the reaction shot so the cut lands on the line.",
+    "Write the generation prompt for shot 7 from its camera spec.",
+    "How do I install Blender on Ubuntu?",
+    "Fix the argument parser bug in our export script.",
+    "Plan the lighting for the lamp-lit night scene."
+  ]
+}

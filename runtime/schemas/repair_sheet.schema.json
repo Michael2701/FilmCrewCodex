@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcc.repair_sheet@1",
+  "title": "VFX / repair shot sheet (owned by fcc-vfx-supervision)",
+  "description": "One sheet per unit and defect: the defect, the policy check, the method and ladder rung chosen, the alternatives rejected and why, inputs by hash, integration plan, acceptance criteria and the review in motion. A review PASS is technical/craft validation, never acceptance; the status vocabulary has no 'accepted'.",
+  "type": "object",
+  "required": ["schema", "sheet_id", "date", "unit", "asset", "defect", "policy", "media", "method", "alternatives", "acceptance", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.repair_sheet@1"},
+    "sheet_id": {"type": "string", "pattern": "^RS-[A-Za-z0-9_.\\-/]+$"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}"},
+    "unit": {"type": "string", "minLength": 1, "description": "Production unit, e.g. SC-12/S03."},
+    "delegation": {"type": "string", "description": "Signed delegation id the work runs inside (never created here)."},
+    "asset": {"$ref": "#/$defs/asset_ref"},
+    "defect": {
+      "type": "object",
+      "required": ["finding", "interval_s", "used_interval_s", "origin"],
+      "additionalProperties": false,
+      "properties": {
+        "finding": {"type": "string", "pattern": "^F[1-5] \\|", "description": "fcc-findings line."},
+        "interval_s": {"$ref": "#/$defs/interval"},
+        "used_interval_s": {"$ref": "#/$defs/interval"},
+        "region": {"type": "string", "description": "Where in frame (e.g. 'lower left, 12% of width')."},
+        "origin": {"enum": ["model-limitation", "stochastic", "technical-execution", "screenplay-interpretation", "directorial-intent", "canon-ambiguity", "environment-geometry", "character-proportions", "character-placement", "blocking", "camera-placement", "framing", "lighting", "continuity", "performance", "reference-preparation", "generation-specification", "editing", "sound", "colour-grade", "unknown"]},
+        "attended": {"enum": ["yes", "no", "unknown"], "description": "Is the region attended at speed in the cut (CK-01.E1)?"}
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": ["checked", "rules"],
+      "additionalProperties": false,
+      "properties": {
+        "checked": {"type": "boolean"},
+        "source": {"type": "string", "description": "Canon/decision file the rules were read from."},
+        "rules": {"type": "array", "items": {"$ref": "#/$defs/rule"}},
+        "consent_required": {"type": "boolean", "description": "True when the repair alters a real person's likeness or voice."},
+        "consent_record": {"type": ["string", "null"]}
+      }
+    },
+    "media": {
+      "type": "object",
+      "required": ["native_px", "fps"],
+      "additionalProperties": false,
+      "properties": {
+        "native_px": {"$ref": "#/$defs/px"},
+        "output_px": {"$ref": "#/$defs/px"},
+        "crop_px": {"$ref": "#/$defs/px"},
+        "fps": {"$ref": "#/$defs/rational"},
+        "bit_depth": {"type": "integer", "minimum": 1},
+        "encoding": {"type": "string", "description": "Colour encoding as declared by the pipeline (fcc-color)."},
+        "scale_steps": {"type": "array", "items": {"type": "string"}, "description": "Resolution ledger: every scale step so far."}
+      }
+    },
+    "method": {
+      "type": "object",
+      "required": ["kind", "rung", "executor"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["capture-render", "generate", "previs-guided", "composite", "repair-cleanup", "editorial", "none"]},
+        "rung": {"$ref": "#/$defs/rung"},
+        "operation": {"type": "string", "description": "Operation id from the provider-independent vocabulary (e.g. video.region), if any."},
+        "executor": {"type": "string", "minLength": 1, "description": "Owning skill or named human operator."},
+        "capability": {"type": "string", "description": "Capability name, or MISSING <name>."},
+        "paid": {"type": "boolean"},
+        "proof_scope": {"type": "string"},
+        "risks": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rung", "rejected_because"],
+        "additionalProperties": false,
+        "properties": {
+          "rung": {"$ref": "#/$defs/rung"},
+          "rejected_because": {"type": "string", "minLength": 3}
+        }
+      }
+    },
+    "inputs": {"type": "array", "items": {"$ref": "#/$defs/asset_ref"}},
+    "integration": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check_id", "target"],
+        "additionalProperties": false,
+        "properties": {
+          "check_id": {"type": "string", "pattern": "^VFX-I[1-8]$"},
+          "target": {"type": "string", "minLength": 1, "description": "What must match, or 'n/a: <reason>'."},
+          "check": {"type": "string"},
+          "result": {"enum": ["PASS", "FAIL", "UNKNOWN", "n/a", "planned"]}
+        }
+      }
+    },
+    "acceptance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["criterion", "class"],
+        "additionalProperties": false,
+        "properties": {
+          "criterion": {"type": "string", "minLength": 3},
+          "class": {"enum": ["D", "M", "J", "E"]},
+          "check_id": {"type": "string"}
+        }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "required": ["to", "failure_class", "observation", "hypothesis", "changed_variable", "impact"],
+      "additionalProperties": false,
+      "properties": {
+        "to": {"type": "string", "minLength": 1},
+        "failure_class": {"type": "string", "minLength": 1},
+        "observation": {"type": "string", "minLength": 1},
+        "hypothesis": {"type": "string", "minLength": 1},
+        "held_fixed": {"type": "array", "items": {"type": "string"}},
+        "changed_variable": {"type": "string", "minLength": 1},
+        "tried": {"type": "array", "items": {"type": "string"}},
+        "impact": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["unit", "option"],
+            "additionalProperties": false,
+            "properties": {
+              "unit": {"type": "string"},
+              "cost_estimate": {"type": ["number", "null"]},
+              "cost_unit": {"type": "string"},
+              "option": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["version_reviewed", "rate_fps", "resolution_px", "interval_s", "whole_frame", "before_after_diff", "in_cut", "results", "verdict"],
+      "additionalProperties": false,
+      "properties": {
+        "version_reviewed": {"$ref": "#/$defs/asset_ref"},
+        "rate_fps": {"$ref": "#/$defs/rational"},
+        "resolution_px": {"$ref": "#/$defs/px"},
+        "interval_s": {"$ref": "#/$defs/interval"},
+        "whole_frame": {"type": "boolean"},
+        "before_after_diff": {"type": "boolean"},
+        "in_cut": {"type": "boolean"},
+        "flicker_measure": {"type": "string", "description": "Metric, metric version, value; calibration id if gating."},
+        "independent_review": {"type": ["string", "null"], "description": "Review record id (reviews/…)."},
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["check_id", "result"],
+            "additionalProperties": false,
+            "properties": {
+              "check_id": {"type": "string", "pattern": "^(VFX-[PLIRV][0-9]+|CK-[0-9]{2}\\.[DMJE][0-9]+|TQC-[A-Z][0-9]+)$"},
+              "result": {"enum": ["PASS", "FAIL", "UNKNOWN", "n/a"]},
+              "finding": {"type": "string"}
+            }
+          }
+        },
+        "verdict": {"enum": ["PASS", "FAIL", "UNKNOWN"]}
+      }
+    },
+    "result_version": {
+      "type": "object",
+      "required": ["id", "parent"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "parent": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^([0-9a-f]{64}|UNKNOWN)$"},
+        "ingredients": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "status": {"enum": ["planned", "in-work", "in-review", "review-pass", "review-fail", "routed-upstream", "no-repair", "escalated", "withdrawn", "pending-acceptance"]}
+  },
+  "$defs": {
+    "asset_ref": {
+      "type": "object",
+      "required": ["id", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "version": {"type": ["string", "integer"]},
+        "sha256": {"type": "string", "pattern": "^([0-9a-f]{64}|UNKNOWN)$"},
+        "role": {"type": "string"}
+      }
+    },
+    "interval": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {"type": "number", "minimum": 0},
+      "description": "[start, end] in seconds from the clip head."
+    },
+    "px": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}, "description": "[width, height] in pixels."},
+    "rational": {"type": "string", "pattern": "^[0-9]+(/[0-9]+)?$", "description": "Exact frame rate, e.g. 24/1 or 24000/1001."},
+    "rung": {"enum": ["trim", "reframe", "cleanup-paint", "composite-element", "partial-regeneration", "full-regeneration", "re-cover", "route-upstream", "no-repair"]},
+    "rule": {
+      "type": "object",
+      "required": ["id", "date", "verdict", "applies_to"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}"},
+        "text": {"type": "string"},
+        "verdict": {"enum": ["allowed", "banned", "conditional"]},
+        "applies_to": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Rungs, method kinds or operation ids the rule governs (e.g. composite-element, composite, video.region, face-edit)."},
+        "condition": {"type": "string"}
+      }
+    }
+  }
+}

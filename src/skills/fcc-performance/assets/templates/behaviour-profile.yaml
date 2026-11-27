@@ -1,0 +1,37 @@
+# behaviour_profile — one per character (owner: fcc-performance). Consumed by performance specs, reference selection,
+# generation planning and review. FIXED = keys; VARIABLE = values (example: a fictional 1890s lighthouse keeper).
+# Each trait cites where it comes from: canon id, script evidence (scene/line), or `proposed` (agent suggestion, not
+# canon until the owner adopts it). Describe behaviour, never adjectives alone: "how it shows" is required.
+
+schema: fcc.behaviour_profile@1           # FIXED
+character: CH-TOMAS                       # FIXED key, VARIABLE value (canon id)
+version: 1
+identity_ref: "canon/characters/CH-TOMAS v3"   # identity belongs to fcc-casting-identity; referenced, not copied
+register: "restrained naturalism (STY-2, 2026-10-02)"
+culture_period: "coastal village, 1890s; formal distance with family"          # informs proxemics and gesture (CK-33, CK-40)
+traits:                                   # VARIABLE: 3-7 traits, each observable
+  - trait: "economy of movement"
+    how_it_shows: "finishes one task before turning; no gesture while speaking; hands go still when he listens"
+    source: "SC-01 action lines; SC-03 L1"
+  - trait: "watches hands, not faces"
+    how_it_shows: "first look in a new space goes to what people hold; meets eyes only to end a conversation"
+    source: proposed
+tempo:
+  walk: "slow, even, heel first"
+  speech: "short sentences, pauses before questions, not after"
+  reaction_latency: "late: finishes the current action before reacting (0.5-1.0 s)"
+stillness: "default is stillness; movement only with a task"
+gaze_habits:
+  default_target: "the other person's hands or the task in front of him"
+  avoidance: "looks at the stove when a subject is uncomfortable"
+  hold: "holds eyes only when he wants an answer"
+hands:
+  rest: "one hand on a surface, fingers flat"
+  business: ["wipes hands on trousers", "turns the cap brim"]
+  never: ["points", "touches his face"]
+listening: "no nods; slight forward weight; breath slows"
+under_pressure: "gets quieter and slower; stops moving"
+never_does: ["laughs aloud", "raises his voice indoors"]
+arc_notes:                                # how the profile is allowed to change, by scene
+  - {scene: SC-14, change: "first time he looks at his daughter while she speaks", source: "SC-14 action line"}
+reference_takes: []                       # performance-library entry ids (acting style / motion), never identity refs

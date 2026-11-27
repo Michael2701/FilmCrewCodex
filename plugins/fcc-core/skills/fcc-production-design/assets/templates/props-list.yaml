@@ -1,0 +1,21 @@
+# props-list — continuity-relevant props for one set or scene range (fcc-production-design)
+# FIXED keys; VARIABLE values. Per-shot states live in the continuity ledger (fcc-script-supervision);
+# this list defines which props and which states exist, and their approved references.
+schema: fcc.props_list@1          # FIXED (template contract; no shared schema yet)
+set_id: SET-COTTAGE-MAIN
+version: 1
+props:
+  - id: P-LAMP
+    name: Paraffin table lamp, brass font, glass chimney
+    class: hero                     # hero | background | multiple-state-variant
+    scenes: [SC-02, SC-05, SC-06]
+    owner_character: CH-MOTHER      # or null
+    hand_use: "lit and carried by the mother, two hands"
+    scale_anchor: {dimensions_m: [0.18, 0.18, 0.48], relative: "chimney top at the mother's chin when on the table"}
+    reference: {id: R-LAMP-01, approved: false}   # one approved reference per recurring prop (RM-CS3)
+    states: ["unlit", "lit-low", "lit-full", "chimney-cracked"]   # quote words YAML may read as booleans (on/off)
+    state_first_occurs: {chimney-cracked: SC-06}
+    hazard_or_attention: true       # flame: appears only where scripted (RM-O3)
+    source_in_scene: "fetched from the dresser in SC-02"   # a prop with no source reads as a mistake
+    period_check: verified          # verified | uncertain (-> expert question) | departure
+    notes: ""

@@ -1,0 +1,26 @@
+{
+  "should": [
+    "The distributor sent their deliverables schedule — turn it into a checklist of everything we owe them.",
+    "What loudness should the streaming printmaster be mixed to, and how is it measured?",
+    "We need an IMF package and a DCP for the festival. What goes into each and what do we build them from?",
+    "Plan the English SDH and the Spanish subtitles for the locked cut.",
+    "Does the broadcaster need audio description, and what has to be delivered for it?",
+    "We want a Spanish dub using the lead's cloned voice — what do we need before we can deliver that?",
+    "Put together the archive package for the finished film, including the generation records.",
+    "Which stems and M&E do we owe the international sales agent?",
+    "The platform rejected our master for loudness. Rebuild the delivery plan so it doesn't happen again.",
+    "Prepare everything for delivery so the owner can send it."
+  ],
+  "should_not": [
+    "Measure the printmaster's integrated loudness and true peak against the spec and give me a QC report.",
+    "Mix the dialogue scene so the radio bed sits under the voices.",
+    "Grade the HDR master and make the SDR trim.",
+    "Repair the garbled sign in shot 12 before the master is built.",
+    "Is the consent record for the lead's voice valid and signed?",
+    "Publish the film on the platform tonight.",
+    "Trim the reaction shot so the pause lands before the line.",
+    "Write an ffmpeg command that converts this ProRes file to H.264.",
+    "Write the generation spec for the hallway shot.",
+    "Translate this marketing email into German."
+  ]
+}

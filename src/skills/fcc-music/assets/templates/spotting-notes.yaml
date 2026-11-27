@@ -1,0 +1,55 @@
+# Spotting notes — one file per reel or episode. Owner: fcc-music. Versioned: picture changes force re-spotting.
+# FIXED = keys and vocabulary; VARIABLE = values. Positions: unit + seconds from unit start (or timecode on a locked
+# reel). Every in/out carries its motivation. Silence is a spotted choice, listed like a cue.
+schema: fcc.spotting_notes@1          # FIXED. Schema: runtime/schemas/spotting_notes.schema.json
+# Validate: python3 -I .fcc/runtime/fcc.py validate spotting_notes <file>; then scripts/check_spotting.py <file> [--picture <current>]
+# rights.status: unknown | question | pending | commissioned | licensed | cleared | not_applicable
+production: courtroom-1957
+reel: R2
+version: 3
+picture: {version: "cut-v5", edl_ref: edit/R2_cut_v5.edl}   # cues are bound to this picture
+stance: "sparse score; source music only where the world plays it; silence on testimony"   # film stance: reserved
+stance_ref: D-12 (owner, 2026-11-21)
+themes:                               # thematic plan
+  - id: TH-odell
+    owner: CH-ODELL                   # character, place or idea
+    idea: "what she has carried; a low, held figure"
+    appears: [2M1, 2M4]
+    development: "fragment in 2M1; full statement only after the verdict (R4)"
+cues:
+  - id: 2M1                           # reel-M-number
+    in: {unit: CT-04/S09, at_s: 1.2, motivation: "Odell's first look at Tomas (decision D-2 turning point)"}
+    out: {unit: CT-04/S11, at_s: 3.0, motivation: "gavel rap; cut to the hallway, sound-led exit"}
+    function: support                 # support | counterpoint | anempathetic | silence
+    diegesis: score                   # score | source | source_to_score | score_to_source
+    theme: TH-odell
+    dialogue_under: []                # line ids under the cue; each is a masking risk for fcc-sound
+    hit_points: [{unit: CT-04/S10, at_s: 0.8, event: "Tomas does not look away"}]
+    intensity: "very low; no rise; no melody over the look"
+    instrumentation: "low strings, sustained; period-appropriate orchestral palette"
+    temp: {used: false}
+    route: composer                   # composer | library | licensed_song | generated
+    rights: {status: commissioned, record: null, route: fcc-provenance-consent}
+    status: spotted                   # spotted | written | approved | conformed | final
+  - id: 2M2
+    in: {unit: CT-04/S01, at_s: 0.0, motivation: "silence spotted over the testimony"}
+    out: {unit: CT-04/S08, at_s: 2.5, motivation: "testimony ends; the room stirs before her look (2M1)"}
+    function: silence
+    diegesis: score
+    dialogue_under: [CT-04/L01, CT-04/L02, CT-04/L03, CT-04/L04]
+    rights: {status: not_applicable}
+    status: spotted
+  - id: 2M3
+    in: {unit: CT-05/S02, at_s: 0.5, motivation: "radio switched on in the diner (on screen)"}
+    out: {unit: CT-05/S04, at_s: 4.0, motivation: "radio switched off by the waitress"}
+    function: counterpoint
+    diegesis: source
+    source: {object: PR-diner-radio, position: "counter, world id", period_check: "released before 1957 (canon/world/music-1957.md)"}
+    dialogue_under: [CT-05/L01]
+    masking_handoff: {to: fcc-sound, ref: null, note: "source radio under L01; level against measured dialogue (CK-39.D2)"}
+    temp: {used: true, track: "temp T-7 (library)", clearable: unknown, note: "describe function to the replacement, not the track"}
+    route: licensed_song
+    rights: {status: question, record: null, route: fcc-provenance-consent, needs: "sync + master, territory/term per deliverables"}
+    status: spotted
+presence_map: "R2: 3 cues, 2 min 10 s of 18 min; longest silence 6 min (testimony)"   # CK-39.D1 descriptive
+open_questions: ["Q-21: licensed song for 2M3 or period-style library cue? (owner; cost)"]

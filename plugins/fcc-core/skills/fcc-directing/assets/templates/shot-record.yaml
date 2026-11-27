@@ -1,0 +1,21 @@
+# fcc.shot_record@1 — ONE canonical record per shot (RQ-01). Schema: runtime/schemas/shot_record.schema.json
+# FIXED: schema, unit, scene, beat, purpose, coverage_role, lines, specs{camera_spec, blocking, continuity_ledger}, status
+# VARIABLE: everything else. Specs are referenced (path + optional anchor + sha256), never copied: when a spec changes,
+# its hash changes and every record that points at it is visibly stale (set the unit to needs-recheck).
+schema: fcc.shot_record@1
+unit: CT-04/S06
+scene: CT-04
+beat: B4            # "Odell looks at Tomas for the first time" — the turning point
+purpose: The audience sees the moment she chooses to look at him; hold on her before cutting (decision D-2).
+centre_of_interest: ODELL's eyes
+coverage_role: single
+lines: []
+duration_s: 4.0
+specs:
+  camera_spec: {path: prep/CT-04/camera-specs.yaml, anchor: S06}
+  camera_requirement: {path: prep/CT-04/camera-requirements.yaml, anchor: S06}
+  blocking: {path: prep/CT-04/blocking.yaml, anchor: S06}
+  performance_spec: {path: prep/CT-04/performance.yaml, anchor: B4.ODELL}
+  continuity_ledger: {path: prep/CT-04/continuity-ledger.yaml, anchor: S06}
+  coverage_plan: {path: prep/CT-04/coverage-plan.yaml, anchor: B4}
+status: planned

@@ -1,0 +1,480 @@
+{
+  "schema": "fcc.capability_catalog@1",
+  "version": "0.2.0",
+  "note": "Stable capability names FilmCrewCodex skills and workflows use. A project binds each to a concrete command or MCP tool in .fcc/bindings.json. FCC defines semantics and contracts; the instrument executes. Inputs/outputs name FCC spec schemas in schemas/.",
+  "capabilities": {
+    "scene.inspect": {
+      "purpose": "Report environment geometry: object list with world-space bounds, openings (doors with hinge side and swing), floor area, units and axis convention.",
+      "inputs": [
+        "scene/set id"
+      ],
+      "outputs": [
+        "environment_report (JSON: objects[{id, bounds_min[3], bounds_max[3]}], openings[], units, axes)"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none (never saves the scene)"
+    },
+    "scene.render_views": {
+      "purpose": "Render an environment from several named viewpoints for environment approval (realism and geometry judged separately).",
+      "inputs": [
+        "scene id",
+        "view list (camera_spec)"
+      ],
+      "outputs": [
+        "image paths",
+        "render report"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "writes renders only"
+    },
+    "character.inspect_geometry": {
+      "purpose": "Report mannequin/character proxy dimensions: standing height, eye height, shoulder width, seated eye height, reach radius, in scene units.",
+      "inputs": [
+        "character id(s)"
+      ],
+      "outputs": [
+        "character_geometry report"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none"
+    },
+    "character.place": {
+      "purpose": "Place character proxies at marks with pose (standing/seated/kneeling), facing yaw, head yaw, and optional reach target.",
+      "inputs": [
+        "blocking spec"
+      ],
+      "outputs": [
+        "placement report",
+        "updated proxy scene (working copy)"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "writes a working scene, never the approved environment"
+    },
+    "blocking.validate": {
+      "purpose": "Check blocking over time: body/body and body/furniture collisions, door sweep, reachability of interacted objects, path clearance, seated-surface contact.",
+      "inputs": [
+        "blocking spec",
+        "scene id"
+      ],
+      "outputs": [
+        "findings (finding schema, layer=geometry)"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none"
+    },
+    "camera.place": {
+      "purpose": "Create a camera from an explicit camera_spec (position, height, yaw/pitch/roll, focal length, sensor/film-back, resolution).",
+      "inputs": [
+        "camera_spec"
+      ],
+      "outputs": [
+        "camera id",
+        "computed hfov/vfov"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "working scene only"
+    },
+    "camera.solve": {
+      "purpose": "Search camera positions satisfying a camera_requirement (required content, framing, facing, eye level, lens and height ranges, occlusion, stop condition).",
+      "inputs": [
+        "camera_requirement"
+      ],
+      "outputs": [
+        "ranked camera_spec candidates with measured framing"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none unless a record flag is used"
+    },
+    "camera.verify": {
+      "purpose": "Measure what a camera_spec actually frames: per-subject framing class, visibility (whole/partial/out), occluders, horizon/eye-line position, subject distance, hfov/vfov.",
+      "inputs": [
+        "camera_spec",
+        "blocking spec"
+      ],
+      "outputs": [
+        "framing report",
+        "findings"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none"
+    },
+    "continuity.check_cuts": {
+      "purpose": "Check adjacent shots for axis crossing, screen direction, eyeline direction, shot-size and angle change across each cut, honoring declared intentional exceptions.",
+      "inputs": [
+        "shot list with camera_spec and blocking",
+        "declared exceptions"
+      ],
+      "outputs": [
+        "findings per cut"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none"
+    },
+    "render.reference": {
+      "purpose": "Render previs/reference frames (with or without mannequins) for a camera_spec; used as start-frame candidates or plates.",
+      "inputs": [
+        "camera_spec",
+        "scene state"
+      ],
+      "outputs": [
+        "image path(s) + render manifest with input fingerprint"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "writes renders"
+    },
+    "render.animatic": {
+      "purpose": "Assemble previs stills or renders into a timed animatic for sequence-level review.",
+      "inputs": [
+        "shot list with durations",
+        "frames"
+      ],
+      "outputs": [
+        "video path",
+        "timing table"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "writes media"
+    },
+    "generation.image.submit": {
+      "purpose": "Generate or edit a still image from a generation_spec (references, prompt fields, seed).",
+      "inputs": [
+        "generation_spec"
+      ],
+      "outputs": [
+        "image path(s)",
+        "provenance sidecar"
+      ],
+      "default_cost_class": "paid",
+      "side_effects": "spends credits; creates draft assets"
+    },
+    "generation.video.submit": {
+      "purpose": "Generate a video clip from a generation_spec (start/end frames, references, action beats, camera behaviour, duration).",
+      "inputs": [
+        "generation_spec"
+      ],
+      "outputs": [
+        "clip path",
+        "job ledger entry"
+      ],
+      "default_cost_class": "paid",
+      "side_effects": "spends credits"
+    },
+    "generation.audio.voice": {
+      "purpose": "Synthesize or convert dialogue in a consented voice identity from a dialogue line spec (text, timing, delivery).",
+      "inputs": [
+        "dialogue_line (runtime/schemas/dialogue_line.schema.json)",
+        "voice_identity"
+      ],
+      "outputs": [
+        "audio take"
+      ],
+      "default_cost_class": "paid",
+      "side_effects": "spends credits"
+    },
+    "generation.audio.sfx": {
+      "purpose": "Generate a sound effect or ambience from a cue spec.",
+      "inputs": [
+        "cue_sheet entry (runtime/schemas/cue_sheet.schema.json)"
+      ],
+      "outputs": [
+        "audio file"
+      ],
+      "default_cost_class": "paid",
+      "side_effects": "spends credits"
+    },
+    "generation.audio.music": {
+      "purpose": "Generate a music cue from a spotting entry.",
+      "inputs": [
+        "spotting_notes cue (runtime/schemas/spotting_notes.schema.json)"
+      ],
+      "outputs": [
+        "audio file"
+      ],
+      "default_cost_class": "paid",
+      "side_effects": "spends credits"
+    },
+    "qc.frames": {
+      "purpose": "Screen generated frames/clips for objective defects: person count, identity drift (metric tripwire), order, scale vs canon height, gaze direction class, flicker, hands/limb anomalies, text artefacts, set redraw vs approved plate, guide/marker leakage, start-frame adherence, camera-move adherence.",
+      "inputs": [
+        "media",
+        "expected facts"
+      ],
+      "outputs": [
+        "findings (layer=measured; humans accept)"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none"
+    },
+    "qc.technical": {
+      "purpose": "Measure technical compliance: loudness (integrated/LRA/true peak), levels, frame rate, resolution, timecode, captions timing, photosensitivity.",
+      "inputs": [
+        "media",
+        "deliverable spec"
+      ],
+      "outputs": [
+        "qc_report (runtime/schemas/qc_report.schema.json): pass/fail/unknown per spec line"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none"
+    },
+    "edit.assemble": {
+      "purpose": "Build a timeline from an edit decision list (clips, in/out, order, audio layers).",
+      "inputs": [
+        "edl (edit decision list)"
+      ],
+      "outputs": [
+        "timeline/project file"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "writes edit project"
+    },
+    "edit.render": {
+      "purpose": "Render a timeline to a review or delivery file.",
+      "inputs": [
+        "timeline",
+        "render preset"
+      ],
+      "outputs": [
+        "media file"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "writes media"
+    },
+    "audio.mix": {
+      "purpose": "Mix dialogue, effects, ambience and music stems to a target loudness and layout.",
+      "inputs": [
+        "mix plan",
+        "stems"
+      ],
+      "outputs": [
+        "mix + stems"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "writes media"
+    },
+    "asset.inspect": {
+      "purpose": "Report asset registry entries: id, status, version, content hash, dependencies, provenance.",
+      "inputs": [
+        "asset id or path"
+      ],
+      "outputs": [
+        "asset record"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none"
+    },
+    "asset.register": {
+      "purpose": "Register a produced file as a draft asset with provenance and input fingerprint.",
+      "inputs": [
+        "file",
+        "provenance"
+      ],
+      "outputs": [
+        "asset id"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "writes registry (draft status only)"
+    },
+    "analytics.spend": {
+      "purpose": "Report authoritative spend from the instrument's own ledger (credits consumed per unit/attempt, rejected vs accepted).",
+      "inputs": [
+        "scope"
+      ],
+      "outputs": [
+        "spend report"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none"
+    },
+    "color.measure": {
+      "purpose": "Measure colour and exposure per shot: mean/variance in a perceptual space, white balance, scope readings (waveform/vectorscope summaries), skin-tone line, ΔE between matched shots.",
+      "inputs": [
+        "media",
+        "reference frame or look spec"
+      ],
+      "outputs": [
+        "colour measurement report"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none"
+    },
+    "color.grade": {
+      "purpose": "Apply a colour transform or grade (technical normalisation, CDL, LUT, look) to shots in the managed pipeline.",
+      "inputs": [
+        "look spec / CDL / LUT",
+        "media or timeline"
+      ],
+      "outputs": [
+        "graded media or grade metadata"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "writes graded versions, never overwrites the accepted source"
+    },
+    "post.composite": {
+      "purpose": "Composite elements into a shot (keying, merge, grain/black-level/light match) per a repair sheet.",
+      "inputs": [
+        "repair_sheet",
+        "plates/elements"
+      ],
+      "outputs": [
+        "composited version (new asset, source untouched)"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "writes a new version"
+    },
+    "post.paint": {
+      "purpose": "Cleanup/paint/retouch a region over a frame range per a repair sheet.",
+      "inputs": [
+        "repair_sheet",
+        "media"
+      ],
+      "outputs": [
+        "repaired version"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "writes a new version"
+    },
+    "package.build": {
+      "purpose": "Build a delivery package (mezzanine, IMF, DCP, captions, stems) from a deliverables checklist.",
+      "inputs": [
+        "deliverables_checklist",
+        "locked master and stems"
+      ],
+      "outputs": [
+        "package path + manifest"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "writes packages"
+    },
+    "package.validate": {
+      "purpose": "Validate a delivery package against its specification (structure, naming, checksums, timed text, audio layout).",
+      "inputs": [
+        "package",
+        "spec"
+      ],
+      "outputs": [
+        "validation report (qc_report)"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none"
+    },
+    "generation.lipsync": {
+      "purpose": "Provider-billed lip synchronization of a generated shot to an approved dialogue line (per-line sync; project policy decides whether separate lip-repair passes are allowed).",
+      "inputs": [
+        "video clip",
+        "dialogue_line audio",
+        "generation_spec"
+      ],
+      "outputs": [
+        "synced clip",
+        "provenance record"
+      ],
+      "default_cost_class": "paid",
+      "side_effects": "spends provider credits; uploads the clip and audio"
+    },
+    "generation.avatar": {
+      "purpose": "Provider-billed talking-avatar or performance-transfer generation.",
+      "inputs": [
+        "identity reference (consented)",
+        "audio or script"
+      ],
+      "outputs": [
+        "clip",
+        "provenance record"
+      ],
+      "default_cost_class": "paid",
+      "side_effects": "spends provider credits; uploads likeness references"
+    },
+    "generation.asset3d": {
+      "purpose": "Provider-billed 3D asset generation (props, set pieces) for previs or production.",
+      "inputs": [
+        "reference images or text spec"
+      ],
+      "outputs": [
+        "mesh/asset file",
+        "provenance record"
+      ],
+      "default_cost_class": "paid",
+      "side_effects": "spends provider credits"
+    },
+    "enhance.paid": {
+      "purpose": "Provider-billed enhancement (upscaling, restoration, background removal) of an accepted asset.",
+      "inputs": [
+        "asset path",
+        "enhancement spec"
+      ],
+      "outputs": [
+        "enhanced asset"
+      ],
+      "default_cost_class": "paid",
+      "side_effects": "spends provider credits; uploads the asset"
+    },
+    "analysis.external": {
+      "purpose": "Provider-billed analysis (speech-to-text, external AI review) of production material.",
+      "inputs": [
+        "media path"
+      ],
+      "outputs": [
+        "analysis report"
+      ],
+      "default_cost_class": "paid",
+      "side_effects": "spends provider credits; uploads the media"
+    },
+    "asset.verify": {
+      "purpose": "Verify that approved or locked assets still have the bytes that were approved (content hash), reporting STALE/CHANGED/MISSING per asset.",
+      "inputs": [
+        "asset registry"
+      ],
+      "outputs": [
+        "verification report (JSON)"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none"
+    },
+    "production.status": {
+      "purpose": "Report the instrument's authoritative production-control state: valid owner records, revocations, budget consumption per authority and resource, open (reserved/unknown) operations.",
+      "inputs": [
+        "project root"
+      ],
+      "outputs": [
+        "status report (JSON)"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none"
+    },
+    "operation.reconcile": {
+      "purpose": "Resolve an operation whose submission status is unknown: mark it charged (never frees budget). Releasing budget needs a signed owner reconciliation approval.",
+      "inputs": [
+        "operation id"
+      ],
+      "outputs": [
+        "reservation record"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "updates the instrument's ledger"
+    },
+    "readiness.diagnose": {
+      "purpose": "Readiness diagnostic of the production environment (trust anchor, broker, credentials, configuration approval, delegation, open operations).",
+      "inputs": [
+        "project root"
+      ],
+      "outputs": [
+        "checks with BLOCKER/recommendation severity"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "none"
+    },
+    "scene.modify": {
+      "purpose": "Change the environment through the project's scene builder: set geometry, dressing and prop states, materials and textures, lighting; rebuild the working scene and report what changed (never the approved environment in place).",
+      "inputs": [
+        "environment_spec or change list"
+      ],
+      "outputs": [
+        "rebuilt working scene",
+        "build report (object bounds)"
+      ],
+      "default_cost_class": "free",
+      "side_effects": "writes the working scene and build logs"
+    }
+  }
+}

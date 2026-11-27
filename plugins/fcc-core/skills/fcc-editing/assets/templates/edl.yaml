@@ -1,0 +1,75 @@
+# fcc.edl@1 — one version of a cut (owner: fcc-editing)
+# Schema: runtime/schemas/edl.schema.json · validate: python3 -I .fcc/runtime/fcc.py validate edl <file>
+# Consumed by edit.assemble (timeline), fcc-sound (cue binding), fcc-color (grade per event), fcc-vfx-supervision,
+# fcc-technical-qc and the conform. CMX/AAF/OTIO interchange is produced by the instrument from this record.
+# FIXED    = structure and vocabulary.  VARIABLE = values of this cut.
+# Rules: every event references an accepted asset by id AND content hash; in/out are source seconds measured from the
+# asset start (choose the used interval by measured onsets, not plan timing); dialogue events keep speed 1;
+# every difference from previous_version is listed in changes_from_previous with the note it answers, and every
+# event not listed is identical to the previous version. A new version never re-picks, re-trims or re-aligns
+# items nobody asked to change.
+schema: fcc.edl@1                       # FIXED
+edl_id: EDL-SC-07                       # VARIABLE
+scope: SC-07                            # VARIABLE: scene or sequence
+version: 3                              # VARIABLE
+previous_version: 2                     # VARIABLE (null for version 1)
+date: "2026-11-25"                      # VARIABLE
+status: rough                           # FIXED vocabulary: animatic | assembly | rough | fine | locked | conformed
+timebase: {fps: "24/1", time_unit: seconds}   # fps is an exact rational
+coverage_plan: prep/SC-07/coverage_plan.yaml@v1
+events:
+  - seq: 1
+    asset_id: A-0398
+    sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    unit: SC-07/S01
+    setup: 1A
+    take: 2
+    in_s: 0.50                          # head handle kept outside the used interval
+    out_s: 5.42
+    record_in_s: 0.0
+    track: V1
+    link: G1
+    transition: {type: cut}
+    speed: 1
+    dialogue: true
+    lines: [L01]
+    cut_motivation: line
+    reason: "take 2: door closes on the beat; L01 onset measured at 3.31 s"
+  - seq: 1
+    asset_id: A-0398
+    sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    unit: SC-07/S01
+    in_s: 0.50
+    out_s: 6.10                         # L cut: L01's tail runs 0.68 s under the reaction
+    record_in_s: 0.0
+    track: A1
+    link: G1
+    transition: {type: cut}
+    speed: 1
+    dialogue: true
+    lines: [L01]
+  - seq: 2
+    asset_id: A-0405
+    sha256: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    unit: SC-07/S02
+    setup: 1B
+    take: 1
+    in_s: 0.62
+    out_s: 3.40
+    record_in_s: 4.92
+    track: V1
+    transition: {type: cut}
+    speed: 1
+    dialogue: false
+    cut_motivation: reaction
+    reason: "recognition lands at 1.9 s; hold to 3.40 for the breath"
+changes_from_previous:                  # VARIABLE: the "what changed" report, item by item
+  - item: "V1:2"
+    change: trimmed
+    field: out_s
+    from: 3.10
+    to: 3.40
+    reason: "note N-12 (director, 2026-11-24): let the reaction breathe"
+    invalidates: ["sound cue C-07-04 (room tone tail)", "grade: none", "captions: none"]
+unchanged_check: {method: "field-by-field diff of all events not listed above vs v2", result: identical}
+notes: ""

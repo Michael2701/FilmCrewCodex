@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcc.edl@1",
+  "title": "Edit decision list (owned by fcc-editing)",
+  "description": "One version of a cut of a scene or sequence: ordered events that reference exact assets by id and content hash, with source in/out in seconds, track, transition and the reason for each cut, plus the list of changes from the previous version (change control, RQ-15). Consumed by edit.assemble, sound, colour, VFX and technical QC. Interchange formats (CMX EDL, AAF, OTIO) are produced by the instrument from this record.",
+  "type": "object",
+  "required": ["schema", "edl_id", "scope", "version", "date", "status", "timebase", "events", "changes_from_previous"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.edl@1"},
+    "edl_id": {"type": "string", "pattern": "^EDL-[A-Za-z0-9_.\\-]+$"},
+    "scope": {"type": "string", "minLength": 1, "description": "Scene or sequence id, e.g. SC-07 or SEQ-03."},
+    "version": {"type": "integer", "minimum": 1},
+    "previous_version": {"type": ["integer", "null"], "minimum": 1, "description": "Version this one was derived from; null for the first."},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}"},
+    "status": {"enum": ["animatic", "assembly", "rough", "fine", "locked", "conformed"], "description": "locked = picture lock, an owner acceptance recorded elsewhere; this field only mirrors it."},
+    "timebase": {
+      "type": "object",
+      "required": ["fps", "time_unit"],
+      "additionalProperties": false,
+      "properties": {
+        "fps": {"type": "string", "pattern": "^[0-9]+/[0-9]+$", "description": "Exact rational, e.g. 24/1 or 24000/1001."},
+        "time_unit": {"const": "seconds"}
+      }
+    },
+    "coverage_plan": {"type": "string", "description": "Path and version of the coverage plan the cut was built from."},
+    "events": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/event"}},
+    "changes_from_previous": {
+      "type": "array",
+      "description": "Every difference from previous_version, item by item (the 'what changed' report). Empty only for version 1. Anything not listed must be byte-identical to the previous version.",
+      "items": {"$ref": "#/$defs/change"}
+    },
+    "unchanged_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Evidence that untouched events are identical to the previous version.",
+      "properties": {
+        "method": {"type": "string"},
+        "result": {"enum": ["identical", "differs", "UNKNOWN"]},
+        "differences": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "event": {
+      "type": "object",
+      "required": ["seq", "asset_id", "sha256", "in_s", "out_s", "track", "transition"],
+      "additionalProperties": false,
+      "properties": {
+        "seq": {"type": "integer", "minimum": 1, "description": "Order on the timeline per track."},
+        "asset_id": {"type": "string", "minLength": 1, "description": "Registry id of the exact accepted asset (asset.inspect)."},
+        "sha256": {"type": "string", "pattern": "^([0-9a-f]{64}|UNKNOWN)$", "description": "Content hash of the asset; UNKNOWN blocks conform and lock."},
+        "unit": {"type": "string", "description": "Production unit, e.g. SC-07/S03."},
+        "setup": {"type": "string", "description": "Coverage-plan set-up id."},
+        "take": {"type": ["string", "integer"]},
+        "in_s": {"type": "number", "minimum": 0, "description": "Source in point in seconds from the asset start."},
+        "out_s": {"type": "number", "exclusiveMinimum": 0, "description": "Source out point; must be > in_s and ≤ the asset length."},
+        "record_in_s": {"type": "number", "minimum": 0, "description": "Position on the timeline."},
+        "track": {"type": "string", "pattern": "^(V|A)[0-9]+$"},
+        "link": {"type": "string", "description": "Group id tying a picture event to its sync sound; J/L cuts are linked events with different edit points."},
+        "transition": {
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {"enum": ["cut", "dissolve", "fade_in", "fade_out", "wipe"]},
+            "duration_s": {"type": "number", "minimum": 0, "description": "Uses media beyond the cut point: needs handles."}
+          }
+        },
+        "speed": {"type": "number", "exclusiveMinimum": 0, "default": 1, "description": "Playback speed factor. Dialogue events stay at 1 (never speed up a dialogue take to fit a plan; change the plan)."},
+        "dialogue": {"type": "boolean", "description": "True when the event carries sync dialogue."},
+        "lines": {"type": "array", "items": {"type": "string"}, "description": "Line ids played in this event."},
+        "cut_motivation": {"enum": ["action", "look", "line", "sound", "reaction", "time", "other"]},
+        "reason": {"type": "string", "description": "Why this take and this interval (performance, timing measured from onsets)."}
+      }
+    },
+    "change": {
+      "type": "object",
+      "required": ["item", "change", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "item": {"type": "string", "minLength": 1, "description": "Event (track:seq), set-up or asset concerned."},
+        "change": {"enum": ["added", "removed", "trimmed", "replaced", "moved", "retimed", "transition", "speed", "audio", "other"]},
+        "field": {"type": "string"},
+        "from": {"type": ["string", "number", "null"]},
+        "to": {"type": ["string", "number", "null"]},
+        "reason": {"type": "string", "minLength": 1, "description": "The note, finding or request this change answers (cite its id)."},
+        "invalidates": {"type": "array", "items": {"type": "string"}, "description": "Downstream items to re-check: sound cues, grade, VFX, captions bound to this picture."}
+      }
+    }
+  }
+}

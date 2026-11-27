@@ -1,0 +1,412 @@
+{
+ "agents": {
+  "fcc-reviewer": "fadb8b09efc83d60b3c4f268469f13f2cecc59814e31c48f8451bfd261db2c56"
+ },
+ "fcc_version": "0.2.0",
+ "library_sha256": "5f7d87feae5c3c7a5e8695bf3a99657808e63f3fe6a8cdf9dbf9e05a649cd6c5",
+ "schema": "fcc.skills_manifest@1",
+ "skills": {
+  "fcc-casting-identity": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "37a74310e1518f3824042c229dd67427bf8d8bd0755964d03fc8c7d57e6b6514",
+   "version": "0.1.0"
+  },
+  "fcc-character-look": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "b747c1147f1c3005470d2580a841a6891553f0c81608f0796083eca64e898b2c",
+   "version": "0.1.0"
+  },
+  "fcc-cinematography": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "a9e3d7473aba394d993d55e0920acfc29e24a0e2e9a6b08ee007f299a4301e6b",
+   "version": "0.1.0"
+  },
+  "fcc-color": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "15f4313adb95d5722250d539478d248c8397786f8d412f1f1720eb046435549f",
+   "version": "0.1.0"
+  },
+  "fcc-consistency-references": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L3",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "a6738350f846b90c45421f0e29c555fcf20d9d8b69c2abe2d8ac2cffea994083",
+   "version": "0.1.0"
+  },
+  "fcc-dialogue-voice": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "cec85f14981a03b4ccc9b379a844f791fa4c57ee418154bfbb44b1be17ede490",
+   "version": "0.1.0"
+  },
+  "fcc-directing": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "81a595ab41e64cc40839a3e89b592749315b3ee369c34359e1d62abffaf0535c",
+   "version": "0.1.0"
+  },
+  "fcc-editing": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "3263e7a1c8b861963e9375c7433a636c6a38409ee02a4604040124bb84766345",
+   "version": "0.1.0"
+  },
+  "fcc-generation-planning": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L3",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "d94a11e9222712404b5681e709d9961cc4bfadb89c0560dfbe56a2e1b335bfde",
+   "version": "0.1.0"
+  },
+  "fcc-init": {
+   "foundation_version": "0.1.0",
+   "kind": "workflow",
+   "layer": "L5",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "be09576902b997f57bc423dc5b10cbddfc0d93382fb88bc8a500f4f8ba9d3993",
+   "version": "0.1.0"
+  },
+  "fcc-mastering-delivery": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "9b343ebdd674badfd600823f9c9be93177175f722a13c6aa92539974ccf4fcca",
+   "version": "0.1.0"
+  },
+  "fcc-model-qualification": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L3",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "431f8a830361d7c2cfb1892289d7aa03b846346418ebeba98e28b24d7c835504",
+   "version": "0.1.0"
+  },
+  "fcc-music": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "ea954b3b9361c3e97971b95d4f7f618e39d89941649dc18141fdb07645474b3b",
+   "version": "0.1.0"
+  },
+  "fcc-performance": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "0ecd0ad2648652a872128d410dfb739b705d2957e5800e31f6e0e2111f6ec971",
+   "version": "0.1.0"
+  },
+  "fcc-previs-spatial": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "bbb7000eb0b415ab9711aa3191569abf647988583c77e5a78c72d26b6a68e8a4",
+   "version": "0.1.0"
+  },
+  "fcc-producing": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "0e4219cf1f318d78d39fbc77e05c779faaf25fd21ad4f360958ef7d4f35be365",
+   "version": "0.1.0"
+  },
+  "fcc-production-design": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "f935652e158e4a5e2e274db3064afea2119670be02a957c90e243a50d86714ff",
+   "version": "0.1.0"
+  },
+  "fcc-provenance-consent": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L3",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "b4fcc0accdaac7a588011108836dce2aecd71c87d84d2cdde502b55409cb8d56",
+   "version": "0.1.0"
+  },
+  "fcc-review": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L4",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "035f850d891477511251234f571ccc4c7d3c041acfa900b41ecd9a22b409f675",
+   "version": "0.1.0"
+  },
+  "fcc-screenwriting": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "7a6c0dd1ade2ea5e7046ee01f6ce952a15faca65b67ba3921454bb75862fb2ad",
+   "version": "0.1.0"
+  },
+  "fcc-script-supervision": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "9f1c81039feca8e4594d65741fec97d6c4eb275240199df6bfddc0b483b64ff1",
+   "version": "0.1.0"
+  },
+  "fcc-sound": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "5260839c02e1d5a5725a310dbbf01ec64814fbf0ddf6486d2d3402380e66a20e",
+   "version": "0.1.0"
+  },
+  "fcc-story-development": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "10f15250b10ddadbd7a6bf16e72bd32d6054598e4103107b38330a503eacb816",
+   "version": "0.1.0"
+  },
+  "fcc-technical-qc": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L4",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "c268d4eb2b62ada1d0738f30242775c28213c1912f622f5b1231bb992f5c1a30",
+   "version": "0.1.0"
+  },
+  "fcc-vfx-supervision": {
+   "foundation_version": "0.1.0",
+   "kind": "skill",
+   "layer": "L2",
+   "requires": [],
+   "requires_mode": null,
+   "sha256": "072467936452e8f24f22377b31730b1671ac1b502d526d924096233b04d0228e",
+   "version": "0.1.0"
+  },
+  "fcc-wf-breakdown": {
+   "foundation_version": "0.1.0",
+   "kind": "workflow",
+   "layer": "L5",
+   "requires": [
+    "fcc-producing",
+    "fcc-script-supervision",
+    "fcc-story-development",
+    "fcc-generation-planning"
+   ],
+   "requires_mode": "all",
+   "sha256": "976b844237cec2bc87f38764c4da0c6f7b3f76927d403ac1d4b104bdeb4dca03",
+   "version": "0.1.0"
+  },
+  "fcc-wf-change-request": {
+   "foundation_version": "0.1.0",
+   "kind": "workflow",
+   "layer": "L5",
+   "requires": [
+    "fcc-producing",
+    "fcc-script-supervision"
+   ],
+   "requires_mode": "all",
+   "sha256": "8e999c7a2893349297804e296a1e4b38c85407cf08bf8b83c9a8f97fe8facf77",
+   "version": "0.1.0"
+  },
+  "fcc-wf-finish-deliver": {
+   "foundation_version": "0.1.0",
+   "kind": "workflow",
+   "layer": "L5",
+   "requires": [
+    "fcc-color",
+    "fcc-vfx-supervision",
+    "fcc-mastering-delivery",
+    "fcc-technical-qc",
+    "fcc-provenance-consent",
+    "fcc-dialogue-voice"
+   ],
+   "requires_mode": "all",
+   "sha256": "c328d8e0052afe3812c0f63e35ed2f142d33a3f7c2686418969d9d5f395626ef",
+   "version": "0.1.0"
+  },
+  "fcc-wf-previs": {
+   "foundation_version": "0.1.0",
+   "kind": "workflow",
+   "layer": "L5",
+   "requires": [
+    "fcc-previs-spatial",
+    "fcc-production-design",
+    "fcc-cinematography",
+    "fcc-directing",
+    "fcc-script-supervision",
+    "fcc-editing"
+   ],
+   "requires_mode": "all",
+   "sha256": "ab753f5e64df071b88300db52a9369b1efb416351496830717a924e04decb812",
+   "version": "0.1.0"
+  },
+  "fcc-wf-produce-scene": {
+   "foundation_version": "0.1.0",
+   "kind": "workflow",
+   "layer": "L5",
+   "requires": [
+    "fcc-wf-scene-prep",
+    "fcc-wf-previs",
+    "fcc-wf-references",
+    "fcc-wf-shot-generation",
+    "fcc-wf-sequence",
+    "fcc-wf-sound-post",
+    "fcc-wf-review",
+    "fcc-wf-change-request",
+    "fcc-wf-retrospective"
+   ],
+   "requires_mode": "per-stage",
+   "sha256": "52bb5bbea11d3d88e80757e73bd099d04a3179e72546fd452dc36e07aca9cc04",
+   "version": "0.1.0"
+  },
+  "fcc-wf-references": {
+   "foundation_version": "0.1.0",
+   "kind": "workflow",
+   "layer": "L5",
+   "requires": [
+    "fcc-consistency-references",
+    "fcc-generation-planning",
+    "fcc-character-look",
+    "fcc-casting-identity",
+    "fcc-cinematography",
+    "fcc-provenance-consent"
+   ],
+   "requires_mode": "all",
+   "sha256": "b7f90402ad4c0270dca21c3abe84d3cdb5e13e35a56b6f85f552c61cf5584d90",
+   "version": "0.1.0"
+  },
+  "fcc-wf-retrospective": {
+   "foundation_version": "0.1.0",
+   "kind": "workflow",
+   "layer": "L5",
+   "requires": [
+    "fcc-producing",
+    "fcc-generation-planning"
+   ],
+   "requires_mode": "all",
+   "sha256": "51819742032c9eb14d200b3ea004116891388ba7c55e851a949719bb084dbcf5",
+   "version": "0.1.0"
+  },
+  "fcc-wf-review": {
+   "foundation_version": "0.1.0",
+   "kind": "workflow",
+   "layer": "L5",
+   "requires": [],
+   "requires_mode": "all",
+   "sha256": "3e20f1a3dd05186f9dbb4838f38ae261a09151aeadc45024bdcca4ead9db1ad6",
+   "version": "0.1.0"
+  },
+  "fcc-wf-scene-prep": {
+   "foundation_version": "0.1.0",
+   "kind": "workflow",
+   "layer": "L5",
+   "requires": [
+    "fcc-directing",
+    "fcc-performance",
+    "fcc-previs-spatial",
+    "fcc-cinematography",
+    "fcc-script-supervision",
+    "fcc-editing"
+   ],
+   "requires_mode": "all",
+   "sha256": "377c14366f1a19ef863afcaf2fbae016b41930b2f377960ec0ccbe7452827047",
+   "version": "0.1.0"
+  },
+  "fcc-wf-sequence": {
+   "foundation_version": "0.1.0",
+   "kind": "workflow",
+   "layer": "L5",
+   "requires": [
+    "fcc-editing",
+    "fcc-directing",
+    "fcc-script-supervision",
+    "fcc-sound"
+   ],
+   "requires_mode": "all",
+   "sha256": "8bfa95770c2d34bd0d1028ed93375b75f43d93322d2973744e3f7f60d7e37e74",
+   "version": "0.1.0"
+  },
+  "fcc-wf-shot-generation": {
+   "foundation_version": "0.1.0",
+   "kind": "workflow",
+   "layer": "L5",
+   "requires": [
+    "fcc-generation-planning",
+    "fcc-consistency-references",
+    "fcc-performance",
+    "fcc-technical-qc",
+    "fcc-script-supervision",
+    "fcc-editing",
+    "fcc-wf-review"
+   ],
+   "requires_mode": "all",
+   "sha256": "4d3476c048613d31172618a98e07c5005c52790818e3f092de71b8b1d0bf06f9",
+   "version": "0.1.0"
+  },
+  "fcc-wf-sound-post": {
+   "foundation_version": "0.1.0",
+   "kind": "workflow",
+   "layer": "L5",
+   "requires": [
+    "fcc-dialogue-voice",
+    "fcc-sound",
+    "fcc-music",
+    "fcc-technical-qc",
+    "fcc-provenance-consent",
+    "fcc-editing"
+   ],
+   "requires_mode": "all",
+   "sha256": "3061062925ad9a9de3c4ab9f76672b812573f70c3523dfdab3da5ed4e80804cb",
+   "version": "0.1.0"
+  }
+ }
+}

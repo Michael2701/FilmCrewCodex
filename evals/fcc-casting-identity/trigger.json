@@ -1,0 +1,26 @@
+{
+  "should": [
+    "We need to define the grandmother and the two grandchildren before previs: how tall is each and what must never change about them?",
+    "The boy keeps coming out almost as tall as his father in the frames. Is our character sheet even right about his height and proportions?",
+    "Work out the eye heights of each character standing and sitting at the dining table so the DP can set camera heights.",
+    "Write the character breakdown for the three leads and prepare two or three look options I can choose from.",
+    "Which features of the detective have to stay fixed across the film and which can the costume department change by day?",
+    "Draft a voice brief for the ferryman — old, local accent, speaks rarely — so the sound team can find a voice.",
+    "Our script says she's 'a head shorter than him'. Turn that into numbers and check it against the heights in canon.",
+    "I want the old fisherman modelled on my late grandfather, with his voice from home videos. Set that character up.",
+    "The twins must look identical until act three and then be instantly distinguishable. Specify their identity.",
+    "Before we build the mannequins, give me a scale table for the whole cast including the seven-year-old."
+  ],
+  "should_not": [
+    "Build the reference pack for scene 12 and lock the start frames before we generate.",
+    "Plan the costume changes for the mother across story days one to four, including the stain on her sleeve.",
+    "Record the dialogue for scene 5 in the approved voice and fix the lip sync on line 22.",
+    "Check that the consent record covers using the actor's voice in the German dub.",
+    "Place the mannequins at their marks and check that nobody walks through the table.",
+    "Choose the lens and camera height for the close-up of the girl at the window.",
+    "Review these generated frames for identity drift and continuity errors.",
+    "Write a Python function that converts centimetres to metres in a CSV file.",
+    "How big should the toy truck be in the boy's hands? Size the prop.",
+    "Plan the paid generation attempts and retry limit for the kitchen scene."
+  ]
+}

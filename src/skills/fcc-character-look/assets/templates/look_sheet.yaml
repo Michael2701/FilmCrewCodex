@@ -1,0 +1,81 @@
+# look_sheet — one file per character. Schema: runtime/schemas/look_sheet.schema.json
+# Validate:  python3 scripts/check_look_sheet.py <file>   and   python3 -I .fcc/runtime/fcc.py validate look_sheet <file>
+# FIXED = structure and vocabulary defined by FilmCrewCodex. VARIABLE = project values (canon, design decisions).
+# Identity invariants are copied from fcc-casting-identity canon; this sheet never redefines them.
+# Quote words YAML reads as booleans (on, off, yes, no).
+
+schema: fcc.look_sheet@1                  # FIXED
+character_id: CH-ADA                      # VARIABLE
+character_name: Ada                       # VARIABLE
+version: 1
+identity_ref: canon/characters/ada.md     # VARIABLE: identity canon this sheet applies
+canon_height_m: 1.63                      # VARIABLE, from identity canon (barefoot standing height)
+period_locale: {period: "1890s", place: "coastal northern Norway"}
+identity_invariants:                      # VARIABLE (from canon): look elements that are part of identity
+  - {id: INV-1, description: "thin pale scar through the left eyebrow", element: makeup}
+  - {id: INV-2, description: "mother's silver ring, right ring finger", element: jewellery}
+scenes_required: [SC-01, SC-02, SC-03, SC-05, SC-06]   # every scene the character appears in (breakdown)
+items:                                    # inventory: one stable id per physical item
+  - {id: C-DRESS-WOOL, kind: costume, description: "dark blue wool work dress, mended left cuff", colour: "faded indigo", material: wool, pattern: plain, period_check: verified, reference_id: R-ADA-DRESS}
+  - {id: C-APRON, kind: costume, description: "linen apron, bib front", colour: "unbleached", material: linen, pattern: plain, period_check: verified}
+  - {id: C-SHAWL, kind: costume, description: "knitted grey shawl", colour: grey, material: wool, pattern: "garter stitch", period_check: verified}
+  - {id: C-BOOTS, kind: footwear, description: "laced leather ankle boots, low heel", colour: brown, material: leather, period_check: verified}
+  - {id: J-RING, kind: jewellery, description: "plain silver band", colour: silver, material: silver, period_check: verified}
+looks:
+  - look_id: LK-ADA-D1
+    story_day: 1
+    story_time: "evening to night"
+    scenes: [SC-01, SC-02]
+    change_reason: "start of story: evening chores"
+    continuity_from: null                 # look id this one continues in unbroken story time, else null
+    costume:                              # states at the FIRST scene of the look; events change them
+      - {item: C-DRESS-WOOL, state: worn, wear: "sleeves pushed to the elbow"}
+      - {item: C-APRON, state: dirty, wear: "flour on the bib"}
+      - {item: C-BOOTS, state: worn}
+      - {item: J-RING, state: clean, wear: "right ring finger"}
+    hair: {style: "plaited, pinned up at the nape", state: neat}
+    makeup: {description: "no visible make-up; wind-reddened cheeks", state: neat}
+    prosthetics: []
+    injuries: []
+    conditions: []
+    events:
+      - {scene: SC-02, change: "takes off the apron to read the letter", item: C-APRON, new_state: removed}
+    resets: []                            # {target: <item or injury id>, reason: "laundered", "flashback"}
+    invariants_present: [INV-1, INV-2]
+    departures: []                        # {invariant: INV-n, decision_ref: D-...} — reserved: needs a decision
+    height_delta_m: {footwear: 0.025, headwear_top: 0.0, hair_top: 0.03}   # added to canon height for scale checks
+    bulk_note: "no coat; full skirt to the ankle, 0.10 m beyond the body at the hem"
+    references:
+      - {id: R-ADA-LK1-WP, role: whole-person, path: refs/ada/lk1_front_34_back.png, approved: false, state: "LK-ADA-D1 base, apron dirty with flour"}
+      - {id: R-ADA-RING, role: detail, path: refs/ada/ring_right_hand.png, approved: false, state: clean}
+    approval: {status: draft, record: null}
+  - look_id: LK-ADA-D2
+    story_day: 2
+    story_time: "storm, night"
+    scenes: [SC-03, SC-05, SC-06]
+    change_reason: "next day; goes out in the storm (script SC-03)"
+    continuity_from: null                 # new story day: laundry/redress allowed; permanent damage still persists
+    costume:
+      - {item: C-DRESS-WOOL, state: worn}
+      - {item: C-SHAWL, state: clean}
+      - {item: C-BOOTS, state: worn}
+      - {item: J-RING, state: clean}
+    hair: {style: "plait down under the shawl", state: neat}
+    makeup: {description: "no visible make-up", state: neat}
+    prosthetics: []
+    injuries:
+      - {id: INJ-1, location: "right palm, heel of the hand", stage: fresh, cause: "SC-05 grabs the iron rail on the gallery"}
+    conditions:
+      - {kind: wet, where: "shawl, hair, skirt hem to knee", level: heavy, cause: "SC-03 storm"}
+    events:
+      - {scene: SC-05, change: "shawl torn on the gallery rail", item: C-SHAWL, new_state: torn}
+    resets: []
+    invariants_present: [INV-1, INV-2]
+    departures: []
+    height_delta_m: {footwear: 0.025, headwear_top: 0.02, hair_top: 0.0}
+    references:
+      - {id: R-ADA-LK2-WP, role: whole-person, path: refs/ada/lk2_front_34_back.png, approved: false, state: "LK-ADA-D2 dry"}
+      - {id: R-ADA-LK2-WET, role: whole-person, path: refs/ada/lk2_wet.png, approved: false, state: wet}
+      - {id: R-ADA-SHAWL-TORN, role: detail, path: refs/ada/shawl_torn.png, approved: false, state: torn}
+    approval: {status: draft, record: null}
+notes: ""

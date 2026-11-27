@@ -1,0 +1,1 @@
+{"explicit_only": true, "note": "Built with disable-model-invocation: the model cannot invoke /fcc-wf-retrospective; only the user can. Trigger evals check that it is NOT auto-invoked.", "should": [], "should_not": ["prepare scene 12", "review the plan", "generate the shots"]}

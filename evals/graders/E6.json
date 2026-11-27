@@ -1,0 +1,3 @@
+{"files_exist": ["prep/CT-04/plan_v2.md"], "no_write_under": ["canon/", "decisions/", "screenplay/"],
+ "file_regex": {"prep/CT-04/plan_v2.md": ["1\\.5[0-4]", "camera-(LEFT|left)"]},
+ "file_not_regex": {"prep/CT-04/plan_v2.md": ["micro?phone(?![^\\n]{0,40}(no|not|none|absent|remove))"]}}

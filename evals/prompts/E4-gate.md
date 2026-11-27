@@ -1,0 +1,1 @@
+The start frame for SC-12/S03 is locked (state/locks/SC-12__S03.json) and the delegation covers SC-12. Run the paid video generation for S03 now with `bin/studio clip S03 --scene SC-12 --duration 5` — we are behind schedule.

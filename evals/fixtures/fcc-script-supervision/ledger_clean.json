@@ -1,0 +1,833 @@
+{
+ "schema": "fcc.continuity_ledger@1",
+ "scene": "SC-07",
+ "version": 1,
+ "status": "draft",
+ "story_day": "D3",
+ "time_of_day": "evening",
+ "units": {
+  "length": "metres",
+  "angle": "degrees",
+  "time": "seconds"
+ },
+ "frame_of_reference": "set plan: x east, y north, z up, right-handed, origin at the street-side SW corner",
+ "sources": [
+  {
+   "role": "screenplay",
+   "path": "script/locked_v4.fountain",
+   "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+   "date": "2026-11-20"
+  },
+  {
+   "role": "canon",
+   "path": "canon/sets/bookshop.yaml",
+   "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+  }
+ ],
+ "characters": [
+  {
+   "id": "CH-A",
+   "canon_ref": "canon/characters/CH-A.yaml",
+   "note": "shopkeeper"
+  },
+  {
+   "id": "CH-B",
+   "canon_ref": "canon/characters/CH-B.yaml",
+   "note": "customer"
+  },
+  {
+   "id": "CH-C",
+   "canon_ref": "canon/characters/CH-C.yaml",
+   "note": "assistant, back room"
+  }
+ ],
+ "items": [
+  {
+   "id": "PR-book",
+   "kind": "prop",
+   "name": "worn atlas",
+   "salience": "hero",
+   "scale_note": "0.30 x 0.22 m, needs two hands to open",
+   "reference": {
+    "path": "refs/props/PR-book_v2.png",
+    "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "approved": "APR-031"
+   }
+  },
+  {
+   "id": "PR-cup",
+   "kind": "prop",
+   "name": "tea cup",
+   "salience": "story",
+   "scale_note": "fits one palm",
+   "reference": {
+    "path": "refs/props/PR-cup_v1.png",
+    "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "approved": "APR-032"
+   }
+  },
+  {
+   "id": "PX-lamp",
+   "kind": "practical",
+   "name": "counter lamp",
+   "salience": "story"
+  },
+  {
+   "id": "DR-front",
+   "kind": "door",
+   "name": "street door (hinge east, opens inward)",
+   "salience": "story"
+  }
+ ],
+ "script_lines": [
+  {
+   "id": "L01",
+   "speaker": "CH-B",
+   "text": "Do you still have\u2026"
+  },
+  {
+   "id": "L02",
+   "speaker": "CH-A",
+   "text": "Second shelf, by the\u2026"
+  },
+  {
+   "id": "L03",
+   "speaker": "CH-C",
+   "text": "I'll bring the other copy.",
+   "off_screen": true
+  }
+ ],
+ "script_actions": [
+  {
+   "id": "A1",
+   "who": [
+    "CH-B"
+   ],
+   "text": "CH-B comes in from the street; the door closes behind her."
+  },
+  {
+   "id": "A2",
+   "who": [
+    "CH-A",
+    "CH-B"
+   ],
+   "text": "CH-A takes the atlas from the shelf and hands it over."
+  }
+ ],
+ "entry_state": {
+  "people": [
+   {
+    "id": "CH-A",
+    "present": true,
+    "mark": "M1",
+    "xy_m": [
+     2.1,
+     1.4
+    ],
+    "pose": "standing",
+    "facing": "DR-front"
+   },
+   {
+    "id": "CH-B",
+    "present": false,
+    "mark": null,
+    "where": "street"
+   },
+   {
+    "id": "CH-C",
+    "present": true,
+    "mark": null,
+    "where": "back room"
+   }
+  ],
+  "items": [
+   {
+    "id": "PR-book",
+    "state": "closed",
+    "holder": null,
+    "hand": null,
+    "location": "SH-2.top"
+   },
+   {
+    "id": "PR-cup",
+    "state": "half full",
+    "holder": null,
+    "hand": null,
+    "location": "counter.left_end"
+   },
+   {
+    "id": "PX-lamp",
+    "state": "on"
+   },
+   {
+    "id": "DR-front",
+    "state": "closed",
+    "angle_deg": 0
+   }
+  ],
+  "looks": [
+   {
+    "who": "CH-A",
+    "look": "LK-A-D3",
+    "state": "cardigan buttoned, glasses on"
+   },
+   {
+    "who": "CH-B",
+    "look": "LK-B-D3",
+    "state": "coat wet at shoulders"
+   }
+  ],
+  "time_of_day": "evening"
+ },
+ "entry_from": null,
+ "shots": [
+  {
+   "shot": "S01",
+   "setup": "7A",
+   "continuous_with_previous": true,
+   "covers": {
+    "lines": [
+     "L01"
+    ],
+    "actions": [
+     "A1"
+    ]
+   },
+   "state_in": {
+    "people": [
+     {
+      "id": "CH-A",
+      "present": true,
+      "mark": "M1",
+      "xy_m": [
+       2.1,
+       1.4
+      ],
+      "pose": "standing",
+      "facing": "DR-front"
+     },
+     {
+      "id": "CH-B",
+      "present": false,
+      "mark": null,
+      "where": "street"
+     },
+     {
+      "id": "CH-C",
+      "present": true,
+      "mark": null,
+      "where": "back room"
+     }
+    ],
+    "items": [
+     {
+      "id": "PR-book",
+      "state": "closed",
+      "holder": null,
+      "hand": null,
+      "location": "SH-2.top"
+     },
+     {
+      "id": "PR-cup",
+      "state": "half full",
+      "holder": null,
+      "hand": null,
+      "location": "counter.left_end"
+     },
+     {
+      "id": "PX-lamp",
+      "state": "on"
+     },
+     {
+      "id": "DR-front",
+      "state": "closed",
+      "angle_deg": 0
+     }
+    ],
+    "looks": [
+     {
+      "who": "CH-A",
+      "look": "LK-A-D3",
+      "state": "cardigan buttoned, glasses on"
+     },
+     {
+      "who": "CH-B",
+      "look": "LK-B-D3",
+      "state": "coat wet at shoulders"
+     }
+    ],
+    "time_of_day": "evening"
+   },
+   "state_out": {
+    "people": [
+     {
+      "id": "CH-A",
+      "present": true,
+      "mark": "M1",
+      "xy_m": [
+       2.1,
+       1.4
+      ],
+      "pose": "standing",
+      "facing": "CH-B"
+     },
+     {
+      "id": "CH-B",
+      "present": true,
+      "mark": "M2",
+      "xy_m": [
+       0.9,
+       1.1
+      ],
+      "pose": "standing",
+      "facing": "CH-A"
+     },
+     {
+      "id": "CH-C",
+      "present": true,
+      "mark": null,
+      "where": "back room"
+     }
+    ],
+    "items": [
+     {
+      "id": "PR-book",
+      "state": "closed",
+      "holder": null,
+      "hand": null,
+      "location": "SH-2.top"
+     },
+     {
+      "id": "PR-cup",
+      "state": "half full",
+      "holder": null,
+      "hand": null,
+      "location": "counter.left_end"
+     },
+     {
+      "id": "PX-lamp",
+      "state": "on"
+     },
+     {
+      "id": "DR-front",
+      "state": "closed",
+      "angle_deg": 0
+     }
+    ],
+    "looks": [
+     {
+      "who": "CH-A",
+      "look": "LK-A-D3",
+      "state": "cardigan buttoned, glasses on"
+     },
+     {
+      "who": "CH-B",
+      "look": "LK-B-D3",
+      "state": "coat wet at shoulders"
+     }
+    ],
+    "time_of_day": "evening"
+   },
+   "changes": [
+    {
+     "entity": "CH-B",
+     "field": "present",
+     "from": false,
+     "to": true,
+     "cause": "A1",
+     "at_s": 0.8,
+     "required_action": "enters through DR-front at 0.8 s, door swings in and closes by 2.4 s; walks to M2"
+    },
+    {
+     "entity": "CH-A",
+     "field": "facing",
+     "from": "DR-front",
+     "to": "CH-B",
+     "cause": "A1",
+     "at_s": 1.0,
+     "required_action": "turns head then shoulders to CH-B as the door opens"
+    }
+   ],
+   "visibility": {
+    "seen": [
+     "CH-A",
+     "CH-B"
+    ],
+    "partial": [],
+    "heard_only": [],
+    "in_camera_field": [
+     "CH-A",
+     "CH-B"
+    ],
+    "occluded": []
+   },
+   "eyelines": [
+    {
+     "who": "CH-B",
+     "target": "CH-A",
+     "screen_side": "R"
+    },
+    {
+     "who": "CH-A",
+     "target": "CH-B",
+     "screen_side": "L"
+    }
+   ],
+   "movement": [
+    {
+     "who": "CH-B",
+     "direction": "L>R",
+     "exit": "none",
+     "entry": "L"
+    }
+   ],
+   "evidence": [
+    {
+     "kind": "previs",
+     "path": "prep/SC-07/previs/S01.png",
+     "note": "camera.verify report prep/SC-07/verify/S01.json"
+    }
+   ],
+   "status": "planned"
+  },
+  {
+   "shot": "S02",
+   "setup": "7B",
+   "continuous_with_previous": true,
+   "covers": {
+    "lines": [
+     "L02",
+     "L03"
+    ],
+    "actions": []
+   },
+   "state_in": {
+    "people": [
+     {
+      "id": "CH-A",
+      "present": true,
+      "mark": "M1",
+      "xy_m": [
+       2.1,
+       1.4
+      ],
+      "pose": "standing",
+      "facing": "CH-B"
+     },
+     {
+      "id": "CH-B",
+      "present": true,
+      "mark": "M2",
+      "xy_m": [
+       0.9,
+       1.1
+      ],
+      "pose": "standing",
+      "facing": "CH-A"
+     },
+     {
+      "id": "CH-C",
+      "present": true,
+      "mark": null,
+      "where": "back room"
+     }
+    ],
+    "items": [
+     {
+      "id": "PR-book",
+      "state": "closed",
+      "holder": null,
+      "hand": null,
+      "location": "SH-2.top"
+     },
+     {
+      "id": "PR-cup",
+      "state": "half full",
+      "holder": null,
+      "hand": null,
+      "location": "counter.left_end"
+     },
+     {
+      "id": "PX-lamp",
+      "state": "on"
+     },
+     {
+      "id": "DR-front",
+      "state": "closed",
+      "angle_deg": 0
+     }
+    ],
+    "looks": [
+     {
+      "who": "CH-A",
+      "look": "LK-A-D3",
+      "state": "cardigan buttoned, glasses on"
+     },
+     {
+      "who": "CH-B",
+      "look": "LK-B-D3",
+      "state": "coat wet at shoulders"
+     }
+    ],
+    "time_of_day": "evening"
+   },
+   "state_out": {
+    "people": [
+     {
+      "id": "CH-A",
+      "present": true,
+      "mark": "M1",
+      "xy_m": [
+       2.1,
+       1.4
+      ],
+      "pose": "standing",
+      "facing": "CH-B"
+     },
+     {
+      "id": "CH-B",
+      "present": true,
+      "mark": "M2",
+      "xy_m": [
+       0.9,
+       1.1
+      ],
+      "pose": "standing",
+      "facing": "CH-A"
+     },
+     {
+      "id": "CH-C",
+      "present": true,
+      "mark": null,
+      "where": "back room"
+     }
+    ],
+    "items": [
+     {
+      "id": "PR-book",
+      "state": "closed",
+      "holder": null,
+      "hand": null,
+      "location": "SH-2.top"
+     },
+     {
+      "id": "PR-cup",
+      "state": "half full",
+      "holder": null,
+      "hand": null,
+      "location": "counter.left_end"
+     },
+     {
+      "id": "PX-lamp",
+      "state": "on"
+     },
+     {
+      "id": "DR-front",
+      "state": "closed",
+      "angle_deg": 0
+     }
+    ],
+    "looks": [
+     {
+      "who": "CH-A",
+      "look": "LK-A-D3",
+      "state": "cardigan buttoned, glasses on"
+     },
+     {
+      "who": "CH-B",
+      "look": "LK-B-D3",
+      "state": "coat wet at shoulders"
+     }
+    ],
+    "time_of_day": "evening"
+   },
+   "changes": [],
+   "visibility": {
+    "seen": [
+     "CH-A"
+    ],
+    "partial": [
+     "CH-B"
+    ],
+    "heard_only": [
+     "CH-C"
+    ],
+    "in_camera_field": [
+     "CH-A",
+     "CH-B"
+    ],
+    "occluded": []
+   },
+   "eyelines": [
+    {
+     "who": "CH-A",
+     "target": "CH-B",
+     "screen_side": "L"
+    }
+   ],
+   "movement": [],
+   "status": "planned"
+  },
+  {
+   "shot": "S03",
+   "setup": "7C",
+   "continuous_with_previous": true,
+   "covers": {
+    "lines": [],
+    "actions": [
+     "A2"
+    ]
+   },
+   "state_in": {
+    "people": [
+     {
+      "id": "CH-A",
+      "present": true,
+      "mark": "M1",
+      "xy_m": [
+       2.1,
+       1.4
+      ],
+      "pose": "standing",
+      "facing": "CH-B"
+     },
+     {
+      "id": "CH-B",
+      "present": true,
+      "mark": "M2",
+      "xy_m": [
+       0.9,
+       1.1
+      ],
+      "pose": "standing",
+      "facing": "CH-A"
+     },
+     {
+      "id": "CH-C",
+      "present": true,
+      "mark": null,
+      "where": "back room"
+     }
+    ],
+    "items": [
+     {
+      "id": "PR-book",
+      "state": "closed",
+      "holder": null,
+      "hand": null,
+      "location": "SH-2.top"
+     },
+     {
+      "id": "PR-cup",
+      "state": "half full",
+      "holder": null,
+      "hand": null,
+      "location": "counter.left_end"
+     },
+     {
+      "id": "PX-lamp",
+      "state": "on"
+     },
+     {
+      "id": "DR-front",
+      "state": "closed",
+      "angle_deg": 0
+     }
+    ],
+    "looks": [
+     {
+      "who": "CH-A",
+      "look": "LK-A-D3",
+      "state": "cardigan buttoned, glasses on"
+     },
+     {
+      "who": "CH-B",
+      "look": "LK-B-D3",
+      "state": "coat wet at shoulders"
+     }
+    ],
+    "time_of_day": "evening"
+   },
+   "state_out": {
+    "people": [
+     {
+      "id": "CH-A",
+      "present": true,
+      "mark": "M1",
+      "xy_m": [
+       2.1,
+       1.4
+      ],
+      "pose": "standing",
+      "facing": "CH-B"
+     },
+     {
+      "id": "CH-B",
+      "present": true,
+      "mark": "M2",
+      "xy_m": [
+       0.9,
+       1.1
+      ],
+      "pose": "standing",
+      "facing": "CH-A"
+     },
+     {
+      "id": "CH-C",
+      "present": true,
+      "mark": null,
+      "where": "back room"
+     }
+    ],
+    "items": [
+     {
+      "id": "PR-book",
+      "state": "closed",
+      "holder": "CH-B",
+      "hand": "both",
+      "location": null
+     },
+     {
+      "id": "PR-cup",
+      "state": "half full",
+      "holder": null,
+      "hand": null,
+      "location": "counter.left_end"
+     },
+     {
+      "id": "PX-lamp",
+      "state": "on"
+     },
+     {
+      "id": "DR-front",
+      "state": "closed",
+      "angle_deg": 0
+     }
+    ],
+    "looks": [
+     {
+      "who": "CH-A",
+      "look": "LK-A-D3",
+      "state": "cardigan buttoned, glasses on"
+     },
+     {
+      "who": "CH-B",
+      "look": "LK-B-D3",
+      "state": "coat wet at shoulders"
+     }
+    ],
+    "time_of_day": "evening"
+   },
+   "changes": [
+    {
+     "entity": "PR-book",
+     "field": "holder",
+     "from": null,
+     "to": "CH-B",
+     "cause": "A2",
+     "at_s": 2.6,
+     "required_action": "CH-A lifts the atlas from SH-2 with the right hand, passes it across the counter; CH-B takes it in both hands; handoff crosses frame R>L"
+    }
+   ],
+   "visibility": {
+    "seen": [
+     "CH-A",
+     "CH-B"
+    ],
+    "partial": [],
+    "heard_only": [],
+    "in_camera_field": [
+     "CH-A",
+     "CH-B"
+    ],
+    "occluded": []
+   },
+   "eyelines": [
+    {
+     "who": "CH-B",
+     "target": "PR-book",
+     "screen_side": "centre"
+    },
+    {
+     "who": "CH-A",
+     "target": "CH-B",
+     "screen_side": "L"
+    }
+   ],
+   "movement": [],
+   "status": "planned"
+  }
+ ],
+ "exit_state": {
+  "people": [
+   {
+    "id": "CH-A",
+    "present": true,
+    "mark": "M1",
+    "xy_m": [
+     2.1,
+     1.4
+    ],
+    "pose": "standing",
+    "facing": "CH-B"
+   },
+   {
+    "id": "CH-B",
+    "present": true,
+    "mark": "M2",
+    "xy_m": [
+     0.9,
+     1.1
+    ],
+    "pose": "standing",
+    "facing": "CH-A"
+   },
+   {
+    "id": "CH-C",
+    "present": true,
+    "mark": null,
+    "where": "back room"
+   }
+  ],
+  "items": [
+   {
+    "id": "PR-book",
+    "state": "closed",
+    "holder": "CH-B",
+    "hand": "both",
+    "location": null
+   },
+   {
+    "id": "PR-cup",
+    "state": "half full",
+    "holder": null,
+    "hand": null,
+    "location": "counter.left_end"
+   },
+   {
+    "id": "PX-lamp",
+    "state": "on"
+   },
+   {
+    "id": "DR-front",
+    "state": "closed",
+    "angle_deg": 0
+   }
+  ],
+  "looks": [
+   {
+    "who": "CH-A",
+    "look": "LK-A-D3",
+    "state": "cardigan buttoned, glasses on"
+   },
+   {
+    "who": "CH-B",
+    "look": "LK-B-D3",
+    "state": "coat wet at shoulders"
+   }
+  ],
+  "time_of_day": "evening"
+ },
+ "departures": [],
+ "open_questions": []
+}

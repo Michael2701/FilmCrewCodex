@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcc.archive_manifest@1",
+  "title": "Archive manifest (owned by fcc-mastering-delivery)",
+  "description": "What is kept so the film can be re-versioned and re-proven: masters, mixes, projects, timed text, generation records, provenance and consent records, QC reports. Every item hashed. Categories not applicable are listed in not_applicable with a reason.",
+  "type": "object",
+  "required": ["schema", "manifest_id", "date", "title", "locked_cut", "items", "storage"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.archive_manifest@1"},
+    "manifest_id": {"type": "string", "pattern": "^AR-[A-Za-z0-9_.\\-/]+$"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}"},
+    "title": {"type": "string", "minLength": 1},
+    "locked_cut": {
+      "type": "object",
+      "required": ["id", "sha256"],
+      "additionalProperties": false,
+      "properties": {"id": {"type": "string"}, "sha256": {"type": "string", "pattern": "^([0-9a-f]{64}|UNKNOWN)$"}}
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["category", "path", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "category": {"$ref": "#/$defs/category"},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^([0-9a-f]{64}|UNKNOWN)$", "description": "Or the declared storage.hash_algorithm digest in 'hash'."},
+          "hash": {"type": "string"},
+          "size_bytes": {"type": "integer", "minimum": 0},
+          "version": {"type": ["string", "integer"]},
+          "description": {"type": "string"},
+          "sensitive": {"type": "boolean", "description": "Replica assets (identity packs, voice models): access is an owner decision."}
+        }
+      }
+    },
+    "not_applicable": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "reason"],
+        "additionalProperties": false,
+        "properties": {"category": {"$ref": "#/$defs/category"}, "reason": {"type": "string", "minLength": 3}}
+      }
+    },
+    "storage": {
+      "type": "object",
+      "required": ["copies", "media_types", "offsite", "hash_algorithm"],
+      "additionalProperties": false,
+      "properties": {
+        "copies": {"type": "integer", "minimum": 0},
+        "media_types": {"type": "integer", "minimum": 0},
+        "offsite": {"type": "boolean"},
+        "hash_algorithm": {"enum": ["sha256", "xxh64be", "xxh128", "md5"]},
+        "manifest_format": {"type": "string", "description": "e.g. ASC MHL"},
+        "spec": {"type": "string", "description": "Recipient archive spec, if any (it wins over the house default)."}
+      }
+    }
+  },
+  "$defs": {
+    "category": {"enum": ["ungraded-master", "graded-master", "textless", "printmaster", "stems", "m-and-e", "mix-session", "edit-project", "grade-project", "vfx-archive", "source-media", "timed-text", "ad-script", "qc-reports", "deliverables-checklist", "licences", "generation-records", "reference-packs", "provenance-manifests", "consent-records", "canon-snapshot", "decision-log-snapshot", "capability-cards", "other"]}
+  }
+}

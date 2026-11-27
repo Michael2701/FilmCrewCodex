@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fcc.identity_spec@1",
+  "description": "Character identity spec (owned by fcc-casting-identity). Who each character is physically and vocally: numeric stature, proportions basis, derived pose heights, invariants vs allowed variation, voice brief pointer, likeness/consent hand-off, casting status, relative-scale relations. Lengths in metres above the floor unless a field says otherwise. Once approved it is canon (rank 2); changes are change requests and reserved to the owner.",
+  "type": "object",
+  "required": ["schema", "spec_id", "project_id", "version", "status", "units", "characters"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.identity_spec@1"},
+    "spec_id": {"type": "string", "pattern": "^IDS-[A-Za-z0-9_.-]+$"},
+    "project_id": {"type": "string", "minLength": 1},
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "proposed", "approved", "superseded"]},
+    "approval_ref": {"type": ["string", "null"], "description": "Id of the signed owner approval of this version; required when status=approved. The agent never fills this with its own verdict."},
+    "supersedes": {"type": ["string", "null"], "description": "spec_id@version this version replaces"},
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "units": {
+      "type": "object",
+      "required": ["length", "angle"],
+      "properties": {"length": {"const": "metres"}, "angle": {"const": "degrees"}}
+    },
+    "tolerance_m": {"type": "number", "exclusiveMinimum": 0, "default": 0.02, "description": "Tolerance for stated vs derived pose heights"},
+    "characters": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/character"}},
+    "relations": {"type": "array", "items": {"$ref": "#/$defs/relation"}},
+    "open_questions": {"type": "array", "items": {"type": "string"}},
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "character": {
+      "type": "object",
+      "required": ["id", "name", "age", "stature_m", "proportions", "invariants", "allowed_variation", "likeness", "casting"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^CH-[A-Za-z0-9_-]+$"},
+        "name": {"type": "string", "minLength": 1},
+        "story_function": {"type": "string"},
+        "age": {
+          "type": "object",
+          "required": ["life_stage"],
+          "properties": {
+            "years": {"type": ["number", "null"], "minimum": 0},
+            "life_stage": {"enum": ["infant", "toddler", "child", "adolescent", "adult", "older-adult", "non-human"]},
+            "playable_range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+            "source": {"type": "string"}
+          }
+        },
+        "stature_m": {"type": ["number", "null"], "exclusiveMinimum": 0, "description": "Standing height, floor to top of head, barefoot unless footwear stated. null only while UNKNOWN (blocks dependent work)."},
+        "stature_source": {"type": "string", "description": "canon id, casting option id, or source id"},
+        "footwear_m": {"type": "number", "minimum": 0, "default": 0},
+        "build": {"type": "string"},
+        "proportions": {
+          "type": "object",
+          "required": ["basis"],
+          "properties": {
+            "basis": {"enum": ["adult", "age-specific", "measured", "stylised"], "description": "adult only for adults; children need age-specific or measured proportions; stylised needs a decision_ref"},
+            "source": {"type": "string"},
+            "decision_ref": {"type": ["string", "null"]},
+            "eye_offset_m": {"type": "number", "exclusiveMinimum": 0, "description": "Top of head to eye (outer canthus), vertical"},
+            "sitting_height_ratio": {"type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "Seat surface to top of head (sitting erect) divided by stature"},
+            "head_height_ratio": {"type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "Head height (vertex to chin) divided by stature"},
+            "landmarks_ratio": {"type": "object", "description": "Standing landmark heights as fractions of stature, e.g. {shoulder: 0.82, waist: 0.62, hip: 0.53, knee: 0.28}"},
+            "shoulder_width_m": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "pose_heights": {
+          "type": "object",
+          "description": "Derived values, metres above the floor. Stated values are checked against the derivation (check_identity_scale.py).",
+          "properties": {
+            "standing": {"$ref": "#/$defs/pose"},
+            "seated": {"$ref": "#/$defs/pose"},
+            "kneeling": {"$ref": "#/$defs/pose"},
+            "stooping": {"$ref": "#/$defs/pose"},
+            "lying": {"$ref": "#/$defs/pose"}
+          }
+        },
+        "distinguishing_features": {"type": "array", "items": {"type": "string"}},
+        "invariants": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/invariant"}},
+        "allowed_variation": {"type": "array", "items": {"$ref": "#/$defs/variation"}},
+        "intended_changes": {"type": "array", "items": {"$ref": "#/$defs/change"}},
+        "voice": {
+          "type": "object",
+          "properties": {
+            "brief_ref": {"type": ["string", "null"]},
+            "status": {"enum": ["open", "brief-ready", "options-prepared", "cast"]},
+            "hand_off": {"const": "fcc-dialogue-voice"}
+          }
+        },
+        "likeness": {
+          "type": "object",
+          "required": ["kind", "identities"],
+          "properties": {
+            "kind": {"enum": ["synthetic", "real-person", "lookalike-risk", "performer-capture"]},
+            "identities": {"type": "array", "items": {"type": "string"}, "description": "Consent identity ids (empty for purely synthetic characters)"},
+            "consent_ref": {"type": ["string", "null"]},
+            "hand_off": {"const": "fcc-provenance-consent"}
+          }
+        },
+        "casting": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": {"enum": ["open", "options-prepared", "cast"]},
+            "options_ref": {"type": ["string", "null"]},
+            "decision_ref": {"type": ["string", "null"], "description": "Owner decision/approval id; required when status=cast"}
+          }
+        },
+        "reference_pack": {"type": ["string", "null"], "description": "Pointer to the reference_pack owned by fcc-consistency-references"},
+        "notes": {"type": "string"}
+      }
+    },
+    "pose": {
+      "type": "object",
+      "properties": {
+        "head_top_m": {"type": "number", "minimum": 0},
+        "eye_m": {"type": "number", "minimum": 0},
+        "seat_height_m": {"type": "number", "minimum": 0},
+        "furniture_ref": {"type": "string"},
+        "source": {"type": "string"}
+      }
+    },
+    "invariant": {
+      "type": "object",
+      "required": ["id", "feature", "description", "check"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^INV-[A-Za-z0-9_-]+$"},
+        "feature": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "check": {"enum": ["D", "M", "J"]},
+        "scope": {"type": "string", "default": "all"}
+      }
+    },
+    "variation": {
+      "type": "object",
+      "required": ["feature", "range"],
+      "properties": {
+        "feature": {"type": "string", "minLength": 1},
+        "range": {"type": "string", "minLength": 1},
+        "owner_skill": {"type": "string"},
+        "story_days": {"type": "string"}
+      }
+    },
+    "change": {
+      "type": "object",
+      "required": ["feature", "from", "to", "at"],
+      "properties": {
+        "feature": {"type": "string"},
+        "from": {"type": "string"},
+        "to": {"type": "string"},
+        "at": {"type": "string", "description": "story point (scene / story day)"},
+        "decision_ref": {"type": ["string", "null"]}
+      }
+    },
+    "relation": {
+      "type": "object",
+      "required": ["id", "subject", "subject_point", "subject_pose", "reference", "reference_point", "reference_pose", "stated"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^REL-[A-Za-z0-9_-]+$"},
+        "subject": {"type": "string"},
+        "subject_point": {"enum": ["head_top", "eye"]},
+        "subject_pose": {"enum": ["standing", "seated", "kneeling", "stooping"]},
+        "reference": {"type": "string", "description": "character id or a furniture/prop id with reference_height_m"},
+        "reference_point": {"type": "string", "description": "head_top, eye, or a landmark name in the reference's landmarks_ratio, or 'surface' for furniture"},
+        "reference_pose": {"enum": ["standing", "seated", "kneeling", "stooping", "fixed"]},
+        "reference_height_m": {"type": "number", "minimum": 0, "description": "Only for furniture/props (reference_pose=fixed)"},
+        "stated": {"enum": ["at", "above", "below"]},
+        "tolerance_m": {"type": "number", "exclusiveMinimum": 0},
+        "wording": {"type": "string", "description": "Generated by the script from the numbers; never hand-written"}
+      }
+    }
+  }
+}

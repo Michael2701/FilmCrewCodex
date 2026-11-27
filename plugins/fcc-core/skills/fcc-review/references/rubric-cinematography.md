@@ -1,0 +1,25 @@
+# Rubric — cinematography (framing, lens, height, movement, light)
+
+**Contents:** Items · Arithmetic to show · Typical findings
+
+| # | Check | Class | Horizon | Cite |
+|---|---|---|---|---|
+| CI-1 | FOV recomputed from focal length, the active sensor dimension and fit; units stated | D | PRE | CK-14.D1 |
+| CI-2 | Framing math at subject distance matches the stated shot size | D | PRE | CK-14.D2 |
+| CI-3 | Camera height vs the subject's canon eye height **for the pose** (standing/seated/kneeling); "eye level" means the subject's eyes | D | PRE/SHOT | CK-13.D1 |
+| CI-4 | Vertical angle to the eyes, pitch and roll computed; any height/angle/lens outside the default band has a stated motivation | D | PRE | CK-12.D2, CK-12.D3 |
+| CI-5 | Required content is inside the frustum and unoccluded at start/key/end; every person whose mark is in frame appears | D | PRE | CK-11.D2, CK-10.D2, CK-15.D3 |
+| CI-6 | Perspective claims are tied to camera distance, not focal length | D | PRE | CK-14.D3 |
+| CI-7 | Movement recorded (type, path, speed) and physically plausible; motivated | D/J | PRE | CK-15.D1, CK-15.D2, CK-15.J1 |
+| CI-8 | Composition: headroom, lead room vs gaze/travel, separation of principals on screen | D/M | PRE/SHOT | CK-11.D1, CK-09.D3 |
+| CI-9 | Light motivated by visible or declared sources; practical states per shot; time of day consistent | D/M | PRE/SHOT | CK-34.D1, CK-34.M1, CK-23.M1 |
+| CI-10 | Size and angle serve the beat; scale progression across the scene | J/E | PRE/SEQ | CK-12.J1, CK-12.E1 |
+| CI-11 | Executed framing matches the approved camera spec | D/M | SHOT | decision/spec id (F3) |
+
+**Arithmetic to show.** hFOV = 2·atan(sensor_w / 2f); frame height at distance d = 2·d·tan(vFOV/2); vertical angle
+to eyes = atan((eye_h − cam_h) / horizontal distance). State units.
+
+**Typical findings.** "Eye level" camera at standing height on a seated subject (F1); a vertical crop "fixed" by
+panning (F1 on the correction — the defect is on the vertical axis: tilt or height) `[P1:15 §10]`; long lens loses
+geography at a position-dependent beat (F4 → E check, CK-10.E1) `[P1:15 RM-C7]`; unmotivated high angle (F4 unless a
+decision requires motivation, then F3) `[P1:15 RM-C6]`.

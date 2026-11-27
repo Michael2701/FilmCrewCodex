@@ -1,0 +1,96 @@
+{
+ "schema": "fcc.camera_spec@1",
+ "id": "SC-04/S03/A",
+ "unit": "SC-04/S03",
+ "version": 1,
+ "status": "draft",
+ "scene_model": {
+  "id": "SET-CABIN-14",
+  "version": 2
+ },
+ "blocking_ref": "BLK-FERRY-SC04-v1",
+ "blocking_time_s": {
+  "start": 2.4,
+  "end": 5.0
+ },
+ "units": {
+  "length": "m",
+  "angle": "deg",
+  "focal_and_sensor": "mm",
+  "time": "s"
+ },
+ "axes": {
+  "up": "+Z",
+  "handedness": "right",
+  "yaw_zero_axis": "+X",
+  "yaw_positive_toward": "+Y",
+  "pitch_positive": "up",
+  "roll_positive": "clockwise_from_behind",
+  "floor_height_m": 0.0,
+  "x": "east",
+  "y": "north",
+  "z": "up",
+  "origin": "SW floor corner of cabin 14",
+  "description": "X east, Y north, Z up, right-handed, metres, origin SW floor corner of cabin 14"
+ },
+ "position_m": [
+  0.75,
+  0.45,
+  1.35
+ ],
+ "height_above_floor_m": 1.35,
+ "orientation_deg": {
+  "yaw": 6.0,
+  "pitch": -20.0,
+  "roll": 0.0
+ },
+ "focal_length_mm": 35,
+ "sensor": {
+  "width_mm": 24.89,
+  "height_mm": 18.66,
+  "fit": "horizontal",
+  "name": "Super 35 (example)"
+ },
+ "resolution": {
+  "width_px": 1920,
+  "height_px": 1080
+ },
+ "framing": [
+  {
+   "subject": "CHILD",
+   "moment": "start",
+   "size": "MS",
+   "part": "upper_body",
+   "facing": "frontal"
+  },
+  {
+   "subject": "CHILD",
+   "moment": "key",
+   "at_s": 1.0,
+   "size": "MS",
+   "part": "upper_body",
+   "beat": "she looks up at the steward"
+  },
+  {
+   "subject": "CHILD",
+   "moment": "end",
+   "size": "MS",
+   "part": "upper_body"
+  }
+ ],
+ "movement": {
+  "type": "static",
+  "rig": "tripod",
+  "keyframes": []
+ },
+ "motivation": {
+  "purpose": "The child watches the stranger arrive; we stay with her small world"
+ },
+ "eye_level": {
+  "of": "CHILD",
+  "pose": "kneeling",
+  "height_m": 0.7,
+  "relation": "level",
+  "source": "canon"
+ }
+}

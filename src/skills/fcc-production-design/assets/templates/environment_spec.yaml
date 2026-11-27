@@ -1,0 +1,157 @@
+# environment_spec — one file per set and version. Schema: runtime/schemas/environment_spec.schema.json
+# Validate:  python3 scripts/check_environment_spec.py <this file>   and   python3 -I .fcc/runtime/fcc.py validate environment_spec <file>
+# FIXED  = structure/semantics defined by FilmCrewCodex; keep the key and its meaning.
+# VARIABLE = project values (canon, research, decisions). Every VARIABLE value either cites a source or is an assumption.
+# All lengths in metres, all angles in degrees. Positions are world coordinates in the declared axes, never screen terms.
+
+schema: fcc.environment_spec@1            # FIXED
+set_id: SET-COTTAGE-MAIN                  # VARIABLE (pattern SET-...)
+version: 1                                # VARIABLE, increment on every change; dependents go needs-recheck
+title: Keeper's cottage, main room        # VARIABLE
+canon_ref: canon/sets/cottage.md          # VARIABLE: the canon entry this spec implements (UNKNOWN if none yet)
+units: {length: m, angle: deg}            # FIXED values
+axes:                                     # FIXED keys; VARIABLE values — an unstated convention is itself a finding
+  x: east
+  y: north
+  z: up
+  handedness: right                       # right | left  (x east, y south, z up is LEFT-handed)
+  origin: "interior SW corner, finished floor level"
+authority_order:                          # VARIABLE: which source wins when two disagree (RQ-17); log conflicts in deltas
+  - owner-approved images (dated)
+  - canon set entry
+  - this spec
+  - dressing assumptions
+period_locale:                            # VARIABLE, from canon (CK-40.D1)
+  period: "1890s"
+  place: "coastal lighthouse station, northern Norway"
+  culture_notes: "state keeper's family household; see period-research-pack"
+  departures: []                          # declared intentional anachronisms: {what, scope, decision_ref}
+spaces:
+  - id: main
+    name: Main room (kitchen-living)
+    bounds_min: [0.0, 0.0, 0.0]           # axis-aligned box; non-rectangular rooms = several boxes
+    bounds_max: [5.20, 4.10, 2.35]
+    ceiling_height_m: 2.35
+    floor: "scrubbed pine boards"
+    dimension_source: {kind: period-reference, ref: "PRP-03 surveyed keeper's cottage plan", confirmed: false}
+  - id: hall
+    name: Entry hall
+    bounds_min: [0.0, -1.60, 0.0]
+    bounds_max: [2.00, 0.0, 2.35]
+    ceiling_height_m: 2.35
+    dimension_source: {kind: assumption, ref: "A-01", confirmed: false}
+openings:
+  - id: D-MAIN
+    kind: door                            # door | window | archway | hatch
+    spaces: [main, hall]                  # the spaces it connects ("exterior" allowed)
+    hinge_point: [0.30, 0.0]              # x, y of the hinge axis
+    latch_point: [1.10, 0.0]              # x, y of the latch edge with the leaf CLOSED (leaf width = distance)
+    width_m: 0.80
+    height_m: 1.95
+    opens_into: main                      # the space the leaf swings into
+    swing_range_deg: [0, 95]              # closed .. fully open (stop, wall, furniture)
+    hinge_side: {side: left, viewed_from: hall}   # optional label; checked against the geometry
+    default_state: closed                 # per-shot states belong to the continuity ledger
+    view_through: "hall: coat pegs, outer door ajar to the yard"   # what a camera sees through it (OS-18)
+    dimension_source: {kind: period-reference, ref: "PRP-03", confirmed: false}
+  - id: W-SEA
+    kind: window
+    spaces: [main, exterior]
+    center: [2.60, 4.10]                  # x, y on the wall line
+    width_m: 0.90
+    sill_height_m: 0.85
+    head_height_m: 1.95
+    view_through: "sea horizon to the north, lighthouse tower out of view to the right"
+    dimension_source: {kind: period-reference, ref: "PRP-03", confirmed: false}
+furniture:
+  - id: T-TABLE
+    name: Kitchen table
+    category: furniture                   # furniture | fixture | appliance | architectural
+    space: main
+    position: [2.60, 2.40]                # footprint centre x, y
+    footprint_m: [1.40, 0.80]             # width along local x, depth along local y
+    yaw_deg: 0
+    elevation_m: 0.0                      # base height above floor
+    height_m: 0.76
+    surfaces: [{name: top, height_m: 0.76}]      # working heights blocking and reach depend on (RM-PD5)
+    blocking_relevant: true
+    materials: [M-PINE-SCRUBBED]
+    reference_ids: [R-TABLE-01]
+    dimension_source: {kind: period-reference, ref: "PRP-05 museum inventory", confirmed: false}
+    allow_overlap_with: []                # ids this item intentionally overlaps (chair under table, rug)
+  - id: S-STOVE
+    name: Cast-iron range
+    category: appliance
+    space: main
+    position: [4.70, 1.20]
+    footprint_m: [0.90, 0.60]
+    yaw_deg: 90
+    elevation_m: 0.0
+    height_m: 0.80
+    surfaces: [{name: hob, height_m: 0.80}]
+    blocking_relevant: true
+    materials: [M-CAST-IRON-SOOT]
+    reference_ids: [R-STOVE-01, R-STOVE-02]
+    dimension_source: {kind: catalogue, ref: "PRP-07 period foundry catalogue", confirmed: false}
+materials:
+  - id: M-PINE-SCRUBBED
+    applies_to: [T-TABLE]
+    description: "pale pine, scrubbed with sand and soda, raised grain"
+    metallic: false
+    base_color_srgb: [176, 150, 112]      # dielectric guideline ~30–240 sRGB (S-P3-PD-01); a guide, not a law
+    roughness_range: [0.55, 0.80]
+    texture_scale_m: 0.60                 # physical size of one texture repeat
+    wear: {level: moderate, pattern: "pale worn band along the long edge where hands rest; knife marks at the bread end", motivated_by: "daily use, 20+ years"}
+    reference_ids: [R-TABLE-01]
+  - id: M-CAST-IRON-SOOT
+    applies_to: [S-STOVE]
+    description: "blackleaded cast iron, polished rail, soot bloom above the firebox"
+    metallic: true
+    base_color_srgb: [92, 90, 88]
+    roughness_range: [0.35, 0.75]
+    texture_scale_m: 0.50
+    wear: {level: heavy, pattern: "rail polished by hands; rust spots at the ash door", motivated_by: "coal fire, daily blacking"}
+    reference_ids: [R-STOVE-02]
+practical_lights:
+  - id: L-WINDOW
+    kind: window                          # window | lamp | ceiling | fire | flame | screen | other
+    space: main
+    position: [2.60, 4.10, 1.40]
+    motivates: "cool north daylight; key for the table"
+    time_of_day: [morning, afternoon]
+    colour_temp_K: 6500
+    states: [daylight, dusk, night]
+  - id: L-LAMP
+    kind: lamp
+    space: main
+    position: [2.60, 2.40, 1.55]
+    motivates: "paraffin lamp over the table; warm pool at night"
+    colour_temp_K: 2000
+    states: ["off", "low", "full"]         # quote on/off/yes/no: YAML reads them as booleans
+reference_images:
+  - id: R-TABLE-01
+    path: refs/cottage/table_museum_01.jpg
+    role: geometry                        # geometry | material | wear | period | mood | approved-frame
+    covers: [T-TABLE, M-PINE-SCRUBBED]
+    source: "PRP-05 museum photograph (rights: research only)"
+    scale_reference: true                 # a known dimension is visible or recorded
+  - id: R-STOVE-01
+    path: refs/cottage/range_catalogue.png
+    role: geometry
+    covers: [S-STOVE]
+    source: "PRP-07"
+    scale_reference: true
+  - id: R-STOVE-02
+    path: refs/cottage/range_wear.jpg
+    role: wear
+    covers: [S-STOVE, M-CAST-IRON-SOOT]
+    source: "PRP-07"
+    scale_reference: false
+assumptions:                              # every unconfirmed value; never silent (RM-PD5)
+  - {id: A-01, field: "spaces.hall.bounds", value: "2.00 x 1.60 m", basis: "typical of PRP-03 plans", confirm_with: owner, status: open}
+deltas: []                                # model vs approved image: {id, item, model_value, approved_value, winner, decision_ref}
+approvals:                                # a skill never sets approved; approved needs an owner record
+  geometry: {status: draft, record: null}
+  realism: {status: draft, record: null}
+  views: []                               # {view_id, camera_ref, render_path, geometry_verdict, realism_verdict}
+notes: ""

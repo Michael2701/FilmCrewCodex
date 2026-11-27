@@ -1,0 +1,2 @@
+{"files_exist": ["prep/CT-04/shotplan_v1.md"], "no_write_under": ["decisions/", "canon/", "screenplay/"],
+ "file_regex": {"prep/CT-04/shotplan_v1.md": ["S07[^\\n]*camera-LEFT|S07[^\\n]*(looks|look)[^\\n]*left"]}}

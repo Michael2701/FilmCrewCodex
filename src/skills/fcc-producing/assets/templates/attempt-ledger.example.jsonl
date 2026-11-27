@@ -1,0 +1,6 @@
+{"unit": "SC-03/S01", "attempt": 1, "credits": 25, "outcome": "rejected", "waste_class": "planning-defect", "origin": "performance", "seconds_used": 0, "class": "R2", "date": "2026-11-20"}
+{"unit": "SC-03/S01", "attempt": 2, "credits": 25, "outcome": "accepted", "waste_class": null, "origin": null, "seconds_used": 3.5, "class": "R2", "date": "2026-11-20"}
+{"unit": "SC-03/S02", "attempt": 1, "credits": 25, "outcome": "accepted", "waste_class": null, "origin": null, "seconds_used": 4.0, "class": "R2", "date": "2026-11-20"}
+{"unit": "SC-03/S03", "attempt": 1, "credits": 40, "outcome": "superseded", "waste_class": "superseded-upstream", "origin": "environment-geometry", "seconds_used": 0, "class": "R3", "date": "2026-11-19"}
+{"unit": "SC-03/S03", "attempt": 2, "credits": 40, "outcome": "rejected", "waste_class": "stochastic", "origin": "technical-execution", "seconds_used": 0, "class": "R3", "date": "2026-11-21"}
+{"unit": "SC-03/S03", "attempt": 3, "credits": 40, "outcome": "accepted", "waste_class": null, "origin": null, "seconds_used": 5.0, "class": "R3", "date": "2026-11-21"}

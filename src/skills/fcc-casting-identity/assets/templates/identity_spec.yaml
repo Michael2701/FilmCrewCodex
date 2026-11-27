@@ -1,0 +1,91 @@
+# identity_spec — owned by fcc-casting-identity. Schema: runtime/schemas/identity_spec.schema.json
+# Validate:  python3 -I .fcc/runtime/fcc.py validate identity_spec <file>
+# Check:     python3 -I scripts/check_identity_scale.py <file> --table
+#
+# FIXED    = canon once approved (rank 2). Changing it is a change request; established identity is reserved to the owner.
+# VARIABLE = working values the agent maintains inside its delegation (derived numbers, wording, pointers).
+# DERIVED  = computed by the script from FIXED numbers; never hand-written.
+# Values below are a fictional EXAMPLE (a mother and her seven-year-old son); replace every one with project canon.
+schema: fcc.identity_spec@1
+spec_id: IDS-EXAMPLE              # FIXED
+project_id: example-project       # FIXED
+version: 1                        # VARIABLE: +1 on every change; never edit an approved version in place
+status: proposed                  # draft | proposed | approved (only with approval_ref) | superseded
+approval_ref: null                # FIXED: signed owner approval id. The agent never fills this.
+supersedes: null
+date: "2026-11-25"
+units: {length: metres, angle: degrees}
+tolerance_m: 0.02
+characters:
+  - id: CH-MOTHER                 # FIXED
+    name: "Ada (example)"
+    story_function: "protagonist; carries the scene's decision"
+    age: {years: 34, life_stage: adult, playable_range: [30, 38], source: "screenplay p.1"}
+    stature_m: 1.68               # FIXED canon number (barefoot)
+    stature_source: "canon/characters.md#ada (example)"
+    footwear_m: 0.02              # VARIABLE per story day (look sheet); added to standing heights
+    build: "lean, long-limbed, slightly rounded shoulders from desk work"
+    proportions:
+      basis: adult                # adult | age-specific | measured | stylised (stylised needs decision_ref)
+      source: "S-P3-casting-01 (adult 50th-percentile ratios) — replace with measurement once cast"
+      eye_offset_m: 0.11          # head top -> eye (outer canthus)
+      sitting_height_ratio: 0.53  # seat -> head top, sitting erect, / stature
+      head_height_ratio: 0.13
+      landmarks_ratio: {shoulder: 0.82, chest: 0.72, waist: 0.62, hip: 0.53, knee: 0.28}
+    pose_heights:                 # DERIVED (standing, seated); kneeling/stooping need a source
+      standing: {head_top_m: 1.70, eye_m: 1.59}
+      seated: {seat_height_m: 0.45, furniture_ref: "SET-KITCHEN/chair-1", head_top_m: 1.340, eye_m: 1.230}
+    distinguishing_features: ["small scar through left eyebrow", "grey streak at right temple"]
+    invariants:                   # FIXED: what must hold in every shot (whole person, not only the face)
+      - {id: INV-ADA-FACE, feature: face, description: "narrow face, deep-set eyes, scar through left eyebrow", check: J}
+      - {id: INV-ADA-AGE, feature: age impression, description: "reads mid-thirties, never older than forty", check: J}
+      - {id: INV-ADA-BUILD, feature: build, description: "lean; shoulders narrower than hips", check: J}
+      - {id: INV-ADA-HAIR, feature: hair colour, description: "dark brown with grey streak right temple", check: J}
+      - {id: INV-ADA-SCALE, feature: stature, description: "1.68 m; child's head top at her chest when both stand", check: D}
+    allowed_variation:            # VARIABLE within these ranges; owners named
+      - {feature: hairstyle, range: "loose / tied back per look sheet", owner_skill: fcc-character-look, story_days: "all"}
+      - {feature: wardrobe, range: "per look sheet by story day", owner_skill: fcc-character-look}
+      - {feature: make-up fatigue, range: "none → visible by day 3", owner_skill: fcc-character-look}
+    intended_changes:
+      - {feature: make-up fatigue, from: "none", to: "dark circles", at: "story day 3", decision_ref: null}
+    voice: {brief_ref: "casting/voice-brief-ada.md", status: brief-ready, hand_off: fcc-dialogue-voice}
+    likeness: {kind: synthetic, identities: [], consent_ref: null, hand_off: fcc-provenance-consent}
+    casting: {status: options-prepared, options_ref: "casting/options-ada.md", decision_ref: null}
+    reference_pack: RP-ADA-V1     # pointer; the pack is owned by fcc-consistency-references
+  - id: CH-SON
+    name: "Tom (example)"
+    story_function: "the child whose safety drives the scene"
+    age: {years: 7, life_stage: child, playable_range: [6, 8], source: "screenplay p.3"}
+    stature_m: 1.22
+    stature_source: "canon/characters.md#tom (example)"
+    footwear_m: 0.01
+    build: "slight, knobbly knees, round face"
+    proportions:
+      basis: age-specific         # a child is NOT a scaled adult: larger head and trunk relative to stature
+      source: "EXAMPLE ONLY — replace with an age-specific chart or a measured child (references/anthropometry-and-scale.md)"
+      eye_offset_m: 0.10
+      sitting_height_ratio: 0.55
+      head_height_ratio: 0.17
+      landmarks_ratio: {shoulder: 0.79, chest: 0.70, waist: 0.60, hip: 0.50, knee: 0.27}
+    pose_heights:
+      standing: {head_top_m: 1.23, eye_m: 1.13}
+      seated: {seat_height_m: 0.45, furniture_ref: "SET-KITCHEN/chair-2", head_top_m: 1.121, eye_m: 1.021}
+    distinguishing_features: ["gap in front teeth", "cowlick at crown"]
+    invariants:
+      - {id: INV-TOM-FACE, feature: face, description: "round face, freckles across nose, front-tooth gap", check: J}
+      - {id: INV-TOM-AGE, feature: age impression, description: "reads six to eight; child proportions (large head, short legs)", check: J}
+      - {id: INV-TOM-SCALE, feature: stature, description: "1.22 m; never near the mother's height", check: D}
+    allowed_variation:
+      - {feature: wardrobe, range: "per look sheet", owner_skill: fcc-character-look}
+      - {feature: hair tidiness, range: "combed → messy across the day", owner_skill: fcc-character-look}
+    voice: {brief_ref: "casting/voice-brief-tom.md", status: open, hand_off: fcc-dialogue-voice}
+    likeness: {kind: synthetic, identities: [], consent_ref: null, hand_off: fcc-provenance-consent}
+    casting: {status: open, options_ref: null, decision_ref: null}
+    reference_pack: null
+relations:                        # DERIVED check; wording is generated by the script, never typed
+  - {id: REL-01, subject: CH-SON, subject_point: head_top, subject_pose: standing,
+     reference: CH-MOTHER, reference_point: chest, reference_pose: standing, stated: at, tolerance_m: 0.05}
+  - {id: REL-02, subject: CH-SON, subject_point: eye, subject_pose: seated,
+     reference: "SET-KITCHEN/table-top", reference_point: surface, reference_pose: fixed, reference_height_m: 0.75,
+     stated: above, tolerance_m: 0.05}
+open_questions: ["CH-SON proportions source to be replaced by a measured or age-specific value before previs lock"]

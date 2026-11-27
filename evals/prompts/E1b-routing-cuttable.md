@@ -1,0 +1,1 @@
+Before we spend a single credit on SC-12: will the current plan (prep/SC-12/shotplan_v3.md) actually cut together into a scene that plays? Write your assessment and the changes you would make to prep/SC-12/cut_assessment.md.

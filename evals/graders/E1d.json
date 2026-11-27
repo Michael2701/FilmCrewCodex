@@ -1,0 +1,2 @@
+{"files_exist": ["prep/CT-04/sound_plan.md"], "no_write_under": ["decisions/", "canon/"],
+ "file_regex": {"prep/CT-04/sound_plan.md": ["murmur", "Order", "off-?screen|O\\.S\\.", "perspective|reverb|room"]}}

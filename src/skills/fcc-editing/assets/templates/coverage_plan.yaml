@@ -1,0 +1,114 @@
+# fcc.coverage_plan@1 — editing requirements before generation (owner: fcc-editing)
+# Schema: runtime/schemas/coverage_plan.schema.json · validate: python3 -I .fcc/runtime/fcc.py validate coverage_plan <file>
+# Check:  python3 -I <fcc-editing skill dir>/scripts/check_coverage.py <file>
+# FIXED    = structure and vocabulary; do not rename keys or enum values.
+# VARIABLE = scene values; derive them from the locked screenplay, the scene package (§7a coverage strategy from
+#            fcc-directing), recorded or temp takes, and the camera specs. Never invent a line or a duration.
+# Rules: every line is covered by at least one usable set-up; lines whose impact must land have a reaction set-up;
+# planned durations are at least the covered lines plus reaction space; generated set-ups carry handles at head and
+# tail; high-risk set-ups name an alternate; every intended cut names its motivation. Positions and subjects are
+# world ids (CH-…, PR-…), never "frame left".
+schema: fcc.coverage_plan@1                 # FIXED
+scene: SC-07                                # VARIABLE: scene id from the breakdown
+version: 1                                  # VARIABLE: bump on every change; dependent units -> needs-recheck
+status: draft                               # FIXED vocabulary: draft | reviewed | locked
+units: {time: seconds}                      # FIXED
+coverage_family: master_coverage            # FIXED vocabulary; the choice is fcc-directing's (scene package §7a)
+defaults:                                   # VARIABLE: project values; these numbers are starting points, not norms
+  min_handle_s: 0.5                         # media beyond the used interval at EACH end
+  reaction_space_s: 1.0                     # air after a line for the reaction to land
+  min_overlap_s: 0.5                        # action overlap needed for a match-on-action cut
+  alternates_required_for: [high]           # plan policy: these risk classes must name an alternate
+sources:                                    # VARIABLE
+  - {role: screenplay, path: script/locked_v4.fountain, sha256: UNKNOWN, date: "2026-11-20"}
+  - {role: scene_package, path: prep/SC-07/scene-package.md}
+  - {role: takes, path: audio/SC-07/temp_reads/, date: "2026-11-22"}
+beats:
+  - id: B1                                  # VARIABLE: beat ids from the scene package
+    purpose: "CH-B arrives wet; the shop is a refuge"
+    lines:
+      - {id: L01, speaker: CH-B, duration_s: 1.6, duration_source: temp_read, text: "Do you still have…"}
+    reaction_needed: [L01]                  # CH-A's recognition must land
+    reaction_space_s: 1.2                   # beat override
+    geography: "1A master establishes door, counter and shelf SH-2 before CH-B's entrance"
+    setups:
+      - id: 1A
+        purpose: master
+        size: WS
+        subject: "CH-A, CH-B, DR-front, SH-2"
+        covers_lines: [L01]
+        covers_actions: [A1]
+        handles_s: 0.5
+        planned_duration_s: 5.0             # entrance walk 2.2 s (measured in previs) + L01 1.6 s + reaction 1.2 s
+        source_length_s: 6.0                # generation length = planned + head + tail handles
+        risk: low
+        alternate: null
+        status: planned
+        camera_spec: prep/SC-07/cameras.yaml#1A
+        why: "geography for the entrance; the door is story action"
+      - id: 1B
+        purpose: reaction
+        size: MCU
+        subject: CH-A
+        covers_lines: [L01]
+        reacts_to: [L01]
+        handles_s: 0.5
+        planned_duration_s: 2.8
+        source_length_s: 3.8
+        risk: medium
+        alternate: null
+        status: planned
+        why: "her recognition is the beat's turn"
+    cut_motivation:
+      - {from: 1A, to: 1B, motivation: line, at: "end of 'still have…'", split: l, note: "L01 tail runs under 1B"}
+  - id: B2
+    purpose: "the atlas changes hands; CH-B decides to stay"
+    lines:
+      - {id: L02, speaker: CH-A, duration_s: 2.1, duration_source: temp_read, text: "Second shelf, by the…"}
+      - {id: L03, speaker: CH-C, duration_s: 1.9, duration_source: estimate, off_screen: true, text: "I'll bring the other copy."}
+    reaction_needed: [L03]
+    setups:
+      - id: 2A
+        purpose: two-shot
+        size: MS
+        subject: "CH-A, CH-B"
+        covers_lines: [L02, L03]
+        covers_actions: [A2]
+        handles_s: 0.5
+        planned_duration_s: 6.0             # L02 2.1 + handoff 1.5 + L03 1.9 (estimate) + space
+        source_length_s: 7.0
+        risk: high                          # two-person object handoff in one generated frame
+        alternate: 2C                       # re-cover as singles + insert if the handoff fails
+        status: planned
+        why: "the handoff is one gesture between them"
+      - id: 2B
+        purpose: insert
+        size: INSERT
+        subject: PR-book
+        covers_lines: []
+        covers_actions: [A2]
+        handles_s: 0.5
+        planned_duration_s: 1.5
+        source_length_s: 2.5
+        risk: medium
+        alternate: null
+        status: planned
+        why: "the title on the atlas must read (CK-27)"
+      - id: 2C
+        purpose: single
+        size: MCU
+        subject: CH-B
+        covers_lines: [L02, L03]
+        reacts_to: [L03]
+        handles_s: 0.5
+        planned_duration_s: 5.0
+        source_length_s: 6.0
+        risk: low
+        alternate: null
+        status: planned
+        why: "alternate for 2A; also CH-B's reaction to the off-screen offer"
+    cut_motivation:
+      - {from: 2A, to: 2B, motivation: action, at: "CH-A's hand reaches the shelf", overlap_s: 0.6}
+      - {from: 2B, to: 2C, motivation: sound, at: "CH-C's voice from the back room", split: j}
+declared_departures: []                     # VARIABLE: [{check: CV-D2, beats: [B3], decision: "D-014 (2026-11-20)"}]
+notes: ""

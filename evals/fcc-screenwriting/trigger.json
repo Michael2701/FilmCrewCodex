@@ -1,0 +1,26 @@
+{
+  "should": [
+    "Rewrite scene 6 against the consolidated notes but keep the purser's voice",
+    "The mother's lines in the kitchen scene are too on the nose. Give me a version with more subtext",
+    "Do a production pass on the locked courtroom scene: anything unfilmable or ambiguous for the departments?",
+    "Turn this outline of the ferry pilot's cold open into properly formatted screenplay pages",
+    "Mark the revised lines and tell me what changed in the pink pages",
+    "This action line says 'she realises he lied' — how do we make that shootable without changing the script's meaning?",
+    "Who is actually in the room during the hearing? The script never says whether the clerk stays. Propose a clarification",
+    "Tighten these action paragraphs; they are walls of text and the beats are lost",
+    "Draft the scene where the brothers meet at the station from the approved beat outline",
+    "Can I enter AI-assisted pages in a screenwriting competition, and what do I flag for the guild writer?"
+  ],
+  "should_not": [
+    "Write coverage on this feature: logline, synopsis, strengths, problems, recommendation",
+    "Consolidate the producer's and director's notes on episode 4 into one set",
+    "Does the second act structure work, and where is the midpoint?",
+    "Check the series bible: does episode 5 contradict what she learned in episode 2?",
+    "Break the scene into beats and plan the staging and coverage",
+    "Update the continuity ledger with the props in each shot",
+    "Write facial and body mechanics for the father's reaction shot",
+    "Compute the camera height for the seated witness",
+    "Generate the dialogue audio in the canon voice for line 14",
+    "Refactor the YAML loader in the runtime package"
+  ]
+}

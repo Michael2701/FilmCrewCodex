@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcc.coverage_plan@1",
+  "title": "Coverage plan (owned by fcc-editing)",
+  "description": "Editing requirements for one scene, written before generation: per beat, the lines, the set-ups that cover them (with purpose, size, subject, handles and planned duration), which lines need a reaction, alternates for risky set-ups, and the motivation of each intended cut. Checked by src/skills/fcc-editing/scripts/check_coverage.py. Units: seconds. A PASS of the checker is technical validation of the plan, never acceptance of the coverage or the cut.",
+  "type": "object",
+  "required": ["schema", "scene", "version", "status", "units", "coverage_family", "defaults", "sources", "beats"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.coverage_plan@1"},
+    "scene": {"type": "string", "minLength": 1, "description": "Scene id from the breakdown, e.g. SC-07."},
+    "version": {"type": "integer", "minimum": 1, "description": "Bump on every change; dependent units go to needs-recheck."},
+    "status": {"enum": ["draft", "reviewed", "locked"]},
+    "units": {
+      "type": "object",
+      "required": ["time"],
+      "additionalProperties": false,
+      "properties": {"time": {"const": "seconds"}}
+    },
+    "coverage_family": {
+      "enum": ["master_coverage", "planned_pieces", "long_take", "multi_camera", "reactive", "other"],
+      "description": "CK-25 family chosen by fcc-directing; the reason lives in the scene package §7a."
+    },
+    "defaults": {
+      "type": "object",
+      "required": ["min_handle_s", "reaction_space_s"],
+      "additionalProperties": false,
+      "properties": {
+        "min_handle_s": {"type": "number", "minimum": 0, "description": "Minimum media beyond the used interval at each end (head and tail) of a set-up. A project value; the template default is a starting point, not a norm."},
+        "reaction_space_s": {"type": "number", "minimum": 0, "description": "Air after a line for a reaction to land (CK-25.D2, RQ-10). Beat values override."},
+        "min_overlap_s": {"type": "number", "minimum": 0, "description": "Minimum overlap of an action across a match-on-action cut (CK-21.D1)."},
+        "alternates_required_for": {
+          "type": "array",
+          "items": {"enum": ["high", "medium", "low"]},
+          "description": "Risk classes whose set-ups must name an alternate. The plan's own policy: a missing alternate then contradicts the plan (F1)."
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "description": "What the plan is derived from (locked screenplay, scene package, recorded takes), with hashes where available.",
+      "items": {
+        "type": "object",
+        "required": ["role", "path"],
+        "additionalProperties": false,
+        "properties": {
+          "role": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^([0-9a-f]{64}|UNKNOWN)$"},
+          "date": {"type": "string"}
+        }
+      }
+    },
+    "beats": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/beat"}},
+    "declared_departures": {
+      "type": "array",
+      "description": "Approved departures from a coverage convention. A finding of the named check inside the named beats becomes information, not a defect (fcc-authority R-A3).",
+      "items": {
+        "type": "object",
+        "required": ["check", "decision"],
+        "additionalProperties": false,
+        "properties": {
+          "check": {"type": "string", "pattern": "^CV-D[0-9]+$"},
+          "beats": {"type": "array", "items": {"type": "string"}, "description": "Beat ids; omit for the whole scene."},
+          "decision": {"type": "string", "minLength": 1, "description": "Approved decision or canon id with date, e.g. 'D-014 (2026-11-20)'."},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "line": {
+      "type": "object",
+      "required": ["id", "speaker", "duration_s", "duration_source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "description": "Line id as in the continuity ledger script_lines."},
+        "speaker": {"type": "string", "minLength": 1, "description": "Canon character id."},
+        "duration_s": {"type": ["number", "null"], "description": "Spoken duration of the line; null = UNKNOWN."},
+        "duration_source": {"enum": ["recorded_take", "temp_read", "walk", "estimate", "UNKNOWN"], "description": "Evidence for the duration (RQ-10: timing from evidence)."},
+        "off_screen": {"type": "boolean", "default": false},
+        "text": {"type": "string"}
+      }
+    },
+    "setup": {
+      "type": "object",
+      "required": ["id", "purpose", "size", "subject", "handles_s", "planned_duration_s", "covers_lines", "risk", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "purpose": {"enum": ["master", "single", "reaction", "insert", "cutaway", "pov", "two-shot", "over"]},
+        "size": {"type": "string", "minLength": 1, "description": "Production shot-size label (WS, MS, MCU, CU, ECU, INSERT …), computed from the camera spec by fcc-cinematography (CK-12.D1)."},
+        "subject": {"type": "string", "minLength": 1, "description": "World id of who or what the set-up is on (character, prop, place)."},
+        "covers_lines": {"type": "array", "items": {"type": "string"}, "description": "Line ids playing during the set-up's used interval."},
+        "reacts_to": {"type": "array", "items": {"type": "string"}, "description": "Line ids (or action ids) this set-up provides a reaction for."},
+        "covers_actions": {"type": "array", "items": {"type": "string"}},
+        "handles_s": {"type": ["number", "null"], "minimum": 0, "description": "Media beyond the used interval at each end (head and tail); null = UNKNOWN."},
+        "planned_duration_s": {"type": ["number", "null"], "description": "Used interval length the cut plan needs; null = UNKNOWN."},
+        "source_length_s": {"type": ["number", "null"], "description": "Length of the take or generated clip (planned generation length before generation; measured after)."},
+        "risk": {"enum": ["low", "medium", "high"], "description": "Generation or execution risk of the set-up (fcc-generation-planning, model-qualification cards)."},
+        "alternate": {"type": ["string", "null"], "description": "Set-up id that can replace this one in the cut if it fails (re-cover rather than retry, RQ-11)."},
+        "status": {"enum": ["planned", "feasible", "infeasible", "generated", "accepted", "rejected", "dropped"]},
+        "camera_spec": {"type": "string", "description": "Reference to the camera_spec owned by fcc-cinematography."},
+        "unit": {"type": "string", "description": "Production unit id, e.g. SC-07/S03."},
+        "why": {"type": "string", "description": "Narrative purpose of the set-up (CK-25.J1); variety is not a purpose."}
+      }
+    },
+    "cut": {
+      "type": "object",
+      "required": ["from", "to", "motivation"],
+      "additionalProperties": false,
+      "properties": {
+        "from": {"type": "string", "minLength": 1, "description": "Outgoing set-up id."},
+        "to": {"type": "string", "minLength": 1, "description": "Incoming set-up id."},
+        "motivation": {"enum": ["action", "look", "line", "sound", "reaction", "time", "other"], "description": "What motivates the cut (CK-01 attention event, CK-21, CK-26)."},
+        "at": {"type": "string", "description": "Cut point in words: the action phase, line word or sound that triggers it."},
+        "overlap_s": {"type": ["number", "null"], "minimum": 0, "description": "Action overlap available in both set-ups (CK-21.D1); required when motivation is action."},
+        "split": {"enum": ["none", "j", "l"], "description": "Planned split edit: j = incoming sound leads the picture, l = outgoing sound runs under the incoming picture."},
+        "note": {"type": "string"}
+      }
+    },
+    "beat": {
+      "type": "object",
+      "required": ["id", "lines", "setups", "reaction_needed", "cut_motivation"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "purpose": {"type": "string", "description": "What the audience must understand and feel (from the scene package)."},
+        "lines": {"type": "array", "items": {"$ref": "#/$defs/line"}},
+        "setups": {"type": "array", "items": {"$ref": "#/$defs/setup"}},
+        "reaction_needed": {
+          "anyOf": [{"type": "boolean"}, {"type": "array", "items": {"type": "string"}}],
+          "description": "Line ids whose impact must be registered on a listener; true = every line of the beat; false or [] = none (a withheld reaction is a declared departure, not an omission)."
+        },
+        "reaction_space_s": {"type": "number", "minimum": 0, "description": "Overrides defaults.reaction_space_s for this beat."},
+        "cut_motivation": {"type": "array", "items": {"$ref": "#/$defs/cut"}},
+        "geography": {"type": "string", "description": "How position-dependent moments stay legible (which set-up re-establishes), CK-10.E1."}
+      }
+    }
+  }
+}

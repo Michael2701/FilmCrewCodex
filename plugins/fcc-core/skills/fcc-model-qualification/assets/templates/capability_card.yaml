@@ -1,0 +1,70 @@
+# Capability card (T4) — schema runtime/schemas/capability_card.schema.json (fcc.capability_card@1)
+# FIXED = structure, vocabularies, rule_tier T4; VARIABLE = everything about this model and project.
+# Provider/model are opaque strings from the project's binding. Observations only — no craft rules on a card.
+schema: fcc.capability_card@1                   # FIXED
+card_id: CC-mill-v32-20261125                   # VARIABLE: CC-<slug>-<YYYYMMDD>
+project_id: lamplighter                         # VARIABLE
+status: current                                 # draft | current | superseded | expired | retracted
+provider: "provider-A"                          # VARIABLE (opaque)
+model: "video-model-B"                          # VARIABLE (opaque)
+model_version: "v3.2"                           # as reported; "unreported" allowed
+capability: generation.video.submit             # FIXED vocabulary (runtime/capabilities.json)
+operations: [video.from-key]                    # FIXED vocabulary (research/06 §7)
+as_of: "2026-11-25"
+expires: "2027-02-23"                           # default ≤ 90 days [HY]
+trigger: "reported version changed v3.1 -> v3.2 (binding notice 2026-11-24)"
+supersedes: CC-mill-v31-20260910
+authorization: DLG-0019                         # signed owner delegation for unit QUAL/CC-mill-v32
+budget: {unit: credits, cap: 99, estimated: 90, spent: 90, ledger_ref: "analytics.spend QUAL/CC-mill-v32"}
+fixtures:
+  - {id: FX-ID-weaver, role: identity, path: canon/identity/weaver_kit_v2/, sha256: UNKNOWN}
+  - {id: FX-SF-loom3, role: start-frame, path: prep/SC-31/previs/S02_start.png, sha256: UNKNOWN}
+  - {id: FX-CTRL-bad-face, role: control-bad, path: prep/qual/controls/other_face.png, sha256: UNKNOWN}
+tests:
+  - id: QT-IDH
+    class: M
+    capability: identity_hold
+    setup: {operation: video.from-key, fixtures: [FX-ID-weaver], duration_s: 5, shot_size: medium single,
+            people_in_frame: 1, camera: locked-off, controls: [FX-CTRL-bad-face]}
+    n: 2
+    passes: 2
+    result: pass
+    evidence: [A-QUAL-001, A-QUAL-002, QC-QUAL-001]
+    cost: {amount: 30, unit: credits}
+    scored_by: "qc.frames (CAL-ID-03) + blind reviewer R-2"
+    confidence: repeated
+  - id: QT-MCS-3P
+    class: J
+    capability: multi_character_3p
+    setup: {operation: video.from-key, fixtures: [FX-SF-loom3], duration_s: 5, shot_size: medium wide,
+            people_in_frame: 3, camera: locked-off}
+    n: 2
+    passes: 1
+    result: partial                             # 1 of 2: partial result -> verdict not-qualified
+    evidence: [A-QUAL-003, A-QUAL-004, REV-QUAL-002]
+    cost: {amount: 30, unit: credits}
+    scored_by: "blind reviewer R-2 (confirmed TQC-G2 FLAG)"
+    confidence: observed_once
+    notes: "run 2: identity swap between two weavers at 3.4 s"
+verdicts:
+  - {capability: identity_hold, verdict: qualified, scope: "video.from-key, 5 s, medium single, face >= typical size, n=2", tests: [QT-IDH]}
+  - {capability: multi_character_3p, verdict: not-qualified, scope: "video.from-key, 5 s, 3 people on marks, n=2", tests: [QT-MCS-3P]}
+limitations:
+  - id: L-2
+    observation: "As of 2026-11-25, v3.2, video.from-key with 3 people on marks at 5 s: identity swap in 1 of 2 runs."
+    scope: {operation: video.from-key, people_in_frame: "3", duration_s: "5", shot_size: medium wide}
+    evidence: [QT-MCS-3P]
+    confidence: observed_once
+    expires: "2027-02-23"
+    requalify_trigger: "version change, new reference method, or provider notice"
+    rule_tier: T4                               # FIXED: never a craft rule
+    workaround: "planned as wide without readable faces + singles (method choice by fcc-generation-planning)"
+    retracted: null
+requalify_triggers:
+  - "reported model version differs from v3.2"
+  - "card expired"
+  - "new shot class not listed in verdicts"
+  - "production result contradicts a verdict with a correct, complete spec"
+observed_costs:
+  - {rate: 3, per: "second of output (binding cost model)", unit: credits, date: "2026-11-25"}
+notes: ""

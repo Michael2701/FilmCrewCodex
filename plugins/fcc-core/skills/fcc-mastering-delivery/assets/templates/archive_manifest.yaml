@@ -1,0 +1,38 @@
+# Archive manifest — schema runtime/schemas/archive_manifest.schema.json (fcc.archive_manifest@1)
+# Owner: fcc-mastering-delivery. FIXED = keys and category vocabulary; VARIABLE = paths, hashes, values.
+# Check: python3 -I scripts/check_delivery.py <checklist> <manifest>  (or the manifest alone)
+# Every required category is present or listed in not_applicable with a reason. UNKNOWN hashes block closing.
+schema: fcc.archive_manifest@1                 # FIXED
+manifest_id: AR-HARBOUR-01                     # VARIABLE
+date: "2026-11-25"
+title: "Harbour of Salt"
+locked_cut: {id: EDL-LOCK-v12, sha256: UNKNOWN}
+items:                                         # sha256 UNKNOWN in this template: replace with measured hashes
+  - {category: ungraded-master, path: archive/masters/NAM_v12/, sha256: UNKNOWN, description: "conformed, ungraded"}
+  - {category: graded-master, path: archive/masters/GAM_v12/, sha256: UNKNOWN, description: "graded, working space; VDMs alongside"}
+  - {category: textless, path: archive/masters/textless_tail_v12.mxf, sha256: UNKNOWN}
+  - {category: printmaster, path: archive/audio/PM_5.1_en_v4.wav, sha256: UNKNOWN}
+  - {category: stems, path: archive/audio/stems_DME_v4/, sha256: UNKNOWN}
+  - {category: m-and-e, path: archive/audio/ME_5.1_v4/, sha256: UNKNOWN}
+  - {category: mix-session, path: archive/projects/mix_session_v4/, sha256: UNKNOWN}
+  - {category: edit-project, path: archive/projects/edit_lock_v12/, sha256: UNKNOWN, description: "EDL/timeline + project"}
+  - {category: grade-project, path: archive/projects/grade_v12/, sha256: UNKNOWN, description: "grade project, CDLs, LUTs"}
+  - {category: vfx-archive, path: archive/vfx/, sha256: UNKNOWN, description: "finals ungraded, repair sheets"}
+  - {category: source-media, path: archive/source/, sha256: UNKNOWN, description: "original directory structure kept"}
+  - {category: timed-text, path: archive/text/, sha256: UNKNOWN}
+  - {category: qc-reports, path: archive/qc/, sha256: UNKNOWN}
+  - {category: deliverables-checklist, path: archive/delivery/DL-HARBOUR-STREAM-01.yaml, sha256: UNKNOWN}
+  - {category: generation-records, path: archive/generation/records.jsonl, sha256: UNKNOWN, description: "per attempt: operation, inputs by hash, parameters, model as reported, seed, cost, output hash"}
+  - {category: reference-packs, path: archive/references/, sha256: UNKNOWN, sensitive: true}
+  - {category: provenance-manifests, path: archive/provenance/, sha256: UNKNOWN}
+  - {category: consent-records, path: archive/consent/, sha256: UNKNOWN, sensitive: true, description: "signed records or ids + hashes"}
+  - {category: canon-snapshot, path: archive/canon_at_lock/, sha256: UNKNOWN}
+  - {category: decision-log-snapshot, path: archive/decisions_at_lock/, sha256: UNKNOWN}
+not_applicable:
+  - {category: ad-script, reason: "no audio description in this recipient's schedule (checklist DL-HARBOUR-STREAM-01)"}
+storage:                                       # house default 3-2-1 from camera-data practice (S-GAP-03); a recipient spec wins
+  copies: 3
+  media_types: 2
+  offsite: true
+  hash_algorithm: sha256
+  manifest_format: "ASC MHL"

@@ -1,0 +1,26 @@
+{
+  "should": [
+    "Before we cut SC-07, list every sound the stairwell scene needs from the blocking and the performance spec.",
+    "The kitchen scene sounds empty — the owner says there are no sounds of people doing things. Plan what's missing.",
+    "Build the ambience for the night courtroom so the room doesn't jump at every cut.",
+    "We re-picked shot 4; which effects and Foley are now out of sync and need re-timing?",
+    "The neighbour's TV should be heard through the wall but it's coming from the wrong side after the reverse shot.",
+    "Mix the scene so the street bed sits under the dialogue without masking it, and give me the levels relative to dialogue.",
+    "Footsteps sound dry and close in the wide shot of the hall — fix the perspective.",
+    "Set up stems and an M&E for the distributor's spec and get the mix ready for loudness QC.",
+    "The generated clips each have their own background hiss; make the scene sound like one place.",
+    "Do a Foley spotting pass for the market chase: feet, cloth, props, with sync classes."
+  ],
+  "should_not": [
+    "Cast a voice for the grandmother and keep it consistent across episodes.",
+    "The line 'I saw him' starts half a second before her lips move — fix the sync.",
+    "Spot the score for reel 2 and decide where the music enters and leaves.",
+    "Measure the integrated loudness and true peak of the printmaster against the spec.",
+    "Is the reaction shot after the gavel too late in the cut?",
+    "Can we license this pop song for the wedding scene worldwide?",
+    "Write the performance spec for the moment she hears the cough and stops.",
+    "Convert these WAV files from 44.1 kHz to 48 kHz with a Python script.",
+    "Write an ffmpeg command to extract the audio track from a video.",
+    "Record consent for the actor whose voice we are cloning."
+  ]
+}

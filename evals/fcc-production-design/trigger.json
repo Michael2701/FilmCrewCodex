@@ -1,0 +1,26 @@
+{
+  "should": [
+    "Spec the cottage main room with real dimensions, where the doors hinge and which way they swing",
+    "The table in the kitchen set feels too shallow for four people eating. Is it right for the period?",
+    "Build a props list for the bakery scenes with which props change state and where",
+    "The renders of the flat look great but the reverse angle has a second window. What went wrong?",
+    "Our 3D apartment is correct but it looks like CG. How do we make it read as a real lived-in place?",
+    "Put together the period research pack for a 1950s fishing village interior and list likely anachronisms",
+    "Which views do we need to render before the owner can approve the corridor set?",
+    "Write the world bible for the habitat: palette, materials, wear logic and what does not exist in this world",
+    "The approved still shows the sink clear of the table but the model says they overlap. Which one wins?",
+    "Design the set dressing so the room tells us the widower has lived alone for twenty years"
+  ],
+  "should_not": [
+    "Check whether the actors collide with the table while they walk to the door",
+    "Choose the lens and camera height for the seated close-up",
+    "Design the mother's costume and hair for story day three",
+    "Light the night scene from the paraffin lamp and the window",
+    "Update the continuity ledger with the door state after shot 4",
+    "Grade the kitchen scene so the shots match",
+    "Lock the identity reference pack for the lead actor",
+    "Write a Python function that parses JSON faster",
+    "Cast the voice for the lighthouse keeper",
+    "Generate the start frame for shot 12 from the approved plate"
+  ]
+}

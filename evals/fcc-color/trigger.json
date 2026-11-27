@@ -1,0 +1,26 @@
+{
+  "should": [
+    "The reverse shots in the café scene are warmer than the master — match them before the director sees the cut.",
+    "Set up the colour pipeline for a project mixing linear EXR renders and generated video clips.",
+    "These generated clips have no colour space tag. How do we bring them into the grade without guessing?",
+    "Shot 12 is half a stop darker than the rest of the scene. Should we regenerate it?",
+    "Write the look spec from the DP's look book: bleached day exteriors, carbide-lit mine interiors, one cold flashback.",
+    "We recoloured the window in post and it looked fine on stills — anything else to check before we lock it?",
+    "Prepare the grade packet for the cinematographer to sign off.",
+    "The vendor says our CDL values look wrong on their side. What are we missing?",
+    "Skin tones drift between the generated close-ups of the same actor; fix it in the grade if possible.",
+    "Keep dusk consistent across the six shots of the rooftop scene."
+  ],
+  "should_not": [
+    "Design the lighting plan for the candle-lit dinner so the key comes from the window side.",
+    "Check the master's colour tags, legal levels and loudness against the broadcaster spec.",
+    "Composite a new sky into the exterior plate and clean up the wire.",
+    "Choose the palette and materials for the 1950s bookshop set.",
+    "Cut the accepted clips into a first assembly.",
+    "Mix the dialogue scene to −27 LKFS.",
+    "Build the IMF package and deliverables schedule for the distributor.",
+    "Write an ffmpeg command that converts a ProRes file to H.264.",
+    "Explain the history of Technicolor three-strip to a film class.",
+    "Fix the character's identity drift by rebuilding the reference pack."
+  ]
+}

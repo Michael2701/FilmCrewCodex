@@ -1,0 +1,33 @@
+# Consent record request — the full scope for ONE identity (owner: fcc-provenance-consent)
+# Schema: runtime/schemas/consent_request.schema.json  ·  validate: python3 -I .fcc/runtime/fcc.py validate consent_request <file>
+# The agent drafts this and the runtime draft; legal holds the signed release; the owner signs the runtime record.
+# FIXED = keys and vocabularies; VARIABLE = values. No private contact data: roles and references only. Not legal advice.
+schema: fcc.consent_request@1
+request_id: CNSQ-01
+project_id: salt-roads
+identity: IDN-SKIPPER                      # the id used in locks, approvals, specs and provenance records
+person: {role: "documentary subject (skipper)", represented_by: "subject's solicitor (via owner)", minor: false, deceased: false, guardian_or_estate_ref: null}
+likeness_kinds: [face, body, voice]        # face | body | voice | name | signature-performance | other
+uses: [generation.image.submit, generation.video.submit, generation.audio.voice]   # capability names → runtime record uses
+purposes: ["reconstruction scenes SC-04, SC-09, SC-15 of this film"]
+excluded_purposes: ["trailer", "marketing stills", "any other project"]
+alteration_types: [timing, cosmetic, translation]   # translation = subtitles only unless dubbing-synthetic-voice is listed
+languages: [en, pt]
+territories: [EU, GB]                      # ISO codes / regions / worldwide
+media: [festival, broadcast]
+valid_from: "2026-12-01"
+valid_until: "2028-12-01"
+post_mortem: not-permitted
+training: not-permitted                    # default
+revocation: {how: "written notice via the subject's solicitor to the owner", effect_on_existing: "future uses stop; the cut as delivered stays unless both parties agree otherwise", revoked_on: null}
+replica_assets:
+  - {id: RP-SKIPPER-V1, kind: identity-pack, custody: "project store, owner + agent read access, not uploaded to third-party tools beyond the bound generation capability", deletion_on_revocation: "delete pack and derived embeddings within 30 days; record deletion"}
+  - {id: VM-SKIPPER-V1, kind: voice-model, custody: "held by the voice instrument under the production account; access owner only", deletion_on_revocation: "request deletion; keep the confirmation"}
+evidence_ref: REL-0042                     # reference to the signed release held by legal
+status: draft                              # draft | sent-to-legal | signed | revoked | expired
+runtime_record: null                       # CNS-… after the owner signs and `python3 -I .fcc/runtime/fcc.py records` shows VALID
+draft_command: >-
+  python3 -I .fcc/runtime/fcc.py owner draft-consent --identity IDN-SKIPPER --person "documentary subject (skipper)"
+  --uses generation.image.submit generation.video.submit generation.audio.voice --days 730
+  --statement "CNSQ-01 scope: SC-04/09/15 only; en/pt; EU+GB; festival+broadcast; no training" --evidence REL-0042
+notes: "Distributor's Spanish dub request (2026-12-10) is OUT of scope → amendment request CNSQ-01a"

@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dialogue_line",
+  "description": "Dialogue line spec, one per line per take placement (owner: fcc-dialogue-voice). Input to generation.audio.voice and to the edit. text_locked is copied exactly from the locked screenplay and never edited here; a transcript that differs blocks the take. Times in seconds: take times from the take start, placement times from the unit (shot) start. The approved take is the timing master; picture moves, speech does not. Metrics reject gross sync errors only; a human accepts sync at CU/MCU and whenever the mouth is readable (CK-24.M2).",
+  "type": "object",
+  "required": ["schema", "line_id", "character", "voice_identity", "text_locked", "screenplay_ref", "language", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.dialogue_line@1"},
+    "line_id": {"type": "string", "minLength": 1, "description": "Scene/line id as in the ledger's script_lines."},
+    "character": {"type": "string", "pattern": "^CH-[A-Z0-9_-]+$"},
+    "voice_identity": {"type": "string", "minLength": 1, "description": "voice_identity spec ref with version; must be approved before any paid take."},
+    "text_locked": {"type": "string", "minLength": 1, "description": "Exact locked text, punctuation included."},
+    "screenplay_ref": {"type": "string", "minLength": 1},
+    "language": {"type": "string", "minLength": 2, "description": "BCP-47 tag; must be inside the consent scope languages."},
+    "off_screen": {"type": "boolean"},
+    "unit": {"type": "string", "description": "Shot that carries the line, or an off-screen placement over a shot."},
+    "delivery_notes": {
+      "type": "object",
+      "description": "From fcc-performance: delivery intent, not voice identity.",
+      "properties": {
+        "intent": {"type": "string"},
+        "pauses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["after", "duration_s"],
+            "properties": {"after": {"type": "string"}, "duration_s": {"type": "number", "minimum": 0}}
+          }
+        },
+        "energy": {"type": "string"},
+        "overlap_with": {"type": ["string", "null"]}
+      }
+    },
+    "take": {
+      "type": "object",
+      "required": ["ref", "route"],
+      "properties": {
+        "ref": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^([0-9a-f]{64}|UNKNOWN)$"},
+        "route": {"enum": ["recorded_performer", "speech_to_speech", "synthesis", "dub"]},
+        "selected_by": {"enum": ["agent", "director", "owner"], "description": "Who selected the take (acceptance provenance)."},
+        "onset_s": {"type": "number", "minimum": 0},
+        "offset_s": {"type": "number", "minimum": 0},
+        "duration_s": {"type": "number", "minimum": 0},
+        "transcript": {"type": "string"},
+        "text_match": {"enum": ["exact", "differs"], "description": "differs blocks the take."},
+        "text_diff": {"type": "array", "items": {"type": "string"}, "description": "Words that differ, when text_match is differs."},
+        "speaker_similarity": {
+          "type": "object",
+          "properties": {
+            "value": {"type": ["number", "null"]},
+            "calibrated": {"type": "boolean"},
+            "margin_to_next": {"type": ["number", "null"]}
+          }
+        }
+      }
+    },
+    "consent_check": {
+      "type": "object",
+      "required": ["status"],
+      "description": "G-CONSENT result via fcc-provenance-consent.",
+      "properties": {
+        "status": {"type": "string", "minLength": 1, "description": "pending until the gate result is recorded; a take is not used before a pass."},
+        "ref": {"type": ["string", "null"]}
+      }
+    },
+    "placement": {
+      "type": "object",
+      "properties": {
+        "pick": {"type": "string"},
+        "placed_at_s": {"type": "number", "minimum": 0, "description": "Speech onset in the unit."},
+        "shot_size": {"enum": ["EWS", "WS", "FS", "MWS", "MS", "MCU", "CU", "ECU", "OS", "INSERT"]},
+        "sync_method": {"type": "string", "description": "Project lip-sync method decision id and text."}
+      }
+    },
+    "sync_checks": {
+      "type": "object",
+      "properties": {
+        "measured_lag_ms": {"type": ["number", "null"], "description": "Positive = sound leads picture."},
+        "envelope_correlation": {"type": ["number", "null"]},
+        "confidence": {"enum": ["high", "low"]},
+        "gross_offset_metric": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string"},
+            "offset_frames": {"type": ["number", "null"]},
+            "verdict": {"type": "string", "description": "e.g. no-gross-offset; a gross offset rejects the placement."}
+          }
+        },
+        "human": {
+          "type": ["object", "null"],
+          "description": "Required at CU/MCU and whenever the mouth is readable.",
+          "properties": {
+            "by": {"type": "string"},
+            "onset": {"type": "string"},
+            "pauses": {"type": "string"},
+            "mouth_closure_bilabials": {"type": "string"},
+            "identity_whole_face": {"type": "string"},
+            "seams_flicker_in_motion": {"type": "string"},
+            "verdict": {"enum": ["pass", "fail", "needs-owner"]}
+          }
+        }
+      }
+    },
+    "intelligibility": {
+      "type": "object",
+      "properties": {
+        "transcript_match": {"enum": ["exact", "differs"]},
+        "listened_on": {"type": "string"},
+        "verdict": {"type": "string", "description": "e.g. clear; a masked line goes to fcc-sound."}
+      }
+    },
+    "replacement": {
+      "type": ["object", "null"],
+      "properties": {
+        "reason": {"enum": ["noise", "performance", "technical", "line_change"], "description": "line_change is reserved (screenplay change)."},
+        "method": {"type": "string"},
+        "matched": {"type": "array", "items": {"enum": ["text", "timing", "perspective", "room", "energy"]}}
+      }
+    },
+    "status": {"enum": ["planned", "taken", "placed", "synced", "accepted-into-cut", "rejected"]},
+    "findings": {"type": "array", "items": {"type": "string"}, "description": "fcc-findings lines."}
+  }
+}

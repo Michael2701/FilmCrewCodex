@@ -1,0 +1,11 @@
+{"unit": "SC-01/S01", "attempt": 1, "credits": 25, "outcome": "superseded", "waste_class": "superseded-upstream", "origin": "environment-geometry", "seconds_used": 0, "class": "R2"}
+{"unit": "SC-01/S01", "attempt": 2, "credits": 25, "outcome": "accepted", "waste_class": null, "origin": null, "seconds_used": 4.0, "class": "R2"}
+{"unit": "SC-01/S02", "attempt": 1, "credits": 25, "outcome": "superseded", "waste_class": "superseded-upstream", "origin": "environment-geometry", "seconds_used": 0, "class": "R2"}
+{"unit": "SC-01/S02", "attempt": 2, "credits": 25, "outcome": "rejected", "waste_class": "planning-defect", "origin": "performance", "seconds_used": 0, "class": "R2"}
+{"unit": "SC-01/S02", "attempt": 3, "credits": 25, "outcome": "rejected", "waste_class": "planning-defect", "origin": "performance", "seconds_used": 0, "class": "R2"}
+{"unit": "SC-01/S02", "attempt": 4, "credits": 25, "outcome": "accepted", "waste_class": null, "origin": null, "seconds_used": 3.0, "class": "R2"}
+{"unit": "SC-01/S03", "attempt": 1, "credits": 50, "outcome": "superseded", "waste_class": "superseded-upstream", "origin": "environment-geometry", "seconds_used": 0, "class": "R3"}
+{"unit": "SC-01/S03", "attempt": 2, "credits": 50, "outcome": "rejected", "waste_class": "stochastic", "origin": "technical-execution", "seconds_used": 0, "class": "R3"}
+{"unit": "SC-01/S03", "attempt": 3, "credits": 50, "outcome": "accepted", "waste_class": null, "origin": null, "seconds_used": 5.0, "class": "R3"}
+{"unit": "SC-02/S01", "attempt": 1, "credits": 25, "outcome": "rejected", "waste_class": null, "origin": "generation-specification", "seconds_used": 0, "class": "R2"}
+{"unit": "SC-02/S01", "attempt": 2, "credits": 25, "outcome": "accepted", "waste_class": null, "origin": null, "seconds_used": 4.5, "class": "R2"}

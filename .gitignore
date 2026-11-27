@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+/build/out/
+/dist/
+*.tmp
+.eval-runs/
+build/project_deny.txt

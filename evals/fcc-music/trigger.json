@@ -1,0 +1,26 @@
+{
+  "should": [
+    "Spot reel 2: where should music come in and go out, and why?",
+    "The generated score runs under the whole kitchen scene and tells us what to feel. What should we do instead?",
+    "Give the witness a theme and plan where it develops across the film.",
+    "Should the diner radio be source music or score, and what period songs are plausible for 1957?",
+    "The director loves the temp track; how do we brief the composer without copying it?",
+    "We re-picked three shots; which music hits are now off and need re-conforming?",
+    "Write cue specs for generating music for the chase, with hit points and dialogue gaps.",
+    "Prepare the music cue sheet for the locked episode.",
+    "Can we keep this licensed song in the trailer and the festival cut? What rights questions are open?",
+    "Is counterpoint or silence better under the confession scene?"
+  ],
+  "should_not": [
+    "Mix the score under the dialogue to −20 LU and export stems.",
+    "Measure the integrated loudness of the printmaster.",
+    "Record the composer's contract and clear the song licence.",
+    "Make the witness's voice sound older.",
+    "Plan the footsteps and door sounds for the stairwell.",
+    "Tighten the cut of the chase so it plays faster.",
+    "Write a Python script that detects the BPM of an audio file.",
+    "Recommend a good DAW for beginners.",
+    "Fix the lip-sync on the singer's close-up.",
+    "Generate a cover image for the soundtrack album."
+  ]
+}

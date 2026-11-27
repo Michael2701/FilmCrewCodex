@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcc.deliverables_checklist@1",
+  "title": "Deliverables checklist (owned by fcc-mastering-delivery)",
+  "description": "One row per deliverable and version, compiled from the recipient's dated spec. Standards are T3: every value carries its source, version and date. QC PASS is technical validation; delivery, waivers and publication are owner decisions (publication.decision is fixed to reserved-owner).",
+  "type": "object",
+  "required": ["schema", "checklist_id", "date", "title", "locked_cut", "recipient", "deliverables", "publication"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.deliverables_checklist@1"},
+    "checklist_id": {"type": "string", "pattern": "^DL-[A-Za-z0-9_.\\-/]+$"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}"},
+    "title": {"type": "string", "minLength": 1},
+    "locked_cut": {
+      "type": "object",
+      "required": ["id", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^([0-9a-f]{64}|UNKNOWN)$"},
+        "mix": {"type": "string", "description": "Accepted mix id/version the deliverables are rendered from."}
+      }
+    },
+    "recipient": {
+      "type": "object",
+      "required": ["name", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["streaming", "broadcast", "theatrical", "festival", "online-video", "archive", "other"]},
+        "territories": {"type": "array", "items": {"type": "string"}},
+        "schedule": {"$ref": "#/$defs/spec_ref"}
+      }
+    },
+    "deliverables": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/deliverable"}},
+    "publication": {
+      "type": "object",
+      "required": ["decision"],
+      "additionalProperties": false,
+      "properties": {
+        "decision": {"const": "reserved-owner"},
+        "owner_record": {"type": ["string", "null"], "description": "Signed owner record id, written by the owner only."}
+      }
+    },
+    "open_questions": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "spec_ref": {
+      "type": "object",
+      "required": ["source", "version", "date"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {"type": "string", "minLength": 1, "description": "Document title/path and/or source id (e.g. S-GAP-06)."},
+        "version": {"type": "string", "minLength": 1, "description": "Version as printed, or UNKNOWN."},
+        "date": {"type": "string", "minLength": 1, "description": "Document date or access date (YYYY-MM-DD), or UNKNOWN."},
+        "lines": {"type": "array", "items": {"type": "string"}, "description": "Spec line ids compiled for fcc-technical-qc."}
+      }
+    },
+    "loudness": {
+      "type": "object",
+      "required": ["target", "unit", "method", "standard", "standard_version", "true_peak_max_dbtp", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "target": {"type": ["number", "null"]},
+        "unit": {"enum": ["LUFS", "LKFS"]},
+        "tolerance_lu": {"type": ["number", "null"]},
+        "method": {"type": "string", "minLength": 1, "description": "e.g. dialogue-gated, programme, anchor (dialogue)."},
+        "standard": {"type": "string", "minLength": 1},
+        "standard_version": {"type": "string", "minLength": 1, "description": "Revision the spec pins (e.g. BS.1770-1), not 'latest'."},
+        "true_peak_max_dbtp": {"type": ["number", "null"]},
+        "qc_flag_true_peak_dbtp": {"type": ["number", "null"], "description": "Recipient QC flag threshold, recorded separately from the mix target."},
+        "lra_lu": {"type": "string"},
+        "source": {"type": "string", "minLength": 1}
+      }
+    },
+    "deliverable": {
+      "type": "object",
+      "required": ["id", "name", "kind", "required", "spec", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^D[0-9]{2,3}$"},
+        "name": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["picture-master", "textless", "mezzanine", "imf-package", "dcp", "broadcast-file", "streaming-file", "screener", "printmaster", "stems", "m-and-e", "ad-mix", "ad-script", "captions", "sdh", "subtitles", "dubbed-mix", "metadata", "artwork", "cue-sheet", "qc-report", "provenance-package", "archive-package", "other"]},
+        "required": {"type": "boolean"},
+        "language": {"type": "string"},
+        "version_of": {"type": "string", "description": "Territory/edit/HDR-SDR/textless variant."},
+        "spec": {"$ref": "#/$defs/spec_ref"},
+        "format": {"type": "object", "description": "Container, codec, profile as the spec states (free keys)."},
+        "video": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "resolution_px": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}},
+            "fps": {"type": "string", "pattern": "^[0-9]+(/[0-9]+)?$"},
+            "colour": {"type": "string", "description": "Primaries/transfer/matrix as tagged, e.g. BT.709-6 / BT.1886."},
+            "bit_depth": {"type": "integer"},
+            "head_tail_black_s": {"type": "number"},
+            "built_from": {"type": "string", "description": "Uncompressed master / grading timeline id (lineage)."}
+          }
+        },
+        "audio": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "layout": {"type": "string"},
+            "sample_rate_hz": {"type": "integer"},
+            "bit_depth": {"type": "integer"},
+            "loudness": {"$ref": "#/$defs/loudness"}
+          }
+        },
+        "timed_text": {
+          "type": "object",
+          "required": ["kind", "format"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"enum": ["subtitles", "captions", "sdh", "forced-narrative"]},
+            "format": {"type": "string", "minLength": 1},
+            "profile": {"type": "string"},
+            "max_cpl": {"type": "integer"},
+            "max_cps": {"type": "number"},
+            "bound_to_picture": {"type": "string", "description": "Locked picture version the file was timed against."}
+          }
+        },
+        "voices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["character", "voice_kind"],
+            "additionalProperties": false,
+            "properties": {
+              "character": {"type": "string"},
+              "voice_kind": {"enum": ["human-performer", "synthetic-of-real-person", "synthetic-original"]},
+              "consent_ref": {"type": ["string", "null"]},
+              "consent_languages": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "visual_resync": {"type": "boolean", "description": "True if mouths are re-synced to the dub (check canon policy)."},
+        "policy_refs": {"type": "array", "items": {"type": "string"}},
+        "sha256": {"type": "string", "pattern": "^([0-9a-f]{64}|UNKNOWN)$"},
+        "qc": {
+          "type": "object",
+          "required": ["report_id", "verdict"],
+          "additionalProperties": false,
+          "properties": {
+            "report_id": {"type": "string", "minLength": 1},
+            "verdict": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+            "date": {"type": "string"},
+            "sha256": {"type": "string", "pattern": "^([0-9a-f]{64}|UNKNOWN)$"}
+          }
+        },
+        "status": {"enum": ["not-started", "in-work", "built", "qc-fail", "qc-pass", "ready-for-owner", "blocked", "delivered-by-owner", "waived-by-owner"]},
+        "owner_record": {"type": ["string", "null"], "description": "Required for delivered-by-owner and waived-by-owner."},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

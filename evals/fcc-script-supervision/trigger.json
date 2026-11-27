@@ -1,0 +1,25 @@
+{
+  "should": [
+    "Before we generate anything for scene 12, build me the state ledger: who is in the kitchen, who holds what, and which hand, shot by shot.",
+    "The grandmother is sitting at the table the whole scene but she disappears in shots 3 and 5. Can you figure out where our records went wrong?",
+    "Do a continuity breakdown of the locked script by story day: looks, props and time of day per scene.",
+    "Check that every line of dialogue in this scene is covered by at least one set-up and tell me who is on screen when each line is said.",
+    "In the generated clips the glass is full again in the close-up after she drank half of it in the wide. Write it up as a continuity note with the cause.",
+    "Record the eyelines and screen direction for each shot of the corridor walk so we can check the cuts.",
+    "Make a lined-script view for SC-04 showing which shot covers which lines and actions.",
+    "The next scene starts right after this one. What is the exact end state we hand over: positions, door, lamp, what everyone is holding?",
+    "Review these six generated frames against the ledger for extra people, swapped props or wardrobe changes.",
+    "The set dressing file says the kettle is on the left counter and the script says right. Which is right and what do I do?"
+  ],
+  "should_not": [
+    "Choose the best take of the reaction and decide where to cut from the wide to the close-up.",
+    "Design the camera coverage for the argument scene: lenses, sizes and positions.",
+    "Write the generation spec and prompt for shot 7 and estimate its cost.",
+    "Build a reference pack for the hero prop with angle-matched images and lock it.",
+    "Give an independent PASS/FAIL review of the whole scene packet before the owner sees it.",
+    "Rewrite the dialogue in scene 9 so it feels less on the nose.",
+    "Mix the dialogue and ambience to -24 LUFS for the festival deliverable.",
+    "Fix the Python import error in our asset registry script.",
+    "Plan the blocking so the two actors never collide with the door swing."
+  ]
+}

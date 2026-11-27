@@ -1,0 +1,70 @@
+# VFX / repair shot sheet — schema runtime/schemas/repair_sheet.schema.json (fcc.repair_sheet@1)
+# Owner: fcc-vfx-supervision. One sheet per unit and defect. FIXED = keys and vocabularies; VARIABLE = values.
+# Check: python3 -I scripts/check_repair_sheet.py <sheet.yaml|json>   Validate: python3 -I .fcc/runtime/fcc.py validate repair_sheet <file>
+# A review PASS is validation, never acceptance: the status vocabulary has no "accepted" (owner/director accept).
+schema: fcc.repair_sheet@1                     # FIXED
+sheet_id: RS-SC-03_S11-01                      # VARIABLE: RS-<unit>-<nn>
+date: "2026-11-25"                             # VARIABLE
+unit: SC-03/S11                                # VARIABLE
+delegation: DLG-2026-11-20-02                  # VARIABLE: signed delegation id (never created here)
+asset: {id: A-0311, version: 2, sha256: UNKNOWN}   # VARIABLE: the approved/current version being repaired, by hash
+defect:
+  finding: "F1 | SC-03/S11 v2 @0.40-1.60 s | console text garbled; beat requires 'OXYGEN 12 %' legible | CK-01.D1 shot record centre of interest"
+  interval_s: [0.40, 1.60]                     # where the defect is
+  used_interval_s: [0.20, 3.80]                # what the edit uses (from fcc-editing)
+  region: "console screen, centre-right, ~14% of frame width"
+  origin: model-limitation                     # FIXED vocabulary = fcc-correction-loop origins (+ colour-grade, unknown)
+  attended: "yes"
+policy:                                        # read from canon BEFORE naming any method (VFX-P1)
+  checked: true
+  source: "canon/policies.md"
+  rules:
+    - {id: P-03, date: "2026-11-01", verdict: allowed, applies_to: [composite-element, composite, partial-regeneration],
+       text: "Region regeneration and composites allowed for props and screens"}
+    - {id: P-04, date: "2026-11-01", verdict: banned, applies_to: [face-edit],
+       text: "No edits to faces"}
+  consent_required: false                      # true when a real person's likeness or voice is altered
+  consent_record: null
+media:
+  native_px: [1920, 1080]
+  output_px: [1920, 1080]
+  fps: "24000/1001"                            # exact rational, never 23.976
+  bit_depth: 8
+  encoding: "BT.709 display-referred (generated)"
+  scale_steps: ["generated at 1920x1080", "no rescale"]
+method:
+  kind: composite                              # FIXED vocabulary: capture-render generate previs-guided composite repair-cleanup editorial none
+  rung: composite-element                      # FIXED ladder vocabulary (references/repair-ladder.md)
+  # operation: video.region                    # operation id when a generative rung is used
+  executor: "human compositor (named in production state)"
+  capability: "MISSING post.composite"         # no capability name exists yet; manual step recorded as evidence
+  paid: false
+  proof_scope: "tracked screen inserts, static console, 1 shot class"
+  risks: ["reflections of moving faces on the screen", "edge softness vs plate focus", "glow on operator's face"]
+alternatives:                                  # every cheaper rung, with why it was rejected (VFX-L1)
+  - {rung: trim, rejected_because: "the readout is the beat; cannot cut it"}
+  - {rung: reframe, rejected_because: "text is next to the centre of interest; crop would lose the operator"}
+  - {rung: cleanup-paint, rejected_because: "29 frames with moving reflections; paint would boil"}
+inputs:
+  - {id: A-0311, version: 2, sha256: UNKNOWN, role: plate}
+  - {id: GFX-0042, version: 1, sha256: UNKNOWN, role: screen graphic (rendered)}
+integration:                                   # all eight targets, or n/a with a reason (references/integration.md)
+  - {check_id: VFX-I1, target: "edge softness equal to plate focus on the console", result: planned}
+  - {check_id: VFX-I2, target: "regrain to the plate's generated noise, per channel, last", result: planned}
+  - {check_id: VFX-I3, target: "screen black at the plate's screen-off code value", result: planned}
+  - {check_id: VFX-I4, target: "graphic luminance matches existing glow on the operator's face (face untouched, P-04)", result: planned}
+  - {check_id: VFX-I5, target: "corner-pin to the tracked screen plane; matching lens distortion", result: planned}
+  - {check_id: VFX-I6, target: "n/a: locked camera, static console", result: n/a}
+  - {check_id: VFX-I7, target: "screen at focus distance; no extra defocus", result: planned}
+  - {check_id: VFX-I8, target: "no pulse or swim over 0.20-3.80 s", result: planned}
+acceptance:                                    # written before work
+  - {criterion: "'OXYGEN 12 %' legible at speed in the cut", class: E, check_id: VFX-R6}
+  - {criterion: "diff outside the screen region empty", class: D, check_id: VFX-R4}
+  - {criterion: "no flicker in motion at 24000/1001 fps, native size", class: M, check_id: VFX-R2}
+  - {criterion: "integration I1-I8 pass on whole-frame review", class: J, check_id: VFX-R5}
+# handoff: {to, failure_class, observation, hypothesis, held_fixed, changed_variable, tried, impact[]}
+#                                              # REQUIRED for partial-regeneration, full-regeneration, re-cover (to fcc-generation-planning)
+# review:                                     # filled after work: version_reviewed, rate_fps, resolution_px, interval_s,
+                                               # whole_frame, before_after_diff, in_cut, flicker_measure, independent_review, results, verdict
+# result_version:                             # {id, parent, sha256, ingredients} — a composite lists every ingredient
+status: planned                                # FIXED vocabulary; never "accepted"

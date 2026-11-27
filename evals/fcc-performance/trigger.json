@@ -1,0 +1,26 @@
+{
+  "should": [
+    "The mother's reaction in beat 3 just says 'heartbroken' — turn that into something an actor or generator can play",
+    "Write the performance spec for SC-04: who looks at what, when, and what their hands do",
+    "Every face in these generated frames is smiling even though the scene is a funeral. What do we change?",
+    "How should the listener behave while the doctor gives the diagnosis?",
+    "Build a behaviour profile for the grandfather so he moves the same way in every scene",
+    "Is this generated take a convincing performance or just the action we asked for?",
+    "Set up a reusable acting reference library for the two leads",
+    "The reaction lands before the line in S06; fix the timing in the performance notes",
+    "Check the performance continuity between the wide and the close-up — she is crying in one and not the other",
+    "Give delivery notes and pauses for the confession line, not the voice itself"
+  ],
+  "should_not": [
+    "Choose the voice for the narrator and keep the timbre consistent across episodes",
+    "Fix the lip-sync offset on line L21",
+    "Break the scene into beats and decide where the turning point is",
+    "Place the camera so the seated child is at eye level",
+    "Check the actor's walk path for collisions with the door sweep",
+    "Lock the face and costume identity references for the lead",
+    "Rate the actors' emotions with a facial expression classifier",
+    "Track which hand holds the mug in every shot of the scene",
+    "Rewrite the dialogue so the subtext is less obvious",
+    "Fix the failing test in the render pipeline"
+  ]
+}

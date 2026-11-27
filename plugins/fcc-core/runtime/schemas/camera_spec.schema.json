@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcc.camera_spec@1",
+  "title": "camera_spec",
+  "description": "One camera set-up for one shot unit, owned by fcc-cinematography (decisions) and verified by fcc-previs-spatial (measurement). Lengths in metres, angles in degrees, focal length and sensor in millimetres, times in seconds. Positions are world coordinates in the declared axes; the axes block must equal the blocking's axes block. Orientation: yaw is the heading of the optical axis on the ground plane measured from axes.yaw_zero_axis toward axes.yaw_positive_toward; pitch is positive up; roll sense is declared. Framing is stated per subject at start, key and end moments (seconds from shot start). Template: assets/templates/camera-spec.yaml in fcc-cinematography and fcc-previs-spatial (identical copies). Measured by camera.verify (mock: fcc-previs-spatial camera_check).",
+  "type": "object",
+  "required": ["schema", "id", "unit", "units", "axes", "position_m", "height_above_floor_m", "orientation_deg",
+               "focal_length_mm", "sensor", "resolution", "framing", "movement", "motivation", "eye_level"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.camera_spec@1"},
+    "id": {"type": "string", "minLength": 1, "description": "Set-up id, e.g. SC-12/S03/A"},
+    "unit": {"type": "string", "minLength": 1, "description": "Shot unit id in production state, e.g. SC-12/S03"},
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "verified", "in-review", "reviewed", "locked", "needs-recheck"]},
+    "required_by": {"type": "string", "description": "camera_requirement id this set-up answers"},
+    "scene_model": {"$ref": "#/$defs/model_ref"},
+    "blocking_ref": {"type": "string", "description": "blocking id (and version) the framing was verified against"},
+    "blocking_time_s": {
+      "type": "object", "required": ["start", "end"], "additionalProperties": false,
+      "description": "Interval of the blocking timeline this shot covers (blocking seconds). Shot time 0 = start.",
+      "properties": {"start": {"type": "number", "minimum": 0}, "end": {"type": "number", "minimum": 0}}
+    },
+    "units": {"$ref": "#/$defs/units"},
+    "axes": {"$ref": "#/$defs/axes"},
+    "position_m": {"$ref": "#/$defs/vec3", "description": "Entrance-pupil position at shot start, world coordinates"},
+    "height_above_floor_m": {"type": "number", "description": "Lens height above the floor under the camera; must agree with position_m"},
+    "orientation_deg": {"$ref": "#/$defs/orientation"},
+    "aim_point_m": {"$ref": "#/$defs/vec3", "description": "Optional: world point on the optical axis (information only)"},
+    "focal_length_mm": {"type": "number", "exclusiveMinimum": 0},
+    "sensor": {
+      "type": "object", "required": ["width_mm", "height_mm", "fit"], "additionalProperties": false,
+      "properties": {
+        "width_mm": {"type": "number", "exclusiveMinimum": 0},
+        "height_mm": {"type": "number", "exclusiveMinimum": 0},
+        "fit": {"enum": ["horizontal", "vertical"], "description": "Which sensor dimension is fixed when the picture aspect differs from the sensor's. An instrument's 'auto' must be resolved to one of these."},
+        "squeeze": {"type": "number", "exclusiveMinimum": 0, "default": 1, "description": "Anamorphic squeeze; horizontal active dimension = width x squeeze"},
+        "name": {"type": "string"}
+      }
+    },
+    "resolution": {
+      "type": "object", "required": ["width_px", "height_px"], "additionalProperties": false,
+      "properties": {"width_px": {"type": "integer", "minimum": 1}, "height_px": {"type": "integer", "minimum": 1}}
+    },
+    "fov_deg": {
+      "type": "object", "required": ["value", "dimension"], "additionalProperties": false,
+      "description": "Optional record of the field of view; always with its dimension (CK-14.D1)",
+      "properties": {"value": {"type": "number", "exclusiveMinimum": 0},
+                     "dimension": {"enum": ["horizontal", "vertical", "diagonal"]}}
+    },
+    "focus": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "distance_m": {"type": "number", "exclusiveMinimum": 0},
+        "subject": {"type": "string"},
+        "f_number": {"type": "number", "exclusiveMinimum": 0},
+        "coc_mm": {"type": "number", "exclusiveMinimum": 0, "description": "Circle-of-confusion criterion; a stated choice, not a constant (F8)"},
+        "sharp_subjects": {"type": "array", "items": {"type": "string"}},
+        "rack": {"type": "array", "items": {"type": "object", "required": ["t_s", "subject"],
+          "properties": {"t_s": {"type": "number", "minimum": 0}, "subject": {"type": "string"}}}}
+      }
+    },
+    "clipping_m": {"type": "object", "properties": {"near": {"type": "number", "exclusiveMinimum": 0}, "far": {"type": "number", "exclusiveMinimum": 0}}},
+    "shot_scale_table": {"$ref": "#/$defs/shot_scale_table"},
+    "framing": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/framing_entry"}},
+    "movement": {"$ref": "#/$defs/movement"},
+    "motivation": {
+      "type": "object", "required": ["purpose"], "additionalProperties": false,
+      "description": "Why this set-up: the dramatic purpose and the reason for each non-default choice (CK-12.D3, CK-15.D1)",
+      "properties": {
+        "purpose": {"type": "string", "minLength": 3},
+        "position": {"type": "string"}, "lens": {"type": "string"}, "height": {"type": "string"},
+        "angle": {"type": "string"}, "movement": {"type": "string"}, "lighting": {"type": "string"}
+      }
+    },
+    "eye_level": {
+      "type": "object", "required": ["of", "pose", "height_m", "relation"], "additionalProperties": false,
+      "description": "Whose eye level the camera is set against, in which pose, and the canon eye height for that pose",
+      "properties": {
+        "of": {"type": "string", "minLength": 1, "description": "Character id (world identity)"},
+        "pose": {"$ref": "#/$defs/pose"},
+        "height_m": {"type": "number", "exclusiveMinimum": 0, "description": "Canon eye height above floor for that pose (seated: seat height + seated eye height)"},
+        "relation": {"enum": ["level", "above", "below"], "description": "Camera height relative to that eye height"},
+        "source": {"enum": ["canon", "inspected", "estimated"]},
+        "motivation": {"type": "string"}
+      }
+    },
+    "lighting_ref": {"type": "string", "description": "Lighting plan id and set-up entry"},
+    "look_ref": {"type": "string", "description": "Look intent handed to colour"},
+    "declared_departures": {"type": "array", "items": {"$ref": "#/$defs/departure"}},
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "vec2": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+    "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "axis_name": {"enum": ["+X", "-X", "+Y", "-Y", "+Z", "-Z"]},
+    "direction": {"enum": ["east", "west", "north", "south", "up", "down", "stage-left", "stage-right", "upstage", "downstage", "custom"]},
+    "pose": {"enum": ["standing", "walking", "seated", "kneeling", "crouching", "lying"]},
+    "units": {
+      "type": "object", "required": ["length", "angle", "focal_and_sensor", "time"], "additionalProperties": false,
+      "properties": {"length": {"const": "m"}, "angle": {"const": "deg"}, "focal_and_sensor": {"const": "mm"}, "time": {"const": "s"}}
+    },
+    "axes": {
+      "type": "object", "required": ["up", "handedness", "yaw_zero_axis", "yaw_positive_toward", "roll_positive", "description"],
+      "additionalProperties": false,
+      "description": "World axis convention. Identical block in camera_spec, camera_requirement and blocking; x/y/z/origin labels match environment_spec.",
+      "properties": {
+        "up": {"enum": ["+Z", "+Y"]},
+        "handedness": {"enum": ["right", "left"]},
+        "yaw_zero_axis": {"$ref": "#/$defs/axis_name"},
+        "yaw_positive_toward": {"$ref": "#/$defs/axis_name"},
+        "pitch_positive": {"const": "up"},
+        "roll_positive": {"enum": ["clockwise_from_behind", "counterclockwise_from_behind"]},
+        "floor_height_m": {"type": "number", "default": 0},
+        "x": {"$ref": "#/$defs/direction"}, "y": {"$ref": "#/$defs/direction"}, "z": {"$ref": "#/$defs/direction"},
+        "origin": {"type": "string"},
+        "description": {"type": "string", "minLength": 8, "description": "Plain statement, e.g. 'X east, Y north, Z up, right-handed, metres, origin SW floor corner'"}
+      }
+    },
+    "orientation": {
+      "type": "object", "required": ["yaw", "pitch", "roll"], "additionalProperties": false,
+      "properties": {"yaw": {"type": "number"}, "pitch": {"type": "number", "minimum": -90, "maximum": 90}, "roll": {"type": "number"}}
+    },
+    "model_ref": {
+      "type": "object", "required": ["id", "version"],
+      "properties": {"id": {"type": "string"}, "version": {"type": ["string", "integer"]}, "sha256": {"type": "string"}}
+    },
+    "shot_scale_table": {
+      "type": "object", "required": ["basis", "classes"], "additionalProperties": false,
+      "description": "Production shot-scale table (CK-12): frame height at the subject's depth divided by the subject's standing height; a class applies up to its max_ratio.",
+      "properties": {
+        "basis": {"const": "frame_height_over_subject_height"},
+        "source": {"type": "string"},
+        "classes": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["label", "max_ratio"],
+          "properties": {"label": {"type": "string"}, "max_ratio": {"type": "number", "exclusiveMinimum": 0}}}}
+      }
+    },
+    "framing_entry": {
+      "type": "object", "required": ["subject", "moment", "size"], "additionalProperties": false,
+      "properties": {
+        "subject": {"type": "string", "minLength": 1, "description": "World identity of a character or object"},
+        "moment": {"enum": ["start", "key", "end"]},
+        "at_s": {"type": "number", "minimum": 0, "description": "Seconds from shot start; required for 'key'"},
+        "size": {"type": "string", "description": "Shot-scale label from the production table (e.g. MCU)"},
+        "part": {"enum": ["eyes", "face", "head_and_shoulders", "upper_body", "full_body", "hands", "object"]},
+        "facing": {"enum": ["frontal", "three_quarter", "profile", "back", "any"]},
+        "screen_side": {"enum": ["left", "centre", "right", "any"]},
+        "beat": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "movement": {
+      "type": "object", "required": ["type"], "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["static", "pan", "tilt", "pan_tilt", "roll", "dolly", "track", "pedestal", "crane", "orbit", "zoom", "dolly_zoom", "handheld", "stabilised", "compound"]},
+        "rig": {"enum": ["tripod", "dolly", "slider", "crane", "jib", "stabiliser", "gimbal", "handheld", "drone", "vehicle", "virtual"]},
+        "keyframes": {"type": "array", "items": {"type": "object", "required": ["t_s"], "additionalProperties": false,
+          "properties": {"t_s": {"type": "number", "minimum": 0}, "position_m": {"$ref": "#/$defs/vec3"},
+                         "orientation_deg": {"$ref": "#/$defs/orientation"},
+                         "focal_length_mm": {"type": "number", "exclusiveMinimum": 0}, "ease": {"type": "string"}}}},
+        "motivation": {"type": "string", "description": "The character, action or beat the move follows"},
+        "corrects": {"type": "string", "description": "When the move is a corrective reframe: the defect it targets, with its axis"},
+        "limits": {"type": "object", "additionalProperties": false, "properties": {
+          "max_speed_mps": {"type": "number", "exclusiveMinimum": 0},
+          "max_angular_speed_dps": {"type": "number", "exclusiveMinimum": 0}}},
+        "non_physical": {"type": "boolean", "description": "Declared non-physical style; plausibility checks become information"}
+      }
+    },
+    "departure": {
+      "type": "object", "required": ["check", "decision"],
+      "properties": {"check": {"type": "string"}, "decision": {"type": "string", "description": "Approved decision or canon style rule id with date"}, "note": {"type": "string"}}
+    }
+  }
+}

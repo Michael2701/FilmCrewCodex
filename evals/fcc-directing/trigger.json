@@ -1,0 +1,26 @@
+{
+  "should": [
+    "Break scene 14 into beats and tell me what the audience has to understand at each one",
+    "How should the confrontation in the stairwell be staged so the power shift reads?",
+    "Plan the coverage for the dinner argument so the editor has reactions where they matter",
+    "Prepare the scene package for SC-07 before we do any previs",
+    "The kitchen scene feels flat in the animatic. What is the turning point and how do we play it?",
+    "Write the director's brief for camera, performance and props for the hospital corridor scene",
+    "Where should the neighbour enter from and why does she close the door?",
+    "We keep regenerating S05 and the look still goes wrong. Which upstream decision is broken?",
+    "Decide what the background patrons in the bar are doing during the proposal",
+    "Translate 'she feels trapped' into something the other departments can actually execute"
+  ],
+  "should_not": [
+    "Compute the focal length and camera height for S03 so the seated actor is at eye level",
+    "Check whether the actor's path collides with the table and the door sweep",
+    "Write the facial and hand mechanics for the mother's reaction in beat 3",
+    "Update the continuity ledger: which hand holds the mug after S04?",
+    "Cut the assembly and tighten the rhythm of the second act",
+    "Rewrite the mother's dialogue so it is less on the nose",
+    "Cast a voice for the grandfather and keep it consistent",
+    "Lock the identity reference set for the lead character",
+    "Fix the failing unit test in the render script",
+    "Measure integrated loudness of the final mix"
+  ]
+}

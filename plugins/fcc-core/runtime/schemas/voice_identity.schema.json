@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "voice_identity",
+  "description": "Voice identity spec for one speaking character (owner: fcc-dialogue-voice), built from the fcc-casting-identity voice brief. Identity (who the voice is: timbre, age, accent, pace, register) is kept apart from performance (how a line is read, owned by fcc-performance). Invariants never change without an owner change request; allowed variation is the range a performance may use. Once approved it is canon (rank 2). Consent scope (languages, uses) is checked through fcc-provenance-consent before any take is produced.",
+  "type": "object",
+  "required": ["schema", "character", "version", "status", "source", "identity", "invariants", "allowed_variation", "route", "reference", "consent", "continuity_checks"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.voice_identity@1"},
+    "character": {"type": "string", "pattern": "^CH-[A-Z0-9_-]+$"},
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "options-prepared", "in-review", "approved", "superseded"], "description": "Only the owner moves a spec to approved; the agent prepares options."},
+    "approval_ref": {"type": ["string", "null"], "description": "Owner approval record id; null until approved."},
+    "source": {
+      "type": "object",
+      "required": ["voice_brief"],
+      "properties": {
+        "voice_brief": {"type": "string", "minLength": 1, "description": "fcc-casting-identity voice casting brief ref and version."},
+        "identity_spec": {"type": "string"},
+        "screenplay": {"type": "string"}
+      }
+    },
+    "identity": {
+      "type": "object",
+      "required": ["timbre", "age_impression", "accent_dialect", "languages", "pace", "register"],
+      "properties": {
+        "timbre": {"type": "string", "minLength": 1, "description": "Colour and texture in listening terms (dark, breathy, nasal, gravel)."},
+        "pitch": {"type": "string", "description": "Habitual pitch and range in words; f0_hz optional."},
+        "f0_hz": {"type": "object", "properties": {"median": {"type": "number", "minimum": 0}, "range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}}},
+        "age_impression": {"type": "string", "minLength": 1, "description": "Age the voice reads as (not the actor's age)."},
+        "accent_dialect": {"type": "string", "minLength": 1, "description": "Accent, dialect and its source in canon (region, class, period)."},
+        "languages": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Languages the character speaks on screen (BCP 47 tags)."},
+        "pace": {"type": "object", "required": ["habitual"], "properties": {"habitual": {"type": "string"}, "syllables_per_s": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}}},
+        "register": {"type": "string", "minLength": 1, "description": "Vocal and social register: formal or casual, volume habit, articulation."},
+        "idiolect": {"type": "array", "items": {"type": "string"}, "description": "Habits: fillers, laugh, breath, sentence melody. Words come only from the screenplay."}
+      }
+    },
+    "invariants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "attribute", "value", "check"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^VI-[A-Za-z0-9_.-]+$"},
+          "attribute": {"enum": ["timbre", "pitch", "age_impression", "accent_dialect", "language", "pace", "register", "idiolect", "pronunciation"]},
+          "value": {"type": "string", "minLength": 1},
+          "check": {"type": "string", "description": "How it is checked: speaker-similarity metric (M, calibrated), listening test (J), pronunciation list (D)."}
+        }
+      }
+    },
+    "allowed_variation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["attribute", "range"],
+        "properties": {
+          "attribute": {"type": "string"},
+          "range": {"type": "string", "description": "e.g. whisper to shout; pace slows under stress; hoarse after the fire (story day 3)."},
+          "condition": {"type": "string"}
+        }
+      }
+    },
+    "pronunciation": {
+      "type": "array",
+      "items": {"type": "object", "required": ["term", "say_as"], "properties": {"term": {"type": "string"}, "say_as": {"type": "string"}, "ipa": {"type": "string"}, "source": {"type": "string"}}}
+    },
+    "route": {
+      "type": "object",
+      "required": ["kind"],
+      "description": "How takes are produced. Each route moves authorship and consent differently.",
+      "properties": {
+        "kind": {"enum": ["recorded_performer", "speech_to_speech", "synthesis", "dub", "undecided"]},
+        "capability": {"type": "string", "description": "Capability name, e.g. generation.audio.voice; never a provider."},
+        "performer_id": {"type": "string", "description": "Consent identity id of the human whose voice or performance is used."},
+        "decision_ref": {"type": "string"}
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": ["asset_id", "dry"],
+      "properties": {
+        "asset_id": {"type": "string"},
+        "sha256": {"type": "string"},
+        "duration_s": {"type": "number", "minimum": 0},
+        "dry": {"type": "boolean", "description": "Recorded close and dry; room and mic colour of a reference leak into every line."},
+        "capture": {"type": "string", "description": "Mic, distance, room, 48 kHz/24-bit, noise floor."},
+        "date": {"type": "string"}
+      }
+    },
+    "consent": {
+      "type": "object",
+      "required": ["status", "hand_off"],
+      "properties": {
+        "status": {"enum": ["not_required_synthetic", "pending", "verified", "insufficient", "revoked"]},
+        "consent_ref": {"type": ["string", "null"]},
+        "identities": {"type": "array", "items": {"type": "string"}},
+        "scope": {
+          "type": "object",
+          "properties": {
+            "project": {"type": "string"},
+            "languages": {"type": "array", "items": {"type": "string"}},
+            "uses": {"type": "array", "items": {"type": "string"}, "description": "e.g. dialogue, ADR, trailer, dub, alteration of picture to match audio."},
+            "expires": {"type": "string"}
+          }
+        },
+        "hand_off": {"const": "fcc-provenance-consent"}
+      }
+    },
+    "continuity_checks": {
+      "type": "object",
+      "required": ["speaker_similarity"],
+      "properties": {
+        "speaker_similarity": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": {"enum": ["calibrated", "uncalibrated"]},
+            "metric": {"type": "string"},
+            "threshold": {"type": ["number", "null"]},
+            "calibration_id": {"type": ["string", "null"], "description": "Positive controls (approved takes) and negative controls (the next-closest voice in the cast)."},
+            "next_closest": {"type": "string", "description": "Character id of the most similar other voice; the margin over it is reported."}
+          }
+        },
+        "intelligibility": {"type": "string", "description": "Transcript check against the locked text (word errors listed, not only a rate)."},
+        "listening_review": {"type": "string", "description": "Human comparison against approved takes across scenes (J)."}
+      }
+    },
+    "history": {"type": "array", "items": {"type": "object", "properties": {"version": {"type": "integer"}, "date": {"type": "string"}, "change": {"type": "string"}, "cr": {"type": "string"}}}},
+    "notes": {"type": "string"}
+  }
+}

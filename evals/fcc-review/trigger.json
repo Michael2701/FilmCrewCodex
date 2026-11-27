@@ -1,0 +1,24 @@
+{
+  "should": [
+    "Check the SC-12 shot plan against canon and the director's decisions before we make frames",
+    "Do an independent review of these three start frames for S03-S05",
+    "Is this generated clip acceptable? Look at gaze, identity and continuity",
+    "Audit the assembly of scene 4 for continuity and coverage problems",
+    "Somebody other than the author needs to sign off this blocking plan — review it",
+    "Find what is wrong with this camera plan, classify the findings",
+    "Re-review S02 after the correction to the eyeline",
+    "Give me per-dimension verdicts for the dialogue scene package",
+    "Are there canon violations in the courtroom frames?"
+  ],
+  "should_not": [
+    "Write the camera plan for SC-12",
+    "Fix the mug continuity error in S05",
+    "Measure the loudness of the final mix",
+    "Plan the coverage for the argument scene",
+    "Review my Python pull request",
+    "Rewrite the dialogue in scene 7 to be punchier",
+    "Generate the video for S03",
+    "Build a continuity ledger for scene 12",
+    "Summarise the screenplay"
+  ]
+}

@@ -1,0 +1,47 @@
+# Provenance record — one per generated or derived asset (owner: fcc-provenance-consent)
+# Schema: runtime/schemas/provenance_record.schema.json  ·  validate: python3 -I .fcc/runtime/fcc.py validate provenance_record <file>
+# FIXED = keys and vocabularies; VARIABLE = values. Capture at creation from the instrument's job ledger and the spec.
+# Tool/model names are opaque strings copied from the instrument. Real names of people never appear: use identity ids.
+schema: fcc.provenance_record@1          # FIXED
+record_id: PRV-SC-09__S02-v3             # VARIABLE
+project_id: salt-roads                   # VARIABLE (from .fcc/project.json)
+asset:
+  id: AST-SC09-S02-v3                    # instrument asset id
+  path: media/generated/SC-09/S02_v3.mp4
+  sha256: "0000000000000000000000000000000000000000000000000000000000000000"   # hash of the exact file
+  kind: video                            # FIXED vocabulary: image|video|audio|text|composite|model|other
+  version: 3
+  resolution: 1920x1080
+unit: SC-09/S02
+created: "2026-12-03"
+operation:
+  capability: generation.video.submit    # FCC capability name ('manual' for human work)
+  c2pa_action: c2pa.created              # c2pa.created | c2pa.opened | c2pa.placed | c2pa.edited | c2pa.resized | ...
+  digital_source_type: http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia
+  tool: "<opaque tool string as reported>"
+  tool_version: "<as reported>"
+  job_id: "<instrument job id>"
+  parameters_ref: prep/SC-09/gen/S02_v3.params.json
+spec: {path: prep/SC-09/gen/S02_v3.yaml, sha256: "1111111111111111111111111111111111111111111111111111111111111111"}
+inputs:                                  # every input, by hash; relationship per C2PA ingredient semantics
+  - {role: start_frame, path: prep/SC-09/frames/S02_start_v2.png, sha256: "2222222222222222222222222222222222222222222222222222222222222222",
+     relationship: inputTo, licence: own, real_person: IDN-SKIPPER, provenance_ref: PRV-SC-09__S02-start-v2}
+  - {role: identity_ref, path: refs/IDN-SKIPPER/face_front.png, sha256: "3333333333333333333333333333333333333333333333333333333333333333",
+     relationship: inputTo, licence: licensed, licence_ref: REL-0042, real_person: IDN-SKIPPER}
+  - {role: prompt, path: prep/SC-09/gen/S02_v3.prompt.txt, sha256: "4444444444444444444444444444444444444444444444444444444444444444",
+     relationship: inputTo, licence: own, real_person: null}
+transform_chain:                         # resolution ledger: every scale / crop / re-encode
+  - {step: "conform 25p → 24p", c2pa_action: c2pa.transcoded, from_size: 1920x1080, to_size: 1920x1080, tool: "<opaque>"}
+identities: [IDN-SKIPPER]                # [] only after an input inventory found no real person
+consent_refs: [CNSQ-01, CNS-20261201T090000]
+human_contributions:                     # facts from the responsible humans; never invented
+  - {role: director, kind: direction, description: "beat: skipper coils the rope, looks to the harbour mouth on the second loop", date: "2026-11-30", artifact_ref: prep/SC-09/plan.md#S02}
+  - {role: director, kind: selection, description: "v3 chosen over v1–v2 for the hesitation before the look", date: "2026-12-03"}
+review: {review_ref: reviews/PKT-SC09-S02-v3.md, qc_ref: qc/QC-SC09-S02-v3.yaml, verdict: PASS}
+status: accepted                         # draft | selected (agent pick) | accepted (owner/director) | rejected | superseded
+acceptance: {accepted_by: owner, record: APR-20261203T151200, date: "2026-12-03"}   # null/null until a record exists
+supersedes: PRV-SC-09__S02-v2
+superseded_by: null
+reconstructed_fields: []                 # list any field filled after creation
+disclosure: {ai_generated: true, plan_ref: release/disclosure-plan.md}
+external: {manifest: planned, c2pa_version: "per delivery spec", redactions: [parameters_ref]}

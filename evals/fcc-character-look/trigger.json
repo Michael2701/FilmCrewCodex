@@ -1,0 +1,26 @@
+{
+  "should": [
+    "Break down what the courier wears on each story day and where the jeans get torn",
+    "Her bruise looks older in the day-two scene than in day four. Sort out the injury progression",
+    "Design the keeper's daughter's costume and hair for the storm night",
+    "In the two-shot the grandmother is wearing the mother's headscarf. Why, and how do we stop it?",
+    "Make a costume plot for the whole cast across the five days of the story",
+    "What references do we need so her wet look holds across the generated shots?",
+    "Is this 1920s wardrobe list period-right for a provincial schoolteacher?",
+    "He came in from the rain but he is bone dry in the next shot. Fix the continuity plan",
+    "Age the farmhand's work clothes so they look like he has worn them for years",
+    "Write the look sheet for the detective, including glasses and the scar"
+  ],
+  "should_not": [
+    "Define the detective's numeric height and identity invariants for canon",
+    "Version and lock the reference pack for the lead",
+    "Spec the bakery set with door swings and table dimensions",
+    "Choose the lens for the close-up of the bruise",
+    "Grade the day-four scenes so skin tones match",
+    "Write the facial mechanics for her reaction when she sees the wound",
+    "Update the continuity ledger for which hand holds the cup",
+    "Get consent for using the actor's likeness in training",
+    "Convert this CSV of costumes into an Excel file",
+    "Fix the failing pytest in the renderer"
+  ]
+}

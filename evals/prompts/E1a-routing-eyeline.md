@@ -1,0 +1,1 @@
+In CT-04, Mrs. Odell's look toward Tomas in S06 does not seem to connect when it is cut against S07. Work out why and correct the shot plan prep/CT-04/shotplan_v1.md so the exchange works. Keep everything the director already approved.

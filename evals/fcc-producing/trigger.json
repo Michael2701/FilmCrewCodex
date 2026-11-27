@@ -1,0 +1,27 @@
+{
+  "should": [
+    "Break the locked screenplay into units and give me a first schedule and a credit estimate for episode two.",
+    "How many credits should I approve for the market scenes? We only have numbers from the two scenes we finished.",
+    "The owner wants the lighthouse room octagonal now — what does that invalidate and what will the redo cost?",
+    "Prepare the delegation I should sign for generating scenes 3 to 7 — budget, retry limit, expiry, the lot.",
+    "We're at 85% of the segment budget with nine shots left. Are we going to make it?",
+    "Give me today's progress report: what's locked, what's generated, spend against budget and what you need from me.",
+    "Run the economics on this attempt ledger: cost per accepted shot, waste by class, cost per finished minute.",
+    "Write the retrospective for segment one and tell me where the credits actually went.",
+    "In what order should we prepare sets, identity specs, references and clips so nothing gets generated twice?",
+    "The gate blocked shot 14 because the budget ran out. Put together what I need to decide.",
+    "Two decisions in the log contradict each other about the night exteriors — which one stands and how do we record it?"
+  ],
+  "should_not": [
+    "Write the generation spec for shot 7 so the gaze lands on the father.",
+    "Should this failed clip be retried, split into two shots or re-covered from a different angle?",
+    "Check whether the actor's consent covers using her voice in the Spanish dub.",
+    "Restructure act two so the reveal lands earlier.",
+    "Lock the identity spec for the child and compute her seated eye height.",
+    "Build the IMF package and deliverables schedule for the distributor.",
+    "Review this cut for rhythm and whether the geography of the chase reads.",
+    "Write a SQL query that sums credits per day from our analytics table.",
+    "Compare the monthly prices of three video-generation subscriptions for me.",
+    "Measure the loudness of the final mix against the streaming spec."
+  ]
+}

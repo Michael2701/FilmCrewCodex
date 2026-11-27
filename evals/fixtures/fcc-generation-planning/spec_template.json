@@ -1,0 +1,289 @@
+{
+ "schema": "fcc.generation_spec@1",
+ "unit": "SC-07/S03",
+ "version": 1,
+ "status": "draft",
+ "intent": {
+  "beat": "SC-07.B3",
+  "purpose": "the handoff seals the bargain; CH-B's first look up is the scene's turn",
+  "audience_must_understand": "CH-B now holds the atlas and realises CH-A knew she would come back for it",
+  "coverage_role": "two-shot"
+ },
+ "operation": "video.from-key",
+ "method": {
+  "route": "single",
+  "why": "one continuous handoff reads best in one frame; both faces readable at medium size",
+  "fallback": "split into S03a (CH-A offers, single, exits R) and S03b (CH-B takes, single, enters L)"
+ },
+ "capability": "generation.video.submit",
+ "duration_s": 5.0,
+ "cut_duration_s": 3.5,
+ "handles": {
+  "head_s": 0.5,
+  "tail_s": 0.5
+ },
+ "camera_spec": {
+  "path": "prep/SC-07/camera/S03.json",
+  "sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+ },
+ "start_frame": {
+  "path": "prep/SC-07/frames/S03_start_v2.png",
+  "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+  "approved": "APR-044"
+ },
+ "references": [
+  {
+   "role": "identity",
+   "subject": "CH-A",
+   "path": "refs/CH-A/identity_v3.png",
+   "sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+   "approved": "APR-010"
+  },
+  {
+   "role": "identity",
+   "subject": "CH-B",
+   "path": "refs/CH-B/identity_v2.png",
+   "sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+   "approved": "APR-011"
+  },
+  {
+   "role": "prop",
+   "subject": "PR-book",
+   "path": "refs/props/PR-book_v2.png",
+   "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+   "approved": "APR-031"
+  }
+ ],
+ "world_targets": [
+  {
+   "id": "SH-2",
+   "xyz_m": [
+    2.6,
+    1.9,
+    1.35
+   ],
+   "note": "second shelf behind the counter"
+  }
+ ],
+ "start_state": {
+  "ledger": {
+   "path": "prep/SC-07/continuity_ledger.yaml",
+   "sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+   "shot": "S03"
+  },
+  "present": [
+   "CH-A",
+   "CH-B",
+   "CH-C"
+  ],
+  "in_frame": [
+   "CH-A",
+   "CH-B"
+  ],
+  "items": [
+   {
+    "id": "PR-book",
+    "state": "closed",
+    "holder": null,
+    "hand": null,
+    "location": "SH-2.top"
+   },
+   {
+    "id": "PR-cup",
+    "state": "half full",
+    "holder": null,
+    "hand": null,
+    "location": "counter.left_end"
+   }
+  ],
+  "description": "CH-A at the counter facing CH-B; the atlas still on the shelf behind CH-A; CH-B's hands empty at her sides"
+ },
+ "end_state": {
+  "present": [
+   "CH-A",
+   "CH-B",
+   "CH-C"
+  ],
+  "in_frame": [
+   "CH-A",
+   "CH-B"
+  ],
+  "items": [
+   {
+    "id": "PR-book",
+    "state": "closed",
+    "holder": "CH-B",
+    "hand": "both",
+    "location": null
+   },
+   {
+    "id": "PR-cup",
+    "state": "half full",
+    "holder": null,
+    "hand": null,
+    "location": "counter.left_end"
+   }
+  ],
+  "description": "CH-B holds the closed atlas against her chest with both hands, looking at CH-A"
+ },
+ "beats": [
+  {
+   "id": "B1",
+   "t_start": 0.0,
+   "t_end": 1.2,
+   "who": "CH-A",
+   "action": "turns to the shelf and takes the atlas",
+   "gaze_target": "SH-2",
+   "mechanics": "head then shoulders turn right-to-shelf; right hand closes on the spine; no hurry"
+  },
+  {
+   "id": "B2",
+   "t_start": 1.2,
+   "t_end": 2.6,
+   "who": "CH-A",
+   "action": "brings the atlas across the counter and offers it",
+   "primary": true,
+   "gaze_target": "CH-B",
+   "mechanics": "atlas held flat in the right hand, left hand joins under it at 1.8 s; arms extend at chest height",
+   "trigger": "B1"
+  },
+  {
+   "id": "B3",
+   "t_start": 2.4,
+   "t_end": 3.4,
+   "who": "CH-B",
+   "action": "takes the atlas",
+   "gaze_target": "PR-book",
+   "trigger": "B2",
+   "mechanics": "both hands rise from her sides, close on the cover edges; she draws it to her chest"
+  },
+  {
+   "id": "B4",
+   "t_start": 3.4,
+   "t_end": 4.6,
+   "who": "CH-B",
+   "action": "looks up at CH-A",
+   "gaze_target": "CH-A",
+   "trigger": "B3",
+   "mechanics": "eyes lift first, then a small chin lift; lips part, a short exhale; no smile"
+  }
+ ],
+ "character_behaviour": [
+  {
+   "who": "CH-A",
+   "objective": "let her have it without making a point of it",
+   "register": "restrained",
+   "baseline": "still, weight on the left foot"
+  },
+  {
+   "who": "CH-B",
+   "objective": "get the atlas without showing how much it matters",
+   "register": "guarded",
+   "baseline": "listening, minimal movement"
+  }
+ ],
+ "camera_behaviour": {
+  "move": "static",
+  "motivation": "locked-off two-shot keeps the exchange in one space"
+ },
+ "physical_constraints": [
+  "the atlas is rigid, 0.30 x 0.22 m, needs two hands to hold open; it stays closed",
+  "the counter stays between CH-A and CH-B; nobody walks round it",
+  "the cup stays on the counter's left end untouched"
+ ],
+ "must_not": [
+  "a third person in frame",
+  "the atlas changes size, colour or binding",
+  "CH-B takes the atlas before CH-A offers it"
+ ],
+ "risk_class": "high",
+ "risk_factors": [
+  "two people in frame",
+  "object handoff between two people"
+ ],
+ "anticipated_failures": [
+  {
+   "failure": "hands merge or the atlas passes through a hand at the handoff",
+   "mitigation": "fallback split; handoff direction recorded R>L"
+  },
+  {
+   "failure": "gaze drifts to the lens on B4",
+   "mitigation": "CH-A is 35\u00b0 off the lens axis in the camera spec; if repeated, re-cover B4 as a single"
+  }
+ ],
+ "provider_notes": [
+  {
+   "card": "capability_cards/video-gen-A_2026-11-20.md",
+   "as_of": "2026-11-20",
+   "scope": "two people in frame, medium shot, 5 s, keyframe start",
+   "note": "late execution of the second clause in this configuration",
+   "n": 3,
+   "confidence": "observed_once"
+  }
+ ],
+ "retry_policy": {
+  "limit": 2,
+  "regenerable": [
+   "stochastic-artefact",
+   "minor-motion-glitch",
+   "behaviour-miss"
+  ],
+  "route_upstream": [
+   "spec-defect",
+   "planning-defect",
+   "reference-defect"
+  ]
+ },
+ "estimate": {
+  "unit": "credits",
+  "per_attempt": 25,
+  "attempts_planned": 3,
+  "total": 75,
+  "basis": "bindings.json rate per second x 5 s, card dated 2026-11-20"
+ },
+ "acceptance": [
+  {
+   "id": "AC1",
+   "criterion": "first frame matches the approved start frame",
+   "class": "M"
+  },
+  {
+   "id": "AC2",
+   "criterion": "CH-B ends holding the atlas in both hands (end_state)",
+   "class": "J"
+  },
+  {
+   "id": "AC3",
+   "criterion": "B4 look lands on CH-A, not the lens",
+   "check": "CK-18.M1",
+   "class": "M"
+  },
+  {
+   "id": "AC4",
+   "criterion": "two people only; identities hold for the whole used interval",
+   "check": "CK-22.M1",
+   "class": "M"
+  },
+  {
+   "id": "AC5",
+   "criterion": "the handoff reads at speed against S02 and S04",
+   "check": "CK-21.E1",
+   "class": "E"
+  }
+ ],
+ "identities": [],
+ "provenance": {
+  "author": "fcc-generation-planning",
+  "created": "2026-11-25",
+  "derived_from": [
+   {
+    "path": "prep/SC-07/directing_brief.md",
+    "sha256": "abababababababababababababababababababababababababababababababab"
+   },
+   {
+    "path": "prep/SC-07/performance_spec.yaml",
+    "sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+   }
+  ]
+ }
+}

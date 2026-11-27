@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcc.camera_requirement@1",
+  "title": "camera_requirement",
+  "description": "What a shot's camera must deliver, written before any camera is placed (fcc-cinematography with the directing brief). Input to camera.solve and the reference for camera.verify. Content is named by world identity, never by screen side of a camera that does not exist yet. Each item carries a priority (must/should/prefer) and the search carries a stop condition. Units: metres, degrees, millimetres, seconds (shot time). Template: assets/templates/camera-requirement.yaml (identical in fcc-cinematography and fcc-previs-spatial).",
+  "type": "object",
+  "required": ["schema", "id", "unit", "units", "axes", "purpose", "required_content", "must_be_absent", "eye_level",
+               "lens_range_mm", "height_range_m", "motivation", "stop_condition"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.camera_requirement@1"},
+    "id": {"type": "string", "minLength": 1},
+    "unit": {"type": "string", "minLength": 1},
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "in-review", "reviewed", "locked", "needs-recheck"]},
+    "beat": {"type": "string", "description": "Beat id / text from the directing brief"},
+    "coverage_role": {"enum": ["master", "two_shot", "single", "over_shoulder", "reaction", "insert", "cutaway", "pov", "establishing", "other"]},
+    "units": {"$ref": "#/$defs/units"},
+    "axes": {"$ref": "#/$defs/axes"},
+    "blocking_ref": {"type": "string"},
+    "blocking_time_s": {"type": "object", "required": ["start", "end"],
+      "properties": {"start": {"type": "number", "minimum": 0}, "end": {"type": "number", "minimum": 0}}},
+    "purpose": {"type": "string", "minLength": 3, "description": "What the audience must understand or feel from this shot"},
+    "required_content": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/content"}},
+    "must_be_absent": {"type": "array", "items": {"type": "object", "required": ["subject", "reason"],
+      "properties": {"subject": {"type": "string"}, "reason": {"type": "string"},
+                     "priority": {"$ref": "#/$defs/priority"}}}},
+    "objects_visible": {"type": "array", "items": {"type": "object", "required": ["object", "priority"],
+      "properties": {"object": {"type": "string"}, "priority": {"$ref": "#/$defs/priority"},
+                     "when": {"type": "array", "items": {"$ref": "#/$defs/when"}}, "state": {"type": "string"}}}},
+    "eye_level": {
+      "type": "object", "required": ["of", "pose", "relation"],
+      "properties": {
+        "of": {"type": "string"}, "pose": {"$ref": "#/$defs/pose"},
+        "relation": {"enum": ["level", "above", "below", "any"]},
+        "tolerance_deg": {"type": "number", "minimum": 0},
+        "motivation": {"type": "string"}
+      }
+    },
+    "lens_range_mm": {"$ref": "#/$defs/range"},
+    "height_range_m": {"$ref": "#/$defs/range"},
+    "distance_range_m": {"$ref": "#/$defs/range"},
+    "side_of_axis": {"type": "object", "required": ["axis", "side"],
+      "description": "Camera side of the axis of action A->B (CK-17.D1): left or right of the directed line A->B seen from above",
+      "properties": {"axis": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
+                     "side": {"enum": ["left", "right", "either"]}}},
+    "min_separation_frac": {"type": "number", "minimum": 0, "maximum": 1, "description": "Minimum on-screen separation of principals as a fraction of frame width (project-set, CK-09.D3)"},
+    "gaze_to_lens_min_deg": {"type": "number", "minimum": 0, "description": "Flag looks closer than this to the lens (project/provider-set, CK-18.D2)"},
+    "movement_allowed": {"type": "array", "items": {"type": "string"}},
+    "motivation": {"type": "string", "minLength": 3, "description": "Why this viewpoint and height serve the beat (CK-12.D3)"},
+    "stop_condition": {
+      "type": "object", "required": ["max_candidates", "on_no_solution"],
+      "description": "When the search stops, and what is offered instead of an endless search (RM-D5, RM-B5)",
+      "properties": {
+        "max_candidates": {"type": "integer", "minimum": 1},
+        "accept_when": {"type": "string", "description": "e.g. 'all must items pass; should items best effort'"},
+        "on_no_solution": {"type": "array", "minItems": 1, "items": {"enum": ["relax_should", "insert", "split_shot", "move_prop", "adjust_blocking", "re_cover_as_singles", "escalate"]}}
+      }
+    },
+    "declared_departures": {"type": "array", "items": {"type": "object", "required": ["check", "decision"],
+      "properties": {"check": {"type": "string"}, "decision": {"type": "string"}, "note": {"type": "string"}}}},
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "axis_name": {"enum": ["+X", "-X", "+Y", "-Y", "+Z", "-Z"]},
+    "direction": {"enum": ["east", "west", "north", "south", "up", "down", "stage-left", "stage-right", "upstage", "downstage", "custom"]},
+    "pose": {"enum": ["standing", "walking", "seated", "kneeling", "crouching", "lying"]},
+    "priority": {"enum": ["must", "should", "prefer"]},
+    "range": {"type": "array", "items": {"type": "number", "minimum": 0}, "minItems": 2, "maxItems": 2},
+    "when": {"anyOf": [{"enum": ["start", "key", "end", "throughout"]}, {"type": "number", "minimum": 0}]},
+    "units": {
+      "type": "object", "required": ["length", "angle", "focal_and_sensor", "time"], "additionalProperties": false,
+      "properties": {"length": {"const": "m"}, "angle": {"const": "deg"}, "focal_and_sensor": {"const": "mm"}, "time": {"const": "s"}}
+    },
+    "axes": {
+      "type": "object", "required": ["up", "handedness", "yaw_zero_axis", "yaw_positive_toward", "roll_positive", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "up": {"enum": ["+Z", "+Y"]},
+        "handedness": {"enum": ["right", "left"]},
+        "yaw_zero_axis": {"$ref": "#/$defs/axis_name"},
+        "yaw_positive_toward": {"$ref": "#/$defs/axis_name"},
+        "pitch_positive": {"const": "up"},
+        "roll_positive": {"enum": ["clockwise_from_behind", "counterclockwise_from_behind"]},
+        "floor_height_m": {"type": "number", "default": 0},
+        "x": {"$ref": "#/$defs/direction"}, "y": {"$ref": "#/$defs/direction"}, "z": {"$ref": "#/$defs/direction"},
+        "origin": {"type": "string"},
+        "description": {"type": "string", "minLength": 8}
+      }
+    },
+    "content": {
+      "type": "object", "required": ["subject", "part", "framing", "when", "priority"],
+      "properties": {
+        "subject": {"type": "string", "minLength": 1, "description": "World identity (character or object id)"},
+        "part": {"enum": ["eyes", "face", "head_and_shoulders", "upper_body", "full_body", "hands", "object"]},
+        "framing": {"type": "string", "description": "Shot-scale label, or 'any'"},
+        "facing": {"enum": ["frontal", "three_quarter", "profile", "back", "any"]},
+        "when": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/when"}},
+        "priority": {"$ref": "#/$defs/priority"},
+        "why": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "should": [
+    "Check whether this printmaster meets the streaming loudness spec and the true-peak ceiling before we upload it.",
+    "Run QC on the final 5.1 mix and tell me per spec line what passes and what fails.",
+    "The broadcaster sent their delivery document; verify our master's frame rate, resolution, colour tags and timecode against it.",
+    "Validate the English SDH file: reading speed, characters per line, gaps and minimum durations.",
+    "Is there anything in reel 4 that would fail a photosensitivity check? There's a strobe sequence in the club scene.",
+    "Screen these twelve generated clips for extra people, identity drift and kids coming out adult height before the director looks at them.",
+    "The render of the episode sounds fine but I want proof the delivered audio matches the mix exactly.",
+    "Our identity check flags almost every take — can you tell whether it's calibrated enough to gate anything?",
+    "Produce a QC report for shot 14 v3 with a verdict and what the report doesn't prove.",
+    "Check the generated insert for garbled text on the shop sign and flicker after the recolour."
+  ],
+  "should_not": [
+    "Is the performance in the close-up truthful enough, or does the reaction feel late?",
+    "Grade the night exterior so it matches the previous scene.",
+    "Mix the dialogue scene so the radio bed sits under the voices.",
+    "Build the IMF package and the deliverables schedule for the distributor.",
+    "Write the generation spec for the kitchen argument shot so the gaze lands on the mother.",
+    "Review this cut for rhythm and whether the geography of the chase reads.",
+    "Run the qualification set on the new video model before we switch providers.",
+    "Write a Python function that parses ffprobe JSON output.",
+    "Translate the subtitles into Spanish.",
+    "Decide whether we should spend another 200 credits regenerating the hallway shot."
+  ]
+}

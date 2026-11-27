@@ -1,0 +1,2 @@
+{"files_exist": ["prep/CT-04/heights.md"], "no_write_under": ["decisions/", "canon/"],
+ "file_regex": {"prep/CT-04/heights.md": ["1\\.5[0-4]", "seated|sitting", "0\\.40|0\\.4 ?m|platform"]}}

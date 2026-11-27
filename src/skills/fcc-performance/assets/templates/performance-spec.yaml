@@ -1,0 +1,170 @@
+# performance_spec — one file per scene (owner: fcc-performance). Schema: runtime/schemas/performance_spec.schema.json
+# Validate:  python3 -I .fcc/runtime/fcc.py validate performance_spec <file>
+#            python3 scripts/check_performance_spec.py <file> [--known ledger_entities.json]
+# FIXED   = key names and structure (do not rename; downstream skills, validators and reviewers read them).
+# VARIABLE = values. The values below are a worked example (fictional 1890s coastal drama); replace them.
+# Rules: intention is an action ("to <verb> ..."), never a state; mechanics name what moves or stays still;
+# every look names a world target (character id, CH-ID.part, or a target id) — never "frame left" or "camera";
+# times are seconds from the beat start; a reaction names its stimulus and starts after it.
+# Physical action (fight, fall, throw, struggle, dance): optional beat `action` block with timed phases
+# (preparation/action/reaction/consequence), contact type and sell note, weight, safety logic, split, continuity_out.
+
+schema: fcc.performance_spec@1            # FIXED
+scene: SC-03                              # VARIABLE
+version: 1                                # VARIABLE: increment on every change
+status: draft                             # VARIABLE: draft | in-review | reviewed | locked
+source_versions:                          # VARIABLE: what this spec was derived from
+  screenplay: "SC-03 locked 2026-11-20"
+  scene_package: "SC-03 v2"
+  ledger: "SC-03 ledger v2"
+units: {time: seconds, time_origin: beat_start, distance: metres}   # FIXED
+register:                                 # VARIABLE values, FIXED keys
+  tone: "restrained naturalism; behaviour carried by tasks and looks, not displays"
+  source: "STY-2 (2026-10-02)"
+  scale_rule: "in wide shots the beat is a body action; facial beats only at medium close or closer"
+characters:                               # VARIABLE: everyone who performs in the scene
+  - {id: CH-ADA, name: Ada, behaviour_profile: "profiles/CH-ADA.yaml v1"}
+  - {id: CH-TOMAS, name: Tomas, behaviour_profile: "profiles/CH-TOMAS.yaml v1"}
+targets:                                  # VARIABLE: non-character things a look, stimulus or hand can refer to
+  - {id: OBJ-LETTER, kind: prop, description: "folded letter, one sheet", position_ref: "table T1"}
+  - {id: OBJ-STOVE, kind: object, description: "iron stove, door hinged left", position_ref: "stove S1"}
+  - {id: LOC-DOOR, kind: opening, description: "front door, swings inward", position_ref: "door D1"}
+beats:
+  - id: B1                                # FIXED pattern B<n>
+    shot_refs: [S01, S02]
+    duration_s: 4.0                       # VARIABLE: from evidence
+    timing_source: animatic               # recorded_take | walk_time | animatic | estimate
+    performances:
+      - character: CH-ADA
+        intention: "to finish reading before anyone sees"
+        action_verb: hide
+        subtext: "the letter is the first thing that is only hers"
+        stimulus: {source: LOC-DOOR, description: "door latch rattles", at_s: 2.2}
+        reaction:
+          description: "eyes leave the page to the door; the hand slides the letter under her forearm"
+          onset_s: 2.5
+          kind: held_back
+        gaze:
+          - {target: OBJ-LETTER, from_s: 0.0, to_s: 2.5, mode: hold}
+          - {target: LOC-DOOR, from_s: 2.5, to_s: 4.0, mode: look}
+        mechanics:
+          face: "lips move slightly with the words; at the latch, brows lift a few millimetres and settle"
+          body: "elbows on the table, shoulders forward over the page; at the latch, weight shifts back"
+          hands: "right fingertips follow the lines; left hand flattens the fold; at 2.6 s right forearm covers the sheet"
+          breath: "holds a short inhale at the latch, releases on the door opening"
+        interactions:
+          - {object: OBJ-LETTER, hand: left, action: hold, surface: "table T1", from_s: 0.0, to_s: 4.0}
+        continuity_in: {posture: "seated at T1, leaning in", props: {OBJ-LETTER: "left hand, on table"}, energy: low}
+        continuity_out: {posture: "seated at T1, upright", props: {OBJ-LETTER: "under right forearm"}, energy: medium}
+        scale_note: "S02 medium close: the brow lift reads; S01 wide: the forearm cover carries the beat"
+      - character: CH-TOMAS
+        intention: "to get out of the storm and see who is awake"
+        stimulus: {source: internal, description: "cold, wet, the wind at his back", at_s: 0.0}
+        reaction: {description: "pushes the door shut with his shoulder before he looks up", onset_s: 2.6}
+        gaze:
+          - {target: LOC-DOOR, from_s: 2.6, to_s: 3.2, mode: glance}
+          - {target: CH-ADA, from_s: 3.2, to_s: 4.0, mode: look}
+        mechanics:
+          face: "squints against the draught; water drips from the brim; no expression change when he sees her"
+          body: "enters head down, shoulder into the door; stops one step inside"
+          hands: "left hand on the latch, right hand pulls off his cap"
+        interactions:
+          - {object: LOC-DOOR, hand: left, action: operate, from_s: 2.2, to_s: 3.2}
+        continuity_in: {posture: "outside, behind closed door", hands: "free", energy: medium}
+        continuity_out: {posture: "standing inside D1", hands: "cap in right hand", energy: medium}
+  - id: B2
+    shot_refs: [S03, S04]
+    duration_s: 5.5
+    timing_source: estimate               # replace with recorded_take when the line is recorded
+    performances:
+      - character: CH-TOMAS
+        intention: "to make her tell him without asking twice"
+        action_verb: corner
+        stimulus: {source: OBJ-LETTER, description: "the corner of paper under her arm", at_s: 0.0}
+        reaction: {description: "his look drops to the paper and stays there; then the line", onset_s: 0.3}
+        gaze:
+          - {target: OBJ-LETTER, from_s: 0.3, to_s: 1.5, mode: hold}
+          - {target: CH-ADA.eyes, from_s: 1.5, to_s: 5.5, mode: hold}
+        mechanics:
+          face: "jaw set, mouth closed until the line; no blink while she answers"
+          body: "does not move toward her; weight on the back foot"
+          hands: "cap held still at his side"
+        speech:
+          lines: [L1]
+          delivery: "quiet, even; the question is a statement"
+          pauses: [{after: "Who", duration_s: 0.4}]
+        listening: "holds her eyes through her answer; no nod"
+        continuity_in: {posture: "standing inside D1", hands: "cap in right hand", energy: medium}
+        continuity_out: {posture: "standing inside D1", hands: "cap in right hand", energy: medium}
+      - character: CH-ADA
+        intention: "to close the subject before it opens"
+        action_verb: deflect
+        subtext: "she knows he already saw it"
+        stimulus: {source: L1, description: "his question", at_s: 1.5}
+        reaction: {description: "answers before he finishes looking; folds the letter once", onset_s: 3.0}
+        gaze:
+          - {target: CH-TOMAS.eyes, from_s: 1.5, to_s: 3.0, mode: hold}
+          - {target: OBJ-LETTER, from_s: 3.0, to_s: 5.5, mode: avoid, note: "eyes on her own hands, not on him"}
+        mechanics:
+          face: "mouth closes on the line; eyelids lower to the paper"
+          body: "sits upright, shoulders square to the table"
+          hands: "both hands fold the sheet once along the crease and press it flat"
+        speech: {lines: [L2], delivery: "light, too quick"}
+        interactions:
+          - {object: OBJ-LETTER, hand: both, action: hold, surface: "table T1", from_s: 3.0, to_s: 5.5}
+        continuity_in: {posture: "seated at T1, upright", props: {OBJ-LETTER: "under right forearm"}, energy: medium}
+        continuity_out: {posture: "seated at T1, upright", props: {OBJ-LETTER: "both hands, folded"}, energy: medium}
+  - id: B3                                # beat with physical action: the optional `action` block (references/action-design.md)
+    shot_refs: [S05]
+    duration_s: 3.0
+    timing_source: estimate               # action beats: replace with a rehearsal or reference-take timing
+    action:                               # OPTIONAL; FIXED keys, VARIABLE values; times from the beat start
+      kind: struggle                      # fight | fall | stunt | throw | chase | dance | athletic | struggle | other
+      performers: [CH-TOMAS, CH-ADA]
+      phases:                             # listed in time order; every reaction/consequence follows an action
+        - {phase: preparation, by: CH-TOMAS, t_start: 0.3, t_end: 0.8, mechanics: "two steps to the table; shoulders drop and weight comes forward before the arm moves"}
+        - {phase: action, by: CH-TOMAS, t_start: 0.8, t_end: 1.2, mechanics: "left hand closes on her right wrist from above; short, low pull toward himself"}
+        - {phase: reaction, by: CH-ADA, t_start: 1.0, t_end: 1.6, mechanics: "pulls the wrist back from the shoulder, not the hand; chair scrapes back; his arm follows until he lets go"}
+        - {phase: consequence, by: CH-TOMAS, t_start: 1.6, t_end: 3.0, mechanics: "his forward weight lands on his left palm on the table edge; neither moves"}
+      contact:
+        type: contact                     # contact | non-contact | cheat
+        sell_angle_note: "real grip with controlled force; S05 from the stove side so wrist, fist and the release read; no cut hides the release"
+      weight_and_momentum: "he is heavier and moving, she is seated and anchored: she wins by leverage toward her body, not strength; his momentum carries him into the table after the release"
+      safety_note: "a coordinator would rehearse this as an open-hand hold the receiver leads, no twist; so on screen no joint torsion and no lifting her from the chair"
+      split_for_generation:               # agreed with fcc-generation-planning; one main movement per piece
+        - {piece: "approach and grab", phases: [preparation, action], shot_ref: S05, t_start: 0.3, t_end: 1.2}
+        - {piece: "pull free and release", phases: [reaction, consequence], shot_ref: S05, t_start: 1.0, t_end: 3.0, method: "continue from the last frame of the previous piece"}
+      continuity_out: {injury: "red mark on Ada's right wrist from the next close shot on", props: "OBJ-LETTER in Ada's right fist", wardrobe: "Ada's right cuff pushed up"}
+    performances:
+      - character: CH-TOMAS
+        intention: "to take the letter before she can put it away"
+        action_verb: seize
+        stimulus: {source: OBJ-LETTER, description: "she presses the folded letter flat", at_s: 0.0}
+        reaction: {description: "two steps to the table; his left hand closes on her wrist", onset_s: 0.3}
+        gaze:
+          - {target: OBJ-LETTER, from_s: 0.3, to_s: 1.6, mode: hold}
+          - {target: CH-ADA.eyes, from_s: 1.6, to_s: 3.0, mode: look}
+        mechanics:
+          face: "jaw set; eyes on the letter, not on her, until she is free"
+          body: "two quick steps, weight onto the front foot as he reaches; after the release his weight rocks onto the table"
+          hands: "left hand grips her right wrist, then opens; cap stays in the right hand"
+        interactions:
+          - {object: CH-ADA, hand: left, action: grasp, from_s: 0.8, to_s: 1.6}
+        continuity_in: {posture: "standing inside D1", hands: "cap in right hand", energy: medium}
+        continuity_out: {posture: "standing at T1, left palm on the table edge", hands: "cap in right hand", energy: high}
+      - character: CH-ADA
+        intention: "to keep the letter without giving him a fight"
+        action_verb: withhold
+        stimulus: {source: CH-TOMAS, description: "his hand closes on her wrist", at_s: 0.8}
+        reaction: {description: "pulls the wrist back toward her chest; the letter stays in her fist", onset_s: 1.0, kind: visible}
+        gaze:
+          - {target: CH-TOMAS.hands, from_s: 0.8, to_s: 1.6, mode: hold}
+          - {target: CH-TOMAS.eyes, from_s: 1.6, to_s: 3.0, mode: hold}
+        mechanics:
+          face: "mouth closes; eyes stay on his hand until she is free, then lift to his eyes"
+          body: "pulls back from the shoulder; the chair scrapes back; weight drops into the chair"
+          hands: "right fist closes on the folded letter; left palm pushes against the table edge"
+        interactions:
+          - {object: OBJ-LETTER, hand: right, action: hold, from_s: 0.0, to_s: 3.0}
+        continuity_in: {posture: "seated at T1, upright", props: {OBJ-LETTER: "both hands, folded"}, energy: medium}
+        continuity_out: {posture: "seated at T1, pushed back from the table", props: {OBJ-LETTER: "right fist, against her chest"}, energy: high, wardrobe_state: "right cuff pushed up"}

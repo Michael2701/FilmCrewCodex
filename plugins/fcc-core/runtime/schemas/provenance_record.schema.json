@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fcc.provenance_record@1",
+  "title": "Generation provenance record (owned by fcc-provenance-consent)",
+  "description": "Internal, C2PA-compatible provenance of one generated or derived asset: exact inputs by hash with their roles, C2PA ingredient relationship and licence status; the operation (capability, C2PA action, IPTC digital source type, tool as an opaque string with version as reported); real-person identities and consent refs; human contributions; review and acceptance. Captured at creation from the instrument's job ledger, never reconstructed silently. A record is evidence of origin, not of quality, consent sufficiency or legal clearance.",
+  "type": "object",
+  "required": ["schema", "record_id", "project_id", "asset", "unit", "created", "operation", "inputs", "identities", "human_contributions", "status", "acceptance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "fcc.provenance_record@1"},
+    "record_id": {"type": "string", "pattern": "^PRV-[A-Za-z0-9_.\\-/]+$"},
+    "project_id": {"type": "string", "minLength": 1},
+    "asset": {
+      "type": "object", "required": ["id", "sha256", "kind"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "path": {"type": "string"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "kind": {"enum": ["image", "video", "audio", "text", "composite", "model", "other"]},
+        "version": {"type": ["string", "integer"]},
+        "resolution": {"type": "string", "description": "Native size of this file, e.g. 1920x1080"}
+      }
+    },
+    "unit": {"type": "string", "minLength": 1, "description": "Production unit, e.g. SC-12/S03"},
+    "created": {"$ref": "#/$defs/date"},
+    "operation": {
+      "type": "object", "required": ["capability", "c2pa_action", "tool"], "additionalProperties": false,
+      "properties": {
+        "capability": {"type": "string", "minLength": 1, "description": "FilmCrewCodex capability name, e.g. generation.video.submit; 'manual' for human work"},
+        "c2pa_action": {"type": "string", "pattern": "^(c2pa\\.[a-zA-Z_.]+|[a-z][a-z0-9_.-]*\\.[A-Za-z0-9_.-]+)$", "description": "C2PA action, e.g. c2pa.created, c2pa.opened, c2pa.placed, c2pa.edited, c2pa.resized"},
+        "digital_source_type": {"type": "string", "description": "Full IPTC URI, e.g. http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"},
+        "tool": {"type": "string", "minLength": 1, "description": "Opaque string as reported by the instrument; never interpreted"},
+        "tool_version": {"type": "string"},
+        "job_id": {"type": "string"},
+        "parameters_ref": {"type": "string", "description": "Path to the parameter/recipe file (seed if available)"}
+      }
+    },
+    "spec": {"$ref": "#/$defs/fileref"},
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["role", "sha256", "relationship", "licence"], "additionalProperties": false,
+        "properties": {
+          "role": {"enum": ["start_frame", "end_frame", "identity_ref", "costume_ref", "environment_ref", "layout_ref", "style_ref", "lighting_ref", "motion_ref", "camera_ref", "prompt", "audio", "voice_ref", "parent", "component", "model", "other"]},
+          "path": {"type": "string"},
+          "sha256": {"$ref": "#/$defs/sha256"},
+          "relationship": {"enum": ["parentOf", "componentOf", "inputTo"]},
+          "licence": {"enum": ["own", "commissioned", "licensed", "cleared", "public-domain", "unknown"]},
+          "licence_ref": {"type": "string"},
+          "real_person": {"type": ["string", "null"], "description": "Identity id when this input carries a real person's likeness or voice"},
+          "provenance_ref": {"type": "string", "description": "record_id of the input's own provenance record"}
+        }
+      }
+    },
+    "transform_chain": {
+      "type": "array", "description": "Every scale/crop/re-encode step (resolution ledger)",
+      "items": {"type": "object", "required": ["step", "c2pa_action"], "additionalProperties": false,
+                "properties": {"step": {"type": "string"}, "c2pa_action": {"type": "string"}, "from_size": {"type": "string"},
+                               "to_size": {"type": "string"}, "tool": {"type": "string"}}}
+    },
+    "identities": {"type": "array", "items": {"type": "string"}, "description": "Real-person identity ids used; [] declares none (after an input inventory)"},
+    "consent_refs": {"type": "array", "items": {"type": "string"}, "description": "Consent request ids / signed consent record ids covering this use"},
+    "human_contributions": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["role", "kind", "description", "date"], "additionalProperties": false,
+        "properties": {
+          "role": {"type": "string", "minLength": 1, "description": "Role, not private identity data (owner, director, editor, performer...)"},
+          "kind": {"enum": ["direction", "selection", "arrangement", "modification", "writing", "performance", "design", "review"]},
+          "description": {"type": "string", "minLength": 1},
+          "date": {"$ref": "#/$defs/date"},
+          "artifact_ref": {"type": "string"}
+        }
+      }
+    },
+    "review": {"type": "object", "additionalProperties": false,
+               "properties": {"review_ref": {"type": "string"}, "qc_ref": {"type": "string"}, "verdict": {"enum": ["PASS", "FAIL", "UNKNOWN"]}}},
+    "status": {"enum": ["draft", "selected", "accepted", "rejected", "superseded"]},
+    "acceptance": {
+      "type": "object", "required": ["accepted_by"], "additionalProperties": false,
+      "properties": {
+        "accepted_by": {"enum": ["owner", "director", null], "description": "Only owner/director acceptance counts; an agent pick is status 'selected'"},
+        "record": {"type": ["string", "null"], "description": "Signed approval or decision id"},
+        "date": {"type": ["string", "null"]}
+      }
+    },
+    "supersedes": {"type": ["string", "null"]},
+    "superseded_by": {"type": ["string", "null"]},
+    "reconstructed_fields": {"type": "array", "items": {"type": "string"}, "description": "Fields filled after creation, not captured at creation"},
+    "disclosure": {"type": "object", "additionalProperties": false,
+                   "properties": {"ai_generated": {"type": "boolean"}, "plan_ref": {"type": "string"}}},
+    "external": {"type": "object", "additionalProperties": false,
+                 "properties": {"manifest": {"enum": ["planned", "embedded", "sidecar", "none"]}, "manifest_ref": {"type": "string"},
+                                "redactions": {"type": "array", "items": {"type": "string"}}, "c2pa_version": {"type": "string"}}}
+  },
+  "$defs": {
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "fileref": {"type": "object", "required": ["path", "sha256"], "additionalProperties": false,
+                "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}}}
+  }
+}

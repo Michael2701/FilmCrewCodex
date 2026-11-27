@@ -1,0 +1,26 @@
+{
+  "should": [
+    "Before we spend anything on the diner scene, work out what angles we need so it can actually be cut — singles, reactions, inserts, the lot.",
+    "Do these shot durations leave room for her reaction after 'I sold the house'? Some of them look too tight.",
+    "Cut the accepted clips for scene 14 into a first assembly and tell me where the cut doesn't work.",
+    "Review the animatic of the station sequence for cuttability: jump cuts, repetition, whether the eyelines meet.",
+    "The director wants to hold longer on the widow after the verdict. Make that change and nothing else, and show me what changed.",
+    "We keep losing track of where everyone is during the stand-off. Can you fix the geography in the edit?",
+    "Which takes should we use for the argument? Lines start late in most of the generated clips.",
+    "Is the pacing of the final act working, or is it wall-to-wall intensity?",
+    "Prepare the turnover for sound and colour from cut v7.",
+    "The handoff shot keeps failing — plan coverage so we can cut around it instead of retrying."
+  ],
+  "should_not": [
+    "Decide where the characters stand and why for the kitchen confrontation.",
+    "Choose the lens and camera height for the close-up of the boy at the table.",
+    "Track which hand holds the cup in every shot of scene 9.",
+    "Grade the night exterior so it matches the previous scene.",
+    "Mix the dialogue so the radio bed sits under the voices.",
+    "Check the master's loudness and caption timing against the distributor spec.",
+    "Write the generation spec for the close-up so her gaze lands on the door.",
+    "Rewrite the dialogue in scene 3 so it's punchier.",
+    "Write a Python script that concatenates MP4 files with ffmpeg.",
+    "Score this cut out of ten for the festival submission form."
+  ]
+}

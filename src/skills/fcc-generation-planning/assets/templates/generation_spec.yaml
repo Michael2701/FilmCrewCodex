@@ -1,0 +1,96 @@
+# fcc.generation_spec@1 — one generated unit (owner: fcc-generation-planning)
+# Schema: runtime/schemas/generation_spec.schema.json · check: scripts/check_generation_spec.py --root <project>
+# validate: python3 -I .fcc/runtime/fcc.py validate generation_spec <file>
+# FIXED    = keys and vocabularies (operation, roles, failure classes, risk classes, camera moves).
+# VARIABLE = project values, derived from locked upstream artifacts (directing brief, ledger, camera spec, performance
+#            spec, reference pack). Never invent them here; if an upstream value is missing, mark the gap and stop.
+# Provider syntax and prompt text are NOT here: they are T5 project data derived from this spec. Provider limits are
+# dated T4 notes (provider_notes), never rules. Times: seconds from the clip's first frame.
+schema: fcc.generation_spec@1                     # FIXED
+unit: SC-07/S03                                   # VARIABLE: unit id as in production state
+version: 1                                        # VARIABLE: bump on every change; re-lock after review
+status: draft                                     # FIXED vocabulary: draft | reviewed | locked | superseded
+intent:                                           # VARIABLE: from the directing brief (do not restate as adjectives)
+  beat: SC-07.B3
+  purpose: "the handoff seals the bargain; CH-B's first look up is the scene's turn"
+  audience_must_understand: "CH-B now holds the atlas and realises CH-A knew she would come back for it"
+  coverage_role: two-shot
+operation: video.from-key                         # FIXED vocabulary (research 06 §7)
+method:
+  route: single                                   # single | split | re-cover | insert | composite | plate-plus-generation | still-only
+  why: "one continuous handoff reads best in one frame; both faces readable at medium size"
+  fallback: "split into S03a (CH-A offers, single, exits R) and S03b (CH-B takes, single, enters L)"
+capability: generation.video.submit               # FIXED: the bound paid capability (gated)
+duration_s: 5.0                                   # VARIABLE: generated length
+cut_duration_s: 3.5                               # VARIABLE: planned on-screen length (from the timeline/animatic)
+handles: {head_s: 0.5, tail_s: 0.5}               # VARIABLE: generated length >= cut + handles
+camera_spec: {path: prep/SC-07/camera/S03.json, sha256: "5555555555555555555555555555555555555555555555555555555555555555"}
+start_frame: {path: prep/SC-07/frames/S03_start_v2.png, sha256: "6666666666666666666666666666666666666666666666666666666666666666", approved: APR-044}
+references:                                       # VARIABLE: role-labelled, approved, capped set
+  - {role: identity, subject: CH-A, path: refs/CH-A/identity_v3.png, sha256: "7777777777777777777777777777777777777777777777777777777777777777", approved: APR-010}
+  - {role: identity, subject: CH-B, path: refs/CH-B/identity_v2.png, sha256: "8888888888888888888888888888888888888888888888888888888888888888", approved: APR-011}
+  - {role: prop, subject: PR-book, path: refs/props/PR-book_v2.png, sha256: "3333333333333333333333333333333333333333333333333333333333333333", approved: APR-031}
+world_targets:                                    # VARIABLE: places looked at or acted on that are not people/items
+  - {id: SH-2, xyz_m: [2.60, 1.90, 1.35], note: "second shelf behind the counter"}
+start_state:                                      # VARIABLE: from the continuity ledger state_in (before the event)
+  ledger: {path: prep/SC-07/continuity_ledger.yaml, sha256: "9999999999999999999999999999999999999999999999999999999999999999", shot: S03}
+  present: [CH-A, CH-B, CH-C]                     # presence: CH-C is in the back room, off screen
+  in_frame: [CH-A, CH-B]                          # visibility: who must be seen
+  items:
+    - {id: PR-book, state: closed, holder: null, hand: null, location: SH-2.top}
+    - {id: PR-cup, state: half full, holder: null, hand: null, location: counter.left_end}
+  description: "CH-A at the counter facing CH-B; the atlas still on the shelf behind CH-A; CH-B's hands empty at her sides"
+end_state:
+  present: [CH-A, CH-B, CH-C]
+  in_frame: [CH-A, CH-B]
+  items:
+    - {id: PR-book, state: closed, holder: CH-B, hand: both, location: null}
+    - {id: PR-cup, state: half full, holder: null, hand: null, location: counter.left_end}
+  description: "CH-B holds the closed atlas against her chest with both hands, looking at CH-A"
+beats:                                            # VARIABLE: one primary action; observable mechanics; world-term gaze
+  - {id: B1, t_start: 0.0, t_end: 1.2, who: CH-A, action: "turns to the shelf and takes the atlas", gaze_target: SH-2,
+     mechanics: "head then shoulders turn right-to-shelf; right hand closes on the spine; no hurry"}
+  - {id: B2, t_start: 1.2, t_end: 2.6, who: CH-A, action: "brings the atlas across the counter and offers it", primary: true,
+     gaze_target: CH-B, mechanics: "atlas held flat in the right hand, left hand joins under it at 1.8 s; arms extend at chest height", trigger: B1}
+  - {id: B3, t_start: 2.4, t_end: 3.4, who: CH-B, action: "takes the atlas", gaze_target: PR-book, trigger: B2,
+     mechanics: "both hands rise from her sides, close on the cover edges; she draws it to her chest"}
+  - {id: B4, t_start: 3.4, t_end: 4.6, who: CH-B, action: "looks up at CH-A", gaze_target: CH-A, trigger: B3,
+     mechanics: "eyes lift first, then a small chin lift; lips part, a short exhale; no smile"}
+character_behaviour:                              # VARIABLE: from the performance spec
+  - {who: CH-A, objective: "let her have it without making a point of it", register: restrained, baseline: "still, weight on the left foot"}
+  - {who: CH-B, objective: "get the atlas without showing how much it matters", register: guarded, baseline: "listening, minimal movement"}
+camera_behaviour: {move: static, motivation: "locked-off two-shot keeps the exchange in one space"}
+physical_constraints:                             # VARIABLE: what physics and canon require
+  - "the atlas is rigid, 0.30 x 0.22 m, needs two hands to hold open; it stays closed"
+  - "the counter stays between CH-A and CH-B; nobody walks round it"
+  - "the cup stays on the counter's left end untouched"
+must_not:                                         # review criteria (not negative prompt text)
+  - "a third person in frame"
+  - "the atlas changes size, colour or binding"
+  - "CH-B takes the atlas before CH-A offers it"
+risk_class: high                                  # FIXED vocabulary: low | medium | high | very-high
+risk_factors: ["two people in frame", "object handoff between two people"]
+anticipated_failures:
+  - {failure: "hands merge or the atlas passes through a hand at the handoff", mitigation: "fallback split; handoff direction recorded R>L"}
+  - {failure: "gaze drifts to the lens on B4", mitigation: "CH-A is 35° off the lens axis in the camera spec; if repeated, re-cover B4 as a single"}
+provider_notes:                                   # VARIABLE: dated, scoped T4 observations from the project's cards
+  - {card: capability_cards/video-gen-A_2026-11-20.md, as_of: "2026-11-20", scope: "two people in frame, medium shot, 5 s, keyframe start",
+     note: "late execution of the second clause in this configuration", n: 3, confidence: observed_once}
+retry_policy:
+  limit: 2                                        # VARIABLE: <= delegation retry_limit - 1
+  regenerable: [stochastic-artefact, minor-motion-glitch, behaviour-miss]   # FIXED vocabulary
+  route_upstream: [spec-defect, planning-defect, reference-defect]
+estimate: {unit: credits, per_attempt: 25, attempts_planned: 3, total: 75, basis: "bindings.json rate per second x 5 s, card dated 2026-11-20"}
+acceptance:                                       # what the attempt review checks, by check class
+  - {id: AC1, criterion: "first frame matches the approved start frame", class: M}
+  - {id: AC2, criterion: "CH-B ends holding the atlas in both hands (end_state)", class: J}
+  - {id: AC3, criterion: "B4 look lands on CH-A, not the lens", check: CK-18.M1, class: M}
+  - {id: AC4, criterion: "two people only; identities hold for the whole used interval", check: CK-22.M1, class: M}
+  - {id: AC5, criterion: "the handoff reads at speed against S02 and S04", check: CK-21.E1, class: E}
+identities: []                                    # VARIABLE: real-person identity ids used; [] declares none
+provenance:
+  author: fcc-generation-planning
+  created: "2026-11-25"
+  derived_from:
+    - {path: prep/SC-07/directing_brief.md, sha256: "abababababababababababababababababababababababababababababababab"}
+    - {path: prep/SC-07/performance_spec.yaml, sha256: "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"}

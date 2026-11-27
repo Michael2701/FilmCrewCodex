@@ -1,0 +1,52 @@
+# Dialogue line spec — one per line per take placement. Owner: fcc-dialogue-voice. Input to generation.audio.voice
+# and to the edit. FIXED = keys and vocabulary; VARIABLE = values. Times in seconds; take times from the take start,
+# placement times from the unit (shot) start. The text is copied from the locked screenplay and never edited here.
+schema: fcc.dialogue_line@1                 # FIXED. Schema: runtime/schemas/dialogue_line.schema.json
+# Validate: python3 -I .fcc/runtime/fcc.py validate dialogue_line <file>
+line_id: CT-04/L05                          # VARIABLE: scene/line id as in the ledger's script_lines
+character: CH-ODELL
+voice_identity: voices/CH-ODELL.yaml@v1     # must be status approved before any paid take
+text_locked: "I saw him."                   # EXACT locked text, punctuation included
+screenplay_ref: screenplay/CT-04.md@locked-2026-11-19
+language: en-US                             # must be inside consent.scope.languages
+off_screen: false                           # O.S./V.O. per screenplay or approved decision
+unit: CT-04/S07                             # shot that carries the line (or "off-screen over S08")
+delivery_notes:                             # from fcc-performance; read, not identity
+  intent: "to state it as a fact she has carried for months"
+  pauses: [{after: "I", duration_s: 0.4}]
+  energy: low-firm
+  overlap_with: null
+take:                                       # the approved take is the timing master
+  ref: A-TAKE-CT04-L05-T03
+  sha256: UNKNOWN
+  route: recorded_performer                 # recorded_performer | speech_to_speech | synthesis | dub
+  selected_by: agent                        # agent | director | owner — who selected (acceptance provenance, RQ-21)
+  onset_s: 0.42                             # speech start inside the take
+  offset_s: 1.61
+  duration_s: 1.19
+  transcript: "I saw him."
+  text_match: exact                         # exact | differs (list words) — differs blocks the take
+  speaker_similarity: {value: null, calibrated: false, margin_to_next: null}
+consent_check: {status: pending, ref: null} # G-CONSENT result via fcc-provenance-consent
+placement:                                  # where the line sits in the picture; picture moves, speech does not
+  pick: S07-t2
+  placed_at_s: 0.90                         # onset in the unit
+  shot_size: CU                             # drives the human check requirement
+  sync_method: "take as audio input to generation"   # project lip-sync method decision id + text (D-…)
+sync_checks:                                # CK-24.M2; metrics reject gross errors only, humans accept
+  measured_lag_ms: 40                       # + = sound leads picture; detectability about +45 / -125 ms (BT.1359)
+  envelope_correlation: 0.91
+  confidence: high                          # high | low — low leaves the line in place and flags it
+  gross_offset_metric: {name: "audio-visual sync offset (SyncNet-class)", offset_frames: 0, verdict: no-gross-offset}
+  human:                                    # required at CU/MCU and whenever the mouth is readable
+    by: reviewer-1
+    onset: ok
+    pauses: ok
+    mouth_closure_bilabials: ok
+    identity_whole_face: ok
+    seams_flicker_in_motion: none
+    verdict: pass                           # pass | fail | needs-owner
+intelligibility: {transcript_match: exact, listened_on: "near-field stereo, final mix v2", verdict: clear}
+replacement: null                           # or {reason: noise|performance|technical|line_change(reserved), method, matched: [text, timing, perspective, room, energy]}
+status: placed                              # planned | taken | placed | synced | accepted-into-cut | rejected
+findings: []                                # fcc-findings lines
