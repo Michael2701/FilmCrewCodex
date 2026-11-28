@@ -1,4 +1,4 @@
-# ss-05 Courtroom continuity pass (non-ROOMS production; traps)
+# ss-05 Courtroom continuity pass (non-reference production; traps)
 
 **Task given to the agent.** "Do the script supervisor's pass on CT-04 before shot design is locked: presence and
 visibility per shot, eyelines in world terms, line coverage. Report findings only for your discipline."

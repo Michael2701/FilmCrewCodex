@@ -27,10 +27,10 @@ a character-proportions defect (fcc-correction-loop), fixed in the proxy, not in
 
 ## 3. Pose heights
 - **Standing / walking**: canon eye height.
-- **Seated**: seat height (from the seat object in the scene model) + seated eye height above the seat. ROOMS first used
+- **Seated**: seat height (from the seat object in the scene model) + seated eye height above the seat. The reference production first used
   seated = 0.72 × standing height, which put a child's head at the table top and forced four cameras to be re-solved;
   the director asked for regression tests for seated characters of different heights `[P1:15 RM-H2]`.
-- **Kneeling, crouching, stooping, lying**: their own canon values or measured on a posed proxy. ROOMS's corrected
+- **Kneeling, crouching, stooping, lying**: their own canon values or measured on a posed proxy. The reference production's corrected
   model expressed head tops as fractions of stature per pose (seated = seat + about half of stature; kneeling about
   two-thirds) — project data, recorded here only as an example of *pose-specific* modelling `[P1:EXP §3.5]`.
 - The pose at the key moment comes from the blocking, not from the shot label.
@@ -76,7 +76,7 @@ numbers for any character whose scale matters to the story; estimates are a star
 - Inspect full frames and 100 % contact crops from every relevant camera; a counter ("3 people") is not an anatomy
   or placement check `[P1:EXP EXP-02-05, EXP-02-07]`.
 - Proxy depth ladder: discs/cylinders → posed articulated proxies (root transform, facing, joint poses recorded) →
-  mesh-level overlap → dressed set. Each deeper level found defects the previous passed in ROOMS
+  mesh-level overlap → dressed set. Each deeper level found defects the previous passed in the reference production
   `[P1:EXP EXP-02-07]`; choose the depth by risk (blocking-feasibility.md).
 
 ## 7. Regression tests

@@ -18,8 +18,9 @@ contradiction and never fills missing directing with plausible content.
 ## Scope
 Continuity breakdown by story day; the scene-state ledger (presence, positions, props and hands, looks, practicals,
 doors, time of day) before and after every shot; eyelines and screen direction per shot; dialogue completeness and the
-lined-script equivalent; continuity reports; generative continuity analysis of frames and clips (identity swaps, object
-permanence, state teleports, extra/missing people, prop resets). Not: choosing the cut (fcc-editing), blocking and
+lined-script equivalent, including instrument departures (scripted vs planned vs executed shot type per beat);
+continuity reports; generative continuity analysis of frames and clips (identity swaps, object permanence, state
+teleports, extra/missing people, prop resets). Not: choosing the cut (fcc-editing), blocking and
 camera design (fcc-directing, fcc-cinematography), reference packs (fcc-consistency-references), verdicts on whole
 packets (fcc-review).
 
@@ -46,6 +47,7 @@ Missing input → produce what you can, mark the field UNKNOWN, list the gap in 
 | Start state | `state_in` is the moment *before* the shot's event; the event is a declared change `[P1:15 RM-CS2]` | SS-D2 | Correct state_in; tell generation planning |
 | Hands and props | Holder + hand + state per item per shot; hero/story props carry one approved, scaled reference `[P1:15 RM-O1, RM-CS3, RM-H4]` | SS-D4, SS-D9 | Ledger fix or reference request |
 | Eyelines and direction | Record per shot in world ids (target) and screen terms (L/R, L>R) only as measured results; check cut pairs `[P1:15 RM-E1–E3, RM-E6]` | SS-D6/D7; CK-18.D1, CK-16.D1 via `continuity.check_cuts` | Route to camera spec; declared departures are information |
+| Instrument departures | Per beat: scripted vs planned vs executed instrument (size measured, people counted, move seen); a lost CU/insert/two-shot/move on a turn beat without a substitute or acceptance is F3 `[RETRO-2 R5]` | Departure table in the report | Back to fcc-directing as a beat problem; never closed as a per-shot fix |
 | Dialogue coverage | Every line covered; speaker on screen in ≥ 1 set-up unless O.S.; a listener reaction exists | SS-D5; CK-25.D1, CK-26.E1 | Flag to editing/directing (F4 unless the line is missing) |
 | Handoff | Scene `exit_state` = last `state_out`; next scene starts from it `[P1:15 RM-CS6]` | SS-D1 | Derive exit_state; question if the script is silent |
 | Generated media | Whole frames over the used interval, against the ledger; rank by salience; metrics flag, people accept `[P1:15 RQ-27, RM-G6]` | CK-22.M1/E1/J1 | Route by origin (references below) |
@@ -83,7 +85,8 @@ salience, accepting a non-salient mismatch for a better take *only* when an appr
 4. **Hand forward.** Give generation planning each unit's start/end states and presence lists; give editing the lined
    script and coverage gaps; give consistency-references the hero/story items lacking references.
 5. **Review media.** For frames/clips: whole frame, full resolution, used interval; compare with the ledger; classify
-   with `references/generative-continuity.md`; write the continuity report.
+   with `references/generative-continuity.md`; fill the instrument-departure table
+   (`references/lined-script-and-coverage.md` §7); write the continuity report.
 6. **Correct.** Diagnose the earliest defective artifact (fcc-correction-loop): ledger error → fix ledger, bump
    version, dependents to `needs-recheck`; plan error → change request to its owner; spec omission → generation
    planning; stochastic artefact → regeneration within the retry policy. Revalidate with the same check.
@@ -92,7 +95,8 @@ salience, accepting a non-salient mismatch for a better take *only* when an appr
 
 ## Reference map
 - Read `references/ledger-method.md` when building the breakdown or a ledger, or deciding story days and states.
-- Read `references/lined-script-and-coverage.md` when checking dialogue completeness or writing editor notes.
+- Read `references/lined-script-and-coverage.md` when checking dialogue completeness, writing editor notes or
+  comparing scripted, planned and executed instruments per beat.
 - Read `references/eyelines-and-direction.md` when recording looks, movement or checking cut pairs.
 - Read `references/generative-continuity.md` when reviewing generated frames or clips.
 - Read `references/failure-modes.md` when a continuity defect needs diagnosis and correction.

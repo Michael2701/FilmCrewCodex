@@ -1,7 +1,7 @@
 # Worked examples
 
 **Contents:** E1 Period drama, lamp-lit shot/reverse between an adult and a child (fictional) · E2 Walk-in shot with a
-vertical crop, fixed on the wrong axis first (ROOMS evidence case, generalised) · E3 Interrogation room, near-lens
+vertical crop, fixed on the wrong axis first (production evidence case, generalised) · E3 Interrogation room, near-lens
 eyeline found before generation (fictional)
 
 ## E1 — *The Keeper's Daughter* (fictional, 1890s lighthouse, night interior)
@@ -35,7 +35,7 @@ horizontal fit, 16:9). Stop condition 300 candidates, fallback: over-the-shoulde
 Hand-off: look intent to colour (warm lamp, deep blacks, skin priority); generation-planning gets world-term light
 ("lamp on the table between them, east of her, west of him").
 
-## E2 — Walk-in shot, vertical crop, fix on the wrong axis (ROOMS evidence case, generalised)
+## E2 — Walk-in shot, vertical crop, fix on the wrong axis (production evidence case, generalised)
 **What happened** `[P1:EXP EXP-04-04, EXP-04-05, OS-22]`. A static 35 mm camera at roughly the walker's eye height held
 a character walking toward it. Geometry showed the head top leaving the top of frame from about 2.6 s, when the end
 mark was about 0.8 m from the lens. The first approved fix was a horizontal pan. A pan rotates about the vertical

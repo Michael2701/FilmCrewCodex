@@ -12,8 +12,10 @@ metadata:
 
 # Change request
 
-**Authority.** Changes to canon, screenplay, decisions or signed approvals are made only by the owner. Changes to
-agent-locked inputs inside delegation are agent decisions but must still follow this procedure.
+**Authority.** Changes to owner instructions and signed records, canon, the screenplay and protected creative decisions
+(ranks 1–4a, fcc-authority) are made only by the owner. Production decisions of the directing role (rank 4b) — also an
+earlier director's — the director may keep or revise on the record (`decisions_applied`, ADR-0029), and changes to
+agent-locked inputs inside delegation are agent decisions; both still follow this procedure.
 
 ## When to use
 `/fcc-wf-change-request` whenever something approved, locked or already generated must change (owner note, discovered
@@ -32,8 +34,9 @@ Depends on: the dependency links in production state, locks and shot records (un
 paid work invalidated and its cost, options, decision needed, decision owner; state: affected units `needs-recheck`.
 
 ## Decision authority
-Owner: CRs touching ranks 1–4 or signed approvals, or whose redo cost exceeds the remaining delegated budget. Agent:
-CRs on its own locked inputs inside delegation (record the decision and reason).
+Owner: CRs touching ranks 1–4a (owner instructions and signed records, canon, screenplay, protected decisions), or
+whose redo cost exceeds the remaining delegated budget. Agent (the directing role): CRs on production decisions (4b)
+and on its own locked inputs inside delegation (record the decision and reason).
 
 ## Steps
 1. Identify the earliest artifact that must change; never patch downstream copies instead.
@@ -56,5 +59,5 @@ owner decision.
 CR recorded with decision; invalidated units re-checked; no downstream artifact silently rebuilt; state consistent.
 
 ## Carry-forward
-State what each change invalidates before spending on it. Upstream changes after spend were the largest ROOMS waste.
+State what each change invalidates before spending on it. Upstream changes after spend were the largest waste of the reference production.
 Never edit approved records; propose.

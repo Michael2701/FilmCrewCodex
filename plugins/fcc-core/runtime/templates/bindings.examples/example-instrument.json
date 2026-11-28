@@ -1,0 +1,384 @@
+{
+  "schema": "fcc.bindings@1",
+  "note": "Generic example of project bindings: an abstract still/video/audio instrument with free and paid capabilities. All commands are invented; replace them with the real instrument's entry points. Paid capabilities are enforced by the instrument (production control); the hook checks authority and locks early. Unit ids are <episode>/<plan>, e.g. ep01/012.3.",
+  "capabilities": {
+    "scene.inspect": {
+      "cost_class": "free",
+      "run": "bin/studio probe PLAN --episode E --no-render  (object bounds, doors, states, camera in model axes)"
+    },
+    "scene.render_views": {
+      "cost_class": "free",
+      "run": "bin/studio render CAM... --preset blockout|preview [--mannequins] --label L"
+    },
+    "scene.modify": {
+      "cost_class": "free",
+      "run": "edit the director layer config/fcc_overlay.json, then bin/studio build --mode detail; the earlier director's overlays stay unedited as the baseline and are revised in the director layer with a recorded decision (alternatives, evidence, rationale)"
+    },
+    "character.inspect_geometry": {
+      "cost_class": "free",
+      "run": "bin/studio probe PLAN --episode E --no-render  → figures[{name, at, yaw_deg, height_m, pose}]"
+    },
+    "character.place": {
+      "cost_class": "free",
+      "run": "config/fcc_overlay.json plans[PLAN].people, then bin/studio probe PLAN --episode E --checks"
+    },
+    "blocking.validate": {
+      "cost_class": "free",
+      "run": "bin/studio probe PLAN --episode E --no-render --checks  (walks, distances, door sweeps, reach, visibility, verdict)"
+    },
+    "camera.place": {
+      "cost_class": "free",
+      "run": "config/fcc_overlay.json plans[PLAN]{camera, lens_mm, yaw_deg, pitch_deg}; try candidates first with bin/studio probe PLAN --episode E --lens --from X,Y --look-at X,Y (nothing written)"
+    },
+    "camera.solve": {
+      "cost_class": "free",
+      "run": "bin/studio reframe PLANS --episode E  (writes only with --record: do not use --record)"
+    },
+    "camera.verify": {
+      "cost_class": "free",
+      "run": "bin/studio probe PLAN --episode E --checks  → camera{position, lens_mm, hfov_deg}, checks.verdict{camera, framing}"
+    },
+    "continuity.check_cuts": {
+      "cost_class": "free",
+      "run": "bin/studio sequence FIRST LAST --episode E"
+    },
+    "render.reference": {
+      "cost_class": "free",
+      "run": "bin/studio plates --episode E [--end]"
+    },
+    "render.animatic": {
+      "cost_class": "free",
+      "run": "bin/studio animatic --episode E"
+    },
+    "qc.frames": {
+      "cost_class": "free",
+      "run": "bin/studio check frames|clips PLANS --episode E  (exit 2 = fail)"
+    },
+    "qc.technical": {
+      "cost_class": "free",
+      "run": "ffprobe -v error -show_streams -of json <file>"
+    },
+    "edit.assemble": {
+      "cost_class": "free",
+      "run": "bin/studio finish --episode E --no-render"
+    },
+    "edit.render": {
+      "cost_class": "free",
+      "run": "bin/studio finish --episode E"
+    },
+    "audio.mix": {
+      "cost_class": "free",
+      "run": "bin/studio finish --episode E  (mix in the finish preset)"
+    },
+    "asset.inspect": {
+      "cost_class": "free",
+      "run": "python -m lib.asset_registry verify assets/registry.json --season 1 --json"
+    },
+    "asset.verify": {
+      "cost_class": "free",
+      "run": "python -m lib.asset_registry verify assets/registry.json --season 1 --status APPROVED LOCKED --json"
+    },
+    "asset.register": {
+      "cost_class": "free",
+      "run": "register inside a registry transaction (DRAFT/REVIEW only; APPROVED/LOCKED are the owner's)"
+    },
+    "analytics.spend": {
+      "cost_class": "free",
+      "run": "python -m lib.analytics report <unit>"
+    },
+    "production.status": {
+      "cost_class": "free",
+      "run": "bin/control status --json   (production control: authority, budget consumption, open operations)"
+    },
+    "operation.reconcile": {
+      "cost_class": "free",
+      "run": "bin/control reconcile OP_ID  (marks an unknown submission charged; never frees budget)"
+    },
+    "readiness.diagnose": {
+      "cost_class": "free",
+      "run": "python3 -I .fcc/runtime/fcc.py doctor"
+    },
+    "generation.video.submit": {
+      "cost_class": "paid",
+      "instrument_enforced": true,
+      "cost": {
+        "resource": "video_credits",
+        "rate": 10,
+        "per": "duration",
+        "default": 5,
+        "raise_from": [
+          "max_credits_estimate"
+        ]
+      },
+      "requires": [
+        "authorization",
+        "reference_lock",
+        "budget",
+        "retry_limit",
+        "consent"
+      ],
+      "guards_provided": [
+        "production control (authority, locks by content hash, signed budget, retry limit, idempotency)",
+        "video jobs ledger",
+        "retry policy",
+        "preflight"
+      ],
+      "entries": [
+        {
+          "entry": {
+            "program": [
+              "bin/studio"
+            ],
+            "subcommand": [
+              "make-clips"
+            ],
+            "mentions": [
+              "video_runner",
+              "VideoRunner",
+              "make_clips"
+            ]
+          },
+          "unit_mode": "each_positional",
+          "unit": "{--episode}/{0}",
+          "args": {
+            "value_flags": [
+              "--episode",
+              "--attempt",
+              "--approve",
+              "--tail-for"
+            ],
+            "dry_run_flags": [
+              "--dry-run"
+            ],
+            "free_flags": [
+              "--sheet",
+              "--tail-for",
+              "--sync-shot-plan"
+            ],
+            "forbidden_flags": {
+              "--approve": "frame approval is a signed owner record; the agent never records owner words"
+            }
+          }
+        },
+        {
+          "entry": {
+            "program": [
+              "bin/run"
+            ],
+            "subcommand": [
+              "video_job"
+            ]
+          },
+          "unit": "{--unit}",
+          "args": {
+            "value_flags": [
+              "--unit",
+              "--inputs",
+              "--stage",
+              "--skill",
+              "--attempt"
+            ],
+            "dry_run_flags": [
+              "--dry-run"
+            ]
+          }
+        }
+      ]
+    },
+    "generation.image.submit": {
+      "cost_class": "paid",
+      "instrument_enforced": true,
+      "cost": {
+        "resource": "video_credits",
+        "rate": 8,
+        "per": "imageCount",
+        "default": 1,
+        "raise_from": [
+          "max_credits_estimate"
+        ]
+      },
+      "requires": [
+        "authorization",
+        "reference_lock",
+        "budget",
+        "retry_limit",
+        "consent"
+      ],
+      "entries": [
+        {
+          "entry": {
+            "program": [
+              "bin/studio"
+            ],
+            "subcommand": [
+              "make-frames"
+            ],
+            "mentions": [
+              "make_frames"
+            ]
+          },
+          "unit_mode": "each_positional",
+          "unit": "{--episode}/{0}",
+          "args": {
+            "value_flags": [
+              "--episode",
+              "--attempt",
+              "--max-jobs",
+              "--stage"
+            ],
+            "dry_run_flags": [
+              "--dry-run"
+            ],
+            "free_flags": [
+              "--sheet",
+              "--board"
+            ],
+            "forbidden_positionals": {
+              "all": "name each plan so every unit is authorized and counted"
+            }
+          }
+        }
+      ]
+    },
+    "generation.audio.sfx": {
+      "cost_class": "paid",
+      "instrument_enforced": true,
+      "cost": {
+        "resource": "audio_chars",
+        "rate": 12,
+        "per": "duration_seconds",
+        "default": 5
+      },
+      "requires": [
+        "authorization",
+        "budget",
+        "retry_limit"
+      ],
+      "entries": [
+        {
+          "entry": {
+            "program": [
+              "bin/studio"
+            ],
+            "subcommand": [
+              [
+                "sound",
+                "generate"
+              ]
+            ]
+          },
+          "unit": "{--episode}/sound",
+          "args": {
+            "value_flags": [
+              "--episode",
+              "--only"
+            ],
+            "dry_run_flags": [
+              "--dry-run"
+            ]
+          }
+        },
+        {
+          "entry": {
+            "program": [
+              "bin/run"
+            ],
+            "subcommand": [
+              "sfx_job"
+            ]
+          },
+          "unit": "{--unit}",
+          "args": {
+            "value_flags": [
+              "--unit",
+              "--inputs",
+              "--stage",
+              "--skill",
+              "--attempt"
+            ],
+            "dry_run_flags": [
+              "--dry-run"
+            ]
+          }
+        }
+      ]
+    },
+    "generation.audio.voice": {
+      "cost_class": "paid",
+      "instrument_enforced": true,
+      "cost": {
+        "resource": "audio_chars",
+        "fixed": 300
+      },
+      "requires": [
+        "authorization",
+        "reference_lock",
+        "budget",
+        "retry_limit",
+        "consent"
+      ],
+      "entries": [
+        {
+          "entry": {
+            "program": [
+              "bin/run"
+            ],
+            "subcommand": [
+              "voice_job"
+            ]
+          },
+          "unit": "{--unit}",
+          "args": {
+            "value_flags": [
+              "--unit",
+              "--inputs",
+              "--stage",
+              "--skill",
+              "--attempt"
+            ],
+            "dry_run_flags": [
+              "--dry-run"
+            ]
+          }
+        },
+        {
+          "entry": {
+            "instrument": "example-instrument"
+          }
+        }
+      ]
+    }
+  },
+  "instrument": {
+    "name": "example-instrument",
+    "unit_rules": [
+      {
+        "input": "shot_id",
+        "pattern": "(ep\\d\\d)-(?!bframe-)(.+)",
+        "unit": "{1}/{2}"
+      }
+    ],
+    "input_exclude": [
+      "shot_plan",
+      "scene_pack",
+      "preflight_lines",
+      "rationale"
+    ]
+  },
+  "forbidden_programs": [
+    {
+      "name": "provider-cli",
+      "reason": "direct provider CLI: use generation.video.submit / generation.image.submit (bin/studio or bin/run)"
+    },
+    {
+      "name": "lipsync_direct.py",
+      "reason": "direct submission outside the instrument boundary (not bound in this project)"
+    }
+  ],
+  "forbidden_mcp_tools": [
+    {
+      "pattern": "mcp__.*provider.*",
+      "reason": "provider MCP tools bypass the instrument boundary"
+    }
+  ]
+}

@@ -49,7 +49,7 @@ redo fits the delegation. **Decision needed:** owner (canon). Meanwhile SC-12 un
 continue.
 
 ## 3. Generated small-apartment drama segment — waste accounting (evidence case)
-*Generic wording of the ROOMS evidence `[P1:15 §1–§2]`.* A 104 s segment of 33 plans was accepted by the owner. The
+*Generic wording of the production evidence `[P1:15 §1–§2]`.* A 104 s segment of 33 plans was accepted by the owner. The
 retrospective from the analytics ledger showed: 2.52 attempts per accepted clip; first-attempt acceptance 0.425; ≈ 17.3
 credits per accepted generated second; 3.9 : 1 generated-to-cut ratio. Waste: a whole first pass of clips (≈ 26 % of
 all credits) was generated from start frames that were replaced the same day when the set method changed — class

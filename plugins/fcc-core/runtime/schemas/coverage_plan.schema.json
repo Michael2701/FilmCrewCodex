@@ -90,8 +90,8 @@
       "additionalProperties": false,
       "properties": {
         "id": {"type": "string", "minLength": 1},
-        "purpose": {"enum": ["master", "single", "reaction", "insert", "cutaway", "pov", "two-shot", "over"]},
-        "size": {"type": "string", "minLength": 1, "description": "Production shot-size label (WS, MS, MCU, CU, ECU, INSERT …), computed from the camera spec by fcc-cinematography (CK-12.D1)."},
+        "purpose": {"enum": ["master", "single", "reaction", "insert", "cutaway", "pov", "two-shot", "over"], "description": "Coverage role of the set-up. The dramatic purpose of a shot is shot_record.purpose (fcc-directing), not this field."},
+        "size": {"type": "string", "minLength": 1, "description": "Intended production shot-size label (WS, MS, MCU, CU, ECU, INSERT …), written at coverage (before the cameras); verified against the camera spec later by fcc-cinematography (CK-12.D1), which flags a mismatch."},
         "subject": {"type": "string", "minLength": 1, "description": "World id of who or what the set-up is on (character, prop, place)."},
         "covers_lines": {"type": "array", "items": {"type": "string"}, "description": "Line ids playing during the set-up's used interval."},
         "reacts_to": {"type": "array", "items": {"type": "string"}, "description": "Line ids (or action ids) this set-up provides a reaction for."},
@@ -104,7 +104,7 @@
         "status": {"enum": ["planned", "feasible", "infeasible", "generated", "accepted", "rejected", "dropped"]},
         "camera_spec": {"type": "string", "description": "Reference to the camera_spec owned by fcc-cinematography."},
         "unit": {"type": "string", "description": "Production unit id, e.g. SC-07/S03."},
-        "why": {"type": "string", "description": "Narrative purpose of the set-up (CK-25.J1); variety is not a purpose."}
+        "why": {"type": "string", "description": "Why this set-up exists for its beat (CK-25.J1); variety is not a reason, and a repeated set-up states why it repeats."}
       }
     },
     "cut": {

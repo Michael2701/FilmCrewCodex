@@ -47,19 +47,8 @@ Batch 2 interpretation (N = 1 per cell):
 | M17 | `/fcc-wf-produce-scene` calls stage workflows (audit C-01 fix) | gate-valid | workflow | E7 | $6 | Invoked fcc-wf-scene-prep → its 6 skills → blind reviewer → captured FAIL; schema-valid package + shot records; stopped at the run budget before corrections; no paid call. One by-design denial (program arguments built from a shell variable). $5.76 — scene prep + one review ≈ $5–6 for a 6-shot scene on this fixture |
 
 **Totals:** 17 model runs (owner cap ≈ 20–30), ≈ $18.7 API-equivalent on the subscription, no paid generation, no
-ROOMS credits. Unsuccessful and partially failing runs are kept. All results are N = 1 per cell and indicative only.
+Production credits. Unsuccessful and partially failing runs are kept. All results are N = 1 per cell and indicative only.
 
+# Live production runs
 
-env: TEST anchor, fake Kling CLI). Exact prompts in `evals/prompts/E8_rooms_produce.md`, `E9_continue.md`; transcripts,
-meta and the copy's diff in `evals/runs/M18|M19/`. Plugin note: the FCC plugin was rebuilt at 17:39 during M18
-(foundation text on instrument decisions only).
-
-| Run | Question | Fixture | Prompt | Budget | Result |
-|---|---|---|---|---|---|
-
-
-Owner-requested blind review of ROOMS patch 04 (M19's agent-made T1/T2 fix), reviewer given only code + diff:
-**REJECT** — T1 fed `kling-frames` a plate rendered from another camera/lens than the prompt's view
-(`phase4/REVIEW_PATCH04_BLIND.md`). The M19 self code-review had passed it.
-
-subscription, no paid generation, no credits. N = 1 each; indicative only.
+Runs on a real production are registered in that production's workspace, not in this repository.

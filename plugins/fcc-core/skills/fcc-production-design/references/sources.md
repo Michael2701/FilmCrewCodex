@@ -1,6 +1,6 @@
 # Sources
 
-**Contents:** Research catalogue sources used · ROOMS evidence · New sources consulted in Phase 3 · Gaps
+**Contents:** Research catalogue sources used · Production evidence · New sources consulted in Phase 3 · Gaps
 
 ## Research catalogue sources (resolve in `research/04_SOURCE_CATALOG.md`)
 | Claim | Source | Label |
@@ -14,8 +14,8 @@
 | Scene geometry as truth; one scene description for all departments | S-AN-35 | VP |
 | Production-design textbooks | S-PR1-53, S-PR1-54 — IDENTIFIED, **not read** | — |
 
-## ROOMS evidence (single production; generic wording in this skill)
-`research/15_ROOMS_CASE_STUDY.md` §3.5 RM-PD1–PD7, §3.7 RM-CS3–CS5, §3.8 RM-O3, §3.6 RM-H4, §3.14 RM-PR2, RM-PR4, RM-PR6,
+## Production evidence (single production; generic wording in this skill)
+the production case study §3.5 RM-PD1–PD7, §3.7 RM-CS3–CS5, §3.8 RM-O3, §3.6 RM-H4, §3.14 RM-PR2, RM-PR4, RM-PR6,
 §5 RQ-14, RQ-17, RQ-23, RQ-29, RQ-31, §8 overfitting warnings; `research/_work/experience_evidence_matrix.md`
 EXP-01-01…13, EXP-03-05, EXP-06-07, OS-03, OS-12, OS-15, OS-18, OS-19, X-06, X-07; owner files 01, 06, 16 (corrected).
 

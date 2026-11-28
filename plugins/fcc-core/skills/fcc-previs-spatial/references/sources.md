@@ -26,7 +26,7 @@ verified · `[AI]` proposed AI adaptation · `[AR]` architectural · `[HY]` hypo
 | S-CK-01, S-CK-32 (Smith; Frame.io on the 180° rule) | Clear screen locations; line-crossing techniques | VP |
 | S-AN-51 (ETC "The Bends") | Previs-guided generation in a real short | HY (snippet) |
 
-## Production evidence (ROOMS, single project)
+## Production evidence (single production)
 `[P1:15 RM-D1, RM-D4, RM-D5]` blocking rounds, role boundary, stop conditions; `[P1:15 RM-B1…B5]` clearance,
 collisions, doors, separation, prop placement; `[P1:15 RM-C1…C7]` cameras; `[P1:15 RM-E1, RM-E2, RM-E5]` cuts,
 world-named objects; `[P1:15 RM-H1…H5]` scale and pose heights; `[P1:15 RM-PD1…PD7]` set geometry, assumptions,
@@ -41,7 +41,7 @@ and thresholds are not general statistics.
 
 ## Gaps
 - No inspected previs or techvis manual (VES Handbook not accessed); method is professional synthesis `[AR]` over
-  ScreenSkills, the previs taxonomy snippet and ROOMS practice.
+  ScreenSkills, the previs taxonomy snippet and the reference production practice.
 - Anthropometry covers US Army adults only; no kneeling, child, elderly or other-population values were inspected.
   Canon must supply heights for any character whose scale matters.
 - Door force, rig and walking-speed limits have no inspected source here; they are project values.

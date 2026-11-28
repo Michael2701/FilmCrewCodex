@@ -9,6 +9,8 @@ Mandatory gates evaluated for every paid capability call:
   G-RETRY      attempts for this unit and operation < retry_limit
   G-CONSENT    every identity used has a valid signed consent record covering the operation (when required)
   G-REVIEW     (only when the delegation sets require_review) a captured independent review PASS for the locked hashes
+  G-REPEAT     after two rejects of one failure class (fcc attempt records), an inputs review PASS of the locked hashes
+               that ADDRESSES that class (ADR-0035): the cause is found free before another paid attempt
 
 Anything missing or unverifiable denies (fail closed). Read-only and unrelated commands produce no output at all, so
 the normal permission flow applies to them unchanged.
@@ -86,6 +88,19 @@ def _hash_mismatches(project: Project, artifacts: list[dict[str, Any]]) -> list[
     return bad
 
 
+def _newest_usable(signed: list[records.Record], usable: set[str], store: records.OwnerStore,
+                   what: str) -> tuple[records.Record | None, str]:
+    """The newest signed record decides; a tie at the same instant, or a newest record that is revoked, superseded,
+    expired or not yet valid, decides nothing (same rule as the instrument)."""
+    top, amb = records.newest(signed)
+    if top is None:
+        return None, amb + "."
+    if top.id not in usable:
+        why = "revoked or superseded" if top.id in store.revoked_ids else "expired or not yet valid"
+        return None, f"The newest {what} is {top.id} and it is {why}; older approvals are superseded and are not used."
+    return top, ""
+
+
 def _covers(delegation: dict[str, Any], unit: str, operation: str) -> bool:
     return (any(glob_match(str(p), unit) for p in delegation["scope"]["units"])
             and operation in delegation["permitted_operations"])
@@ -123,8 +138,12 @@ def evaluate_operation(project: Project, capability: str, unit: str, estimate: f
 
     # --- G-AUTH
     delegations = [r for r in store.valid("delegation") if _covers(r.data, unit, capability)]
-    approvals_auth = [r for r in store.valid("approval")
-                      if r.data["subject"]["unit"] == unit and capability in r.data.get("authorizes", [])]
+    # signed approvals regardless of time or revocation: the newest covering one decides (no fallback, CONTRACT rule 7)
+    signed_apprs = [r for r in records.load_kind(project.owner_store, "approval", project.id, anchor, now,
+                                                 check_time=False) if r.valid]
+    usable_apprs = {r.id for r in store.valid("approval")}
+    approvals_auth = [r for r in signed_apprs
+                      if records.approval_covers(r.data, unit) and capability in r.data.get("authorizes", [])]
     authority: records.Record | None = None
     # The newest SIGNED covering delegation decides, even when it has expired or been revoked: an older, broader
     # delegation never becomes authoritative again (same rule as the instrument, ADR-0022).
@@ -145,7 +164,12 @@ def evaluate_operation(project: Project, capability: str, unit: str, estimate: f
     if delegations:
         authority = max(delegations, key=lambda r: parse_time(r.data["issued_at"]))  # newest wins (R-A1)
     elif approvals_auth:
-        authority = max(approvals_auth, key=lambda r: parse_time(r.data["issued_at"]))
+        authority, why = _newest_usable(approvals_auth, usable_apprs, store, f"owner approval authorizing "
+                                        f"{capability} on {unit}")
+        if authority is None:
+            d.reasons.append(why)
+            d.stage = "owner authorization (a new approval)"
+            return d
     if authority is None:
         d.reasons.append(f"No valid owner authorization covers operation {capability} on {unit}.")
         if problems:
@@ -162,19 +186,28 @@ def evaluate_operation(project: Project, capability: str, unit: str, estimate: f
     if "reference_lock" in requires:
         d.gate = "G-REF-FRAME"
         if lock_mode == "owner":
-            cands = [r for r in store.valid("approval") if r.data["subject"]["unit"] == unit
+            # single-unit approvals of the unit and multi-unit approvals listing it (ADR-0031); the newest signed one
+            # decides: if it is revoked or expired the call is refused, never an older approval (CONTRACT rule 7)
+            cands = [r for r in signed_apprs if records.approval_covers(r.data, unit)
                      and r.data["subject"]["kind"] in ("reference_frame", "inputs")]
             if not cands:
                 d.reasons.append(f"No valid signed owner approval of the reference inputs for {unit}.")
+                if problems:
+                    d.reasons.append("Records ignored: " + " | ".join(problems[:6]) + ".")
                 d.stage = "frame approval (owner)"
                 return d
-            appr = max(cands, key=lambda r: parse_time(r.data["issued_at"]))
-            bad = _hash_mismatches(project, appr.data["artifacts"])
+            appr, why = _newest_usable(cands, usable_apprs, store, f"owner approval of the inputs of {unit}")
+            if appr is None:
+                d.reasons.append(why)
+                d.stage = "frame approval (owner) — a new approval"
+                return d
+            unit_arts = records.approval_artifacts(appr.data, unit)   # only this unit's files of a multi-unit record
+            bad = _hash_mismatches(project, unit_arts)
             if bad:
                 d.reasons.append(f"Approval {appr.id} is stale: " + "; ".join(bad) + ".")
                 d.stage = "frame approval (owner) — re-approve the current frame or restore the approved one"
                 return d
-            locked_hashes = appr.data["artifacts"]
+            locked_hashes = unit_arts
             identities = appr.data.get("identities")
             d.details["approval"] = appr.id
         else:
@@ -206,6 +239,30 @@ def evaluate_operation(project: Project, capability: str, unit: str, estimate: f
             d.reasons.append(why)
             d.stage = "independent review (/fcc-wf-review)"
             return d
+
+    # --- G-REPEAT (ADR-0035): the same failure twice is a cause in the inputs, found by review before paying again
+    from . import attempts
+    hist, problem = attempts.history(project, unit, capability)
+    if problem:
+        d.gate = "G-REPEAT"
+        d.reasons.append(problem)
+        d.stage = "owner review of the attempt ledger"
+        return d
+    repeated = attempts.repeated_class(hist)
+    if repeated:
+        d.gate = "G-REPEAT"
+        last_reject = max(e.get("at", "") for e in hist if e.get("verdict") == "reject")
+        # the review must cover the current locked inputs (none locked: nothing it could cover) and come after the
+        # newest reject: a review whose hypothesis a paid attempt already disproved clears nothing (blind review)
+        entry = _review_entry(project, unit, locked_hashes) if locked_hashes else None
+        if not entry or entry.get("verdict") != "PASS" or int(entry.get("blocking", 1)) != 0 \
+                or repeated not in (entry.get("addresses") or []) or str(entry.get("captured_at", "")) < last_reject:
+            d.reasons.append(f"{unit}: the last two attempts were rejected for {repeated}. Another paid attempt needs an "
+                             f"independent inputs review PASS of the current locked inputs whose record ADDRESSES "
+                             f"{repeated}: what in the inputs caused it and what changed.")
+            d.stage = "inputs review (/fcc-wf-review, packet with the attempt history)"
+            return d
+        d.details["repeat_addressed"] = repeated
 
     # --- G-CONSENT
     if "consent" in requires and project.data.get("consent", {}).get("required", False):
@@ -267,6 +324,9 @@ def evaluate_operation(project: Project, capability: str, unit: str, estimate: f
         if "retry_limit" in requires:
             d.gate = "G-RETRY"
             limit_n = int(auth.get("retry_limit", 1))
+            cap_n = cap.get("retry_limit")       # a per-capability cap in the owner-approved bindings: the lower wins
+            if isinstance(cap_n, int) and not isinstance(cap_n, bool) and cap_n >= 1:
+                limit_n = min(limit_n, cap_n)    # (same rule as the instrument's guard; ADR-0039)
             used = st.attempts(unit, capability)
             if used >= limit_n:
                 d.reasons.append(f"Attempt limit reached: {used} of {limit_n} paid attempts used for {unit}. "
@@ -292,11 +352,12 @@ def evaluate_operation(project: Project, capability: str, unit: str, estimate: f
         lockf.close()
 
 
-def _review_pass(project: Project, unit: str, hashes: list[dict[str, Any]]) -> tuple[bool, str]:
+def _review_entry(project: Project, unit: str, hashes: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The newest captured review of the unit whose record is intact and whose artifacts cover the locked hashes."""
     want = sorted((a["path"], a["sha256"]) for a in hashes)
     rl = ledger.read(project.ledger_dir / "reviews.jsonl")
     if not rl.ok:
-        return False, f"Review ledger failed its integrity check ({rl.problem})."
+        return {"verdict": "BROKEN", "problem": rl.problem}
     for e in reversed(rl.entries):
         if e.get("unit") != unit:
             continue
@@ -306,10 +367,19 @@ def _review_pass(project: Project, unit: str, hashes: list[dict[str, Any]]) -> t
         got = sorted((a["path"], a["sha256"]) for a in e.get("artifacts", []))
         if not set(want) <= set(got):
             continue
-        if e.get("verdict") == "PASS" and int(e.get("blocking", 1)) == 0:
-            return True, "review PASS"
-        return False, f"Latest independent review for {unit} is {e.get('verdict')} with {e.get('blocking')} blocking findings."
-    return False, f"No captured independent review PASS for the current locked inputs of {unit}."
+        return e
+    return None
+
+
+def _review_pass(project: Project, unit: str, hashes: list[dict[str, Any]]) -> tuple[bool, str]:
+    e = _review_entry(project, unit, hashes)
+    if e is None:
+        return False, f"No captured independent review PASS for the current locked inputs of {unit}."
+    if e.get("verdict") == "BROKEN":
+        return False, f"Review ledger failed its integrity check ({e.get('problem')})."
+    if e.get("verdict") == "PASS" and int(e.get("blocking", 1)) == 0:
+        return True, "review PASS"
+    return False, f"Latest independent review for {unit} is {e.get('verdict')} with {e.get('blocking')} blocking findings."
 
 
 # --------------------------------------------------------------------------- call extraction
@@ -425,8 +495,8 @@ def _entry_words(project: Project) -> tuple[set[str], set[str]]:
 
 
 def _mentions(text: str, words: set[str], programs: set[str] | None = None) -> list[str]:
-    """Gated words in opaque code. A program basename counts only where it could be run (`bin/r2 …`, `r2 …`), not
-    as a directory or module prefix (`r2/flat_check.py`, `r2.flat_check`) — M19 false positive. Subcommands and
+    """Gated words in opaque code. A program basename counts only where it could be run (`bin/tool …`, `tool …`), not
+    as a directory or module prefix (`tool/flat_check.py`, `tool.flat_check`) — a past false positive. Subcommands and
     declared `mentions` keep the strict rule; the instrument enforces paid calls made from code anyway."""
     progs = programs or set()
     out = []

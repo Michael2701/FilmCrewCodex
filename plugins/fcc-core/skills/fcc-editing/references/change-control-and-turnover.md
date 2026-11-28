@@ -17,14 +17,14 @@ A note asks for a change to named items. The new version changes those items and
 - Change one thing per note; re-pick, re-trim or re-sync only what the note names.
 - Ripple effects (later events shift on the timeline) are positions, not content: the events themselves must be
   identical. Check with a field-by-field diff of every event not listed in `changes_from_previous`.
-- ROOMS: fixing one line's sync moved another line on a weak (0.17) correlation — "why does everything move?"
+- The reference production: fixing one line's sync moved another line on a weak (0.17) correlation — "why does everything move?"
   `[P1:15 RM-ED5]`; requirement: a fix changes only the named items and each render lists what changed
   `[P1:15 RQ-15]`; benchmark: collateral changes outside the request = 0 `[P1:15 BM-12]`.
 
 ## The "what changed" report
 Every new version ships with `assets/templates/change-report.md`: requested changes (item, field, from → to, the note
 it answers), unrequested changes (must be empty), evidence that the rest is unchanged, items left in place for low
-confidence, and the downstream re-check list. ROOMS added a "what changed since the last render" report after the
+confidence, and the downstream re-check list. The reference production added a "what changed since the last render" report after the
 owner kept finding unexplained differences `[P1:15 §7]`.
 
 ## Low-confidence measurements
@@ -35,7 +35,7 @@ alignment, not one offset per clip `[P1:15 RM-S2]`.
 ## Never speed up dialogue
 A dialogue event stays at speed 1. If a line does not fit the planned duration, the plan is wrong: lengthen it, choose
 another interval or take, or change the cut pattern (an L cut over the reaction). Speeding speech changes its pitch
-and rhythm — the performance `[PK]`. ROOMS made "never time-stretch speech" binding project policy `[P1:15 §8]`.
+and rhythm — the performance `[PK]`. The reference production made "never time-stretch speech" binding project policy `[P1:15 §8]`.
 Non-dialogue speed changes (a held reaction slowed slightly, a speed ramp) are editorial choices; record them.
 
 ## Picture lock and dependencies
@@ -58,7 +58,7 @@ reference at every event boundary `[VP; S-PR2-01]` `[PK]` (`02B` R-C5-04). Error
 missing repair version, speed mismatch. Fix in the conform, then re-compare.
 
 ## Render integrity
-After every render compare picture and audio with the timeline and the mix; ROOMS found a render that dropped 32 ms of
+After every render compare picture and audio with the timeline and the mix; the reference production found a render that dropped 32 ms of
 audio while the mix was intact `[P1:EXP OS-13; P1:15 RQ-30]` (CK-38.D3). Hand the comparison to fcc-technical-qc.
 
 ## Authority in the cut

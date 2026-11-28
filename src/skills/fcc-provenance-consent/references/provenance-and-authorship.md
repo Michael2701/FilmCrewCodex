@@ -64,7 +64,7 @@ a validator or review result is a ref, not acceptance `[P1:15 RQ-21; P1:EXP OS-0
 
 ## 7. Lineage for change control
 Because each record lists its inputs by hash, an upstream change can be walked forward to every derived asset —
-the invalidation list of a change request (fcc-producing) is computable. ROOMS could estimate its superseded spend only
+the invalidation list of a change request (fcc-producing) is computable. The reference production could estimate its superseded spend only
 from dates and start-frame provenance because supersession was not recorded `[P1:15 §9]`; set `status: superseded` and
 `supersedes` at the time it happens.
 

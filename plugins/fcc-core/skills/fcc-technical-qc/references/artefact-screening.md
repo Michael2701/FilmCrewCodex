@@ -85,5 +85,5 @@ A FLAG is never by itself a reason to regenerate: first ask whether the defect i
 
 ## Evidence
 `06` §1.15, §1.19, §3 (metrics catalogue and policy); `[P1:15 RM-G1, RM-G5, RM-G6, RM-H1, RM-E3, RM-PD3, RQ-14, RQ-25,
-RQ-27]`; `[P1:EXP OS-07, OS-14, OS-15, OS-16, X-02]`. Calibrated numbers in ROOMS are single-project and model-specific;
+RQ-27]`; `[P1:EXP OS-07, OS-14, OS-15, OS-16, X-02]`. Calibrated numbers in the reference production are single-project and model-specific;
 they show the method, not targets.

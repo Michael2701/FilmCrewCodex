@@ -1,4 +1,4 @@
-# cin-02 — An approved fix on the wrong axis (ROOMS-derived benchmark, generalised; RQ-33)
+# cin-02 — An approved fix on the wrong axis (production-derived benchmark, generalised; RQ-33)
 
 ## Task
 "Shot S07: the courier walks toward a static camera and stops close to it. Previs says the top of his head leaves

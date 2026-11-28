@@ -44,7 +44,7 @@ proposed: canon policy P-11 bans mouth edits.
 **Result.** QC: TP −1.6 dBTP → passes the flag, misses the mix target → fcc-sound re-limits; re-QC PASS. Owner
 receives the checklist, QC reports and provenance package; publication remains the owner's decision.
 
-## 4. Generated domestic drama (evidence case from the ROOMS production, generic wording)
+## 4. Generated domestic drama (evidence case from the reference production, generic wording)
 English only, so localization rows are `n/a: single language (canon)`. The render integrity lesson applies directly:
 a render lost 32 ms of audio while the mix was intact `[P1:EXP OS-13]`; every render row in the checklist carries a
 QC report id on its own hash, and the archive manifest includes the generation records, the locked reference packs,

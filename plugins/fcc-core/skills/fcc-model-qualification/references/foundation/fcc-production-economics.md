@@ -49,7 +49,7 @@ and retry limit from that measurement, not from optimism. Re-slice when the meth
 - An upstream change request must state the paid work it invalidates and its cost before it is approved.
 
 ## Evidence
-ROOMS segment 1: ≈ 26 % of credits superseded by an upstream change, ≈ 45 % including material rejected before inputs
+The reference production segment 1: ≈ 26 % of credits superseded by an upstream change, ≈ 45 % including material rejected before inputs
 were locked; 2.52 attempts per accepted clip; first-attempt acceptance 0.425; ≈ 17.3 credits per accepted generated
 second `[P1:15 §2]`. Segment 2 pre-production: 10 director documents and 11 executor reports with 0 paid credits
 `[P1:15 §2]`. Single project; numbers are evidence of mechanisms, not norms.

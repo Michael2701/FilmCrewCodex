@@ -194,6 +194,7 @@ def build(out_plugin: Path, out_dist: Path, write_sources: bool = True) -> None:
         if (RUNTIME / sub).is_dir():
             shutil.copytree(RUNTIME / sub, rt / sub, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     shutil.copy2(RUNTIME / "capabilities.json", rt / "capabilities.json")
+    shutil.copy2(ROOT / "VERSION", rt / "VERSION")          # the one version (fcclib reads it beside the runtime)
     (out_plugin / "docs").mkdir()
     for d in ("INSTALL.md", "OPERATING_GUIDE.md", "INTEGRATION.md", "KNOWN_LIMITATIONS.md"):
         shutil.copy2(ROOT / "docs" / d, out_plugin / "docs" / d)

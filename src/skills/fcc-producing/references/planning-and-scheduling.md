@@ -49,7 +49,7 @@ mark the class and plan a slice.
 | R4 multi-person / crowd / child with adults | presence, scale, identity count | identity matrix; likely re-cover or split |
 | R5 physical event, object chain, novel physics | contact, causality, permanence | previs timing; method alternatives priced in advance |
 
-ROOMS evidence: behaviour failures (gaze, expression, action, extra/missing people) were 82 of 97 recorded rejections and
+production evidence: behaviour failures (gaze, expression, action, extra/missing people) were 82 of 97 recorded rejections and
 were fixed by moving the problem before generation (named targets, single compositions, splits) `[P1:15 §4.1]`. A risk
 class is a production estimate, not a craft limit: never schedule a story beat out because it is expensive — price it
 and ask the owner if it exceeds the delegation.
@@ -69,7 +69,7 @@ before final mix. A change at any node invalidates everything downstream of it (
 
 ## 5. Dependency schedule and critical path
 - Build the graph from `depends_on`; compute the critical path in working days of *review turnaround*, not compute time
-  — owner and reviewer rounds dominate (ROOMS segment 2: 10 director documents and 11 executor reports in ≈ 36 h with
+  — owner and reviewer rounds dominate (the reference production segment 2: 10 director documents and 11 executor reports in ≈ 36 h with
   0 paid credits `[P1:15 §2]`).
 - Run free work ahead (previs, proxies, animatics, free local drafts); queue paid units only behind their locks.
 - Keep one authoritative version of every plan; distribute the version id and hash with every hand-off; superseded
@@ -89,7 +89,7 @@ before final mix. A change at any node invalidates everything downstream of it (
 
 ## 7. Validation depth and review rounds
 Define the full validation depth for each risk class *before* the first review round (geometry, reach, framing over
-time, key moments) and batch all findings per round; ROOMS discovered findings in depth order, each depth costing a new
+time, key moments) and batch all findings per round; the reference production discovered findings in depth order, each depth costing a new
 director round `[P1:15 RM-PR4]`. Scale depth to risk: do not make the deepest physical simulation mandatory for every
 shot `[P1:15 §8]`. After a "directing locked" state, no optimisation cycles without a demonstrated defect
 `[P1:15 RQ-19]`.

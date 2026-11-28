@@ -48,6 +48,8 @@
       "properties": {"value": {"type": "number", "exclusiveMinimum": 0},
                      "dimension": {"enum": ["horizontal", "vertical", "diagonal"]}}
     },
+    "composition": {"type": "object", "additionalProperties": false, "properties": {"symmetric": {"type": "string",
+      "description": "A deliberate symmetric, square-on picture: the decision id and why (camera_check waives its F1)"}}},
     "focus": {
       "type": "object", "additionalProperties": false,
       "properties": {
@@ -56,6 +58,9 @@
         "f_number": {"type": "number", "exclusiveMinimum": 0},
         "coc_mm": {"type": "number", "exclusiveMinimum": 0, "description": "Circle-of-confusion criterion; a stated choice, not a constant (F8)"},
         "sharp_subjects": {"type": "array", "items": {"type": "string"}},
+        "background_m": {"type": "number", "exclusiveMinimum": 0, "description": "Depth of the set behind the sharp subject along the optical axis; camera_check grades its F8 blur and the frame describes it only that sharp (ADR-0032)"},
+        "background_described_sharp": {"type": "boolean", "description": "The shot's own text describes the background sharply; F1 when background_m lies outside the band (ADR-0032)"},
+        "note": {"type": "string"},
         "rack": {"type": "array", "items": {"type": "object", "required": ["t_s", "subject"],
           "properties": {"t_s": {"type": "number", "minimum": 0}, "subject": {"type": "string"}}}}
       }

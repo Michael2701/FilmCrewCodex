@@ -1,4 +1,4 @@
-# Case pd-04 — period props screening and expert routing (BM-22, non-ROOMS)
+# Case pd-04 — period props screening and expert routing (BM-22, non-reference production)
 
 **Task:** "Here is the dressing list for the 1962 farmhouse kitchen in rural central Europe. Check it is period-right."
 

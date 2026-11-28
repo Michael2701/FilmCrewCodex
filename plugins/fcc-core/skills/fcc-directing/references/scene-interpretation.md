@@ -10,7 +10,7 @@ judgement explicit and checkable for *presence and linkage* (CK-03.D1, CK-04.D2)
 
 Evidence status: craft manuals on directing (Rabiger, Katz, Mamet, Weston) are IDENTIFIED, not read `[S-PR1-45…47,
 S-PR1-56]`. The method below combines inspected practitioner material `[VP; S-P3-dir-01, S-P3-dir-02] [VP-s; S-P3-dir-03]`,
-the foundation `[PK]` and ROOMS evidence `[P1:15]`.
+the foundation `[PK]` and production evidence `[P1:15]`.
 
 ## Reading order
 1. Read the whole sequence around the scene, not only the scene: what the audience brings in, what the scene must

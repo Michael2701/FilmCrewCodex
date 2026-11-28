@@ -19,7 +19,7 @@ None new for this skill. Mix target values are cited through fcc-technical-qc (S
 | Sound reflects character more than literal physics (Foley); over-designing | S-PR2-27; R-C3-02/05 synthesis | AP / PK |
 | Chion, Sonnenschein, Ament (Foley) | S-CK-56, S-CK-55, S-PR2-68 | IDENTIFIED, not read |
 
-## Production evidence (ROOMS, generic wording)
+## Production evidence (the reference production, generic wording)
 | Requirement in this skill | Evidence |
 |---|---|
 | Cue sheet from script and actions before the edit; levels against a reference | `[P1:15 RM-S3, RQ-16]` |

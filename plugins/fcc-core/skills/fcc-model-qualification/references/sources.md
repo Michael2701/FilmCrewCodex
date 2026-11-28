@@ -15,7 +15,7 @@
 | G3 gate: provider capability verified for the shot class (dated card) | `research/07` §3.1 | AR |
 | Camera tests before a shoot and on equipment change (ancestor practice) | — | PK (no inspected source this session) |
 
-## Production evidence (ROOMS, single project)
+## Production evidence (single production)
 - Cases: `[P1:15 RM-G1, RM-G2, RM-G4, RM-G6, RM-E3, RM-E4, RM-O5, RM-ED3, RM-M5, RM-PR5]`.
 - Requirements: `[P1:15 RQ-11]` provider-limit registry consulted at shot design, versioned, never craft rules;
   `RQ-14` controls; `RQ-24` rules registry with scope; `RQ-28` proof scope; `RQ-29` vertical slice; `RQ-32` budget

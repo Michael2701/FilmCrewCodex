@@ -81,8 +81,8 @@ What only the owner can do (needs human authority or root) — everything else i
    ComfyUI changes are not on it). Standalone OpenMontage behaviour is unchanged (3116 tests pass; the one failing
    `test_bmts_lite` test fails identically on `work`).
 2. **Name the instrument** in `.fcc/project.json`: `"instrument": {"name": "openmontage", "root": "<path>",
-   "python": "<path>/.venv/bin/python"}` (relative paths are relative to the project; ROOMS: `../../..`), and use
-   bindings with `instrument_enforced` paid capabilities (ROOMS: `runtime/templates/bindings.examples/`). Re-sign the
+   "python": "<path>/.venv/bin/python"}` (relative paths are relative to the project; the example: `../..`), and use
+   bindings with `instrument_enforced` paid capabilities (`runtime/templates/bindings.examples/`). Re-sign the
    `config` approval (§3).
 3. **Install the broker** (root, once): `sudo <OpenMontage>/scripts/production_control/install_broker.sh --om
    <OpenMontage> --env-from <OpenMontage>/.env --kling-from ~/.kling`. It creates the `om-broker` user, a root-owned
@@ -99,6 +99,16 @@ code (in-process mode), which is adequate for **supervised** sessions; it is not
 (KNOWN_LIMITATIONS L-P4-01…03). Rollback: `sudo <OpenMontage>/scripts/production_control/uninstall_broker.sh` (keeps
 the spend/authority history unless `--purge`), then `git -C <OpenMontage> revert`/reset the merge; FCC projects then
 run with the hook layer only.
+
+## 4b. Bringing an existing production under FilmCrewCodex
+
+A series workspace keeps everything that belongs to its own production: the project's `.fcc/project.json` and
+`bindings.json` (start from `runtime/templates/bindings.examples/example-project.json` and `example-instrument.json`),
+its patches to the instrument and the project's own CLIs, the tooling that makes an isolated copy for a trial, and its
+run reports. Do not keep them in the harness. Typical steps: try the migration on an isolated copy of the workspace
+(previs working layer, instrument wrappers, per-scope state, `fcc init` with the project's configuration); apply the
+workspace's patch series to the live workspace in order with `git am`; run `fcc init`; sign the `config` approval with
+your key; sign a delegation per segment. Rollback: `fcc init --uninstall` and `git revert` of the patch commits.
 
 ## 4c. Professional telemetry (ADR-0030)
 `fcc init` installs the telemetry hooks (incl. UserPromptSubmit) and the skills manifest; events go to

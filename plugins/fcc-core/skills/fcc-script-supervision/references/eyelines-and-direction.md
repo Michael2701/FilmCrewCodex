@@ -14,7 +14,7 @@ replace the world target `[P1:15 RM-E3]`.
 
 ## 2. Eyelines
 - Each look names its target by world identity (CK-18.D3). Screen-relative wording ("looks right of frame") produced
-  lens gaze in 9 of 32 frames in ROOMS `[P1:15 RM-E3]`.
+  lens gaze in 9 of 32 frames in the reference production `[P1:15 RM-E3]`.
 - An off-screen partner placed almost behind the camera is a near-lens target; generators tend to turn it into camera
   gaze. Flag small gaze-to-lens angles before generation (CK-18.D2); the threshold is a project value, and for a
   generator a dated provider observation, not a craft rule `[P1:15 RM-C3]`.

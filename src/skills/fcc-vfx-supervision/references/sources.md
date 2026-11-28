@@ -8,7 +8,7 @@ The **VES Handbook of Visual Effects** (4th ed., S-PR2-36) is IDENTIFIED only: p
 not read (purchase required). Ron Brinkmann's *The Art and Science of Digital Compositing* (S-PR2-72) is also
 IDENTIFIED only. No VFX-supervisor primary text was inspected in research (`research/04` coverage table). This skill's
 method framework therefore rests on role entries `[PK]`, three accessible industry/educational sources read this
-session (below), the AI-native translation in `research/06` `[AI]`, and ROOMS production evidence. Labels are kept at
+session (below), the AI-native translation in `research/06` `[AI]`, and reference production evidence. Labels are kept at
 those levels; nothing here claims handbook content.
 
 ## New sources read this session (Phase 3)
@@ -37,7 +37,7 @@ rests on a snippet.
 | Temporal metrics: warping error must pair with a perceptual measure | S-AN-18 | VP |
 | Provenance: composed vs derived assets; ingredients; digital source types | S-AN-43, S-AN-44, S-AN-46 | VP |
 
-## Production evidence (ROOMS, single project)
+## Production evidence (single production)
 Cases `[P1:15 RM-G1, RM-G2, RM-G3, RM-G5, RM-M3, RM-M4, RM-ED3, RM-ED4, RM-PR1]`; requirements `[P1:15 RQ-03, RQ-10,
 RQ-11, RQ-13, RQ-14, RQ-15, RQ-18, RQ-21, RQ-22, RQ-24, RQ-26, RQ-28]`; experience matrix `[P1:EXP X-01, X-02, X-19,
 EXP-07-03, EXP-11-08, EXP-13-06, OS-01, OS-06, OS-08, OS-09, OS-11, OS-12, OS-14, OS-15, OS-22]`; benchmarks BM-25,

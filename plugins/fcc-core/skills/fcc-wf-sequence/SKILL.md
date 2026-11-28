@@ -38,14 +38,19 @@ change to the scripted order or dialogue.
 2. Check cut-level continuity (`continuity.check_cuts` on actual shots if bound): axis, screen direction, eyelines,
    match on action, prop/wardrobe states at cuts.
 3. Watch at speed: geography at position-dependent beats, reactions for key lines, rhythm, emotional progression.
-4. Independent sequence review (kind sequence; dimensions editing, continuity, performance, sound).
+4. Independent sequence review (kind sequence; dimensions editing, continuity, performance, sound) of the windows the
+   cut uses, across every cut (TC-8). Required before finish and acceptance; a retake or re-trim re-reviews the changed
+   cuts and their neighbours.
 5. Correct with the smallest change: trim/re-order first; then a pickup or insert; regeneration only for a missing
    necessary shot (through shot generation).
 6. Produce the "what changed" report for every new version; update state.
 
 ## Checks and gates
-Deterministic: EDL references only accepted assets (hash match); cut-level geometry checks; handles exist. Judgement:
-sequence review (E-class items need the cut).
+Deterministic: the EDL validates against its schema (`python3 -I .fcc/runtime/fcc.py validate edl <file>`: every event
+carries an asset id and a sha256; UNKNOWN blocks lock). The runtime does not compare those hashes with the files: do
+it with the binding's `asset.inspect` where bound, else hash each referenced file (`sha256sum`) against the accepted
+asset's recorded hash and record the result. Cut-level geometry checks; handles exist. Judgement: sequence review on
+the windows the cut uses (E-class items and TC-8 need the cut).
 
 ## Failure routes
 Missing reaction or coverage → coverage plan → shot generation (new unit). Geography lost → insert/wide or re-order.

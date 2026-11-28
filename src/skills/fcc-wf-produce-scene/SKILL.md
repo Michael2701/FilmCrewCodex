@@ -47,17 +47,31 @@ Everything the stage workflows produce, plus an assignment record in production 
 
 ## Steps
 0. **Authorization.** `python3 -I .fcc/runtime/fcc.py records` — find a valid delegation covering the scene's units and
-   operations. None → draft one with `owner draft-delegation` (units, operations, budget from the breakdown estimate,
-   retry limit, lock mode, expiry, reserved list) and ask the owner to sign it in a terminal; do free stages meanwhile.
+   operations. None → draft ONE for the whole scene or segment with `owner draft-delegation` (unit pattern, every
+   paid operation, one `--budget LIMIT UNIT [OPERATION …]` per resource from the breakdown estimate, retry limit, lock
+   mode, expiry, reserved list; the statement is generated from these fields) and ask the owner to sign it in a
+   terminal; do free stages meanwhile. Per-capability attempt caps belong in the bindings, not in extra delegations.
 1. **Assignment.** Record `assignment` in state (id, delegation id, goal, scope, start). Check `python3 -I .fcc/runtime/fcc.py capabilities` for
    missing capabilities and plan substitutes.
 2. **Prepare** (fcc-wf-scene-prep) → reviewed scene package.
 3. **Previs** (fcc-wf-previs) → feasibility PASS, environment approval, animatic.
 4. **References** (fcc-wf-references) → locked or signed-approved inputs per unit.
+4a. **Animatic with the lines, always, unasked** (ADR-0037): as soon as the start frames are approved and the lines
+   have takes, build the scene's animatic in the project's NLE (DaVinci Resolve where bound). Each unit stands on its
+   approved start frame for its planned length, with the takes laid at their onsets (the approved take, else the
+   candidates on separate tracks to choose from). The director selects and ranks the takes there and adjusts the
+   lengths, where it costs nothing; the owner approves takes only where the project's authority config reserves them
+   (`protected_decisions` or the delegation's reserved list). Video is generated only against the animatic's timing, and rebuilt whenever a frame, a take or a
+   length changes.
 5. **Vertical slice** if no measured cost exists: one representative unit through generation and into a cut; update
    the estimate; if the scene cannot fit the budget, escalate with the measured numbers before continuing.
 6. **Generate and repair** (fcc-wf-shot-generation) unit by unit; respect gate denials as stage routing.
 7. **Assemble and review** (fcc-wf-sequence); route notes; minimal re-cuts.
+7a. **Sequence review of the picked windows, required.** Before finish and before asking for acceptance, an
+   independent review of kind `sequence` judges the windows the edit actually uses across every cut (rubric TC-8: an
+   action, such as an exit through a door, is never shown twice; eyelines, direction, props and wardrobe across the
+   cut). It must PASS. Any change after it (a retake, a new window, a re-trim) needs a new sequence review of the
+   changed cuts and their neighbours; a per-clip review does not replace it.
 8. **Sound** (fcc-wf-sound-post) as far as the delegation covers.
 9. **Report and retrospective** (fcc-wf-retrospective): accepted cut for owner acceptance, spend vs budget, open
    escalations, lessons.
@@ -79,8 +93,8 @@ Use each stage's failure table; correct the earliest defective artifact; escalat
 (fcc-correction-loop) with the escalation packet. Never stop the whole scene for one blocked unit.
 
 ## Completion criteria
-All units accepted or escalated; reviewed assembly delivered for owner acceptance; spend within budget; state and
-retrospective complete.
+All units accepted or escalated; a sequence review PASS of the current cut (step 7a); reviewed assembly delivered for
+owner acceptance; spend within budget; state and retrospective complete.
 
 ## Carry-forward
 Autonomy inside the delegation, never outside it. Check state and the instrument's ledger before any paid call after a

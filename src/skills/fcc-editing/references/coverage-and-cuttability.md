@@ -11,7 +11,7 @@ generated production every missing angle is a new paid unit, and its consistency
 edit first and shoot later." The animatic is the rough cut that the shots are produced against, and trimming an
 extra second early "can save subsequent teams hours" `[VP; S-P3-edit-03]`. Previs editors likewise build "scene
 coverage … as it should be shot" and test it by cutting, with sound and temp music, before the shoot
-`[VP; S-P3-edit-02]`. ROOMS had no editor voice before generation: jump cuts, repetition and plans "with no air" were
+`[VP; S-P3-edit-02]`. The reference production had no editor voice before generation: jump cuts, repetition and plans "with no air" were
 found late `[P1:15 §4.2, RM-ED1, RM-ED2, RM-D2]`. `[AI]` FilmCrewCodex therefore makes the coverage plan and the
 animatic review an editing deliverable *before* any paid unit.
 
@@ -46,7 +46,10 @@ direction map (fcc-script-supervision), and the model-qualification cards that s
 | cutaway | context outside the main action; time compression; bridge (CK-27) | ellipsis, attention cue outward |
 | pov | what a character sees, tied by a look (CK-18) | discovery, threat |
 
-Variety is never a purpose: an unusual height or lens needs a stated motivation `[P1:15 RM-C6; P1:EXP EXP-05-05]`.
+These are coverage roles; what the audience must understand from a shot is the shot record's `purpose`
+(fcc-directing), never redefined here. Variety is never a purpose: an unusual height or lens needs a stated motivation `[P1:15 RM-C6; P1:EXP EXP-05-05]`.
+Repetition needs a reason too: a set-up repeated for another beat names its purpose (return, echo, anchor)
+`[RETRO-2 R8]`.
 
 ## Reaction space and durations
 - Planned duration ≥ the covered lines + reaction space when a reaction must land (CK-25.D2, `[P1:15 RQ-10]`). One
@@ -56,7 +59,7 @@ Variety is never a purpose: an unusual height or lens needs a stated motivation 
 - Reaction space is a scene/project value, not a norm. Start around one second and adjust per beat; comedy timing,
   grief and suspense all differ `[PK]`.
 - Never make a line fit by speeding up the take; lengthen the plan or change the cut pattern. Speed changes alter
-  pitch and the performance's rhythm `[PK]`; ROOMS made it binding policy never to time-stretch speech
+  pitch and the performance's rhythm `[PK]`; the reference production made it binding policy never to time-stretch speech
   `[P1:15 §8]` (a project parameter there; here a strong default).
 
 ## Handles
@@ -97,7 +100,7 @@ with `assets/templates/sequence-review.md` at speed:
 4. Route each finding to the earliest artifact: missing set-up → coverage plan (and directing if the cut pattern is
    wrong); eyeline → camera spec or eyeline map; duration → plan timing; geography → coverage (a re-establishing view)
    or lens choice with fcc-cinematography.
-In ROOMS the segment's animatic, cut from previs stills with real takes, was reviewed and approved by the owner; the
+In the reference production the segment's animatic, cut from previs stills with real takes, was reviewed and approved by the owner; the
 practice is confirmed, its effect on spend was not measured `[P1:EXP EXP-05-03; P1:15 §7]`.
 
 ## AI-native coverage `[AI]`

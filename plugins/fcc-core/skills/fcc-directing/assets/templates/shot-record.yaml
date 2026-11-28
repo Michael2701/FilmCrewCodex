@@ -6,6 +6,8 @@ schema: fcc.shot_record@1
 unit: CT-04/S06
 scene: CT-04
 beat: B4            # "Odell looks at Tomas for the first time" — the turning point
+# purpose is THE definition of the shot's purpose; camera_requirement.purpose copies it and the coverage plan's
+# set-up `purpose` is its coverage role (master/single/…), not a second purpose.
 purpose: The audience sees the moment she chooses to look at him; hold on her before cutting (decision D-2).
 centre_of_interest: ODELL's eyes
 coverage_role: single

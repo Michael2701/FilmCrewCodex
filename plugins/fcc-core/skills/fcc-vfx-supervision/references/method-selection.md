@@ -58,5 +58,5 @@ replaced, carry every check of the old method into the new sheet or have the own
 
 ## Evidence
 VFX supervisor role, method and errors `[PK; S-PR2-36 (IDENTIFIED, not read)]` `[PK; 02B R-C6-01]`; supervisors'
-method reasoning `[VP; S-P3-vfx-03]`; AI translation `06` §1.16, §1.18, §1.20 `[AI]`; ROOMS cases as cited. The VES
+method reasoning `[VP; S-P3-vfx-03]`; AI translation `06` §1.16, §1.18, §1.20 `[AI]`; the reference production cases as cited. The VES
 Handbook is the missing primary text for this file (see `sources.md`).

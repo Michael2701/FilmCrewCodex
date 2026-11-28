@@ -1,7 +1,7 @@
 # Worked examples
 
 **Contents:** E1 *Night Ferry* cabin — a feasibility pass from planted defects to PASS (fictional; fixtures in
-`evals/fcc-previs-spatial/fixtures/`) · E2 Validation depth discovered one round at a time (ROOMS evidence case,
+`evals/fcc-previs-spatial/fixtures/`) · E2 Validation depth discovered one round at a time (production evidence case,
 generalised) · E3 A beautiful plate that is geometrically wrong (generalised)
 
 ## E1 — *Night Ferry*, SC-04 (fictional contemporary drama, a 2.6 × 2.2 m ship's cabin)
@@ -42,7 +42,7 @@ would only hide the defect. The eye-level and crop findings are the camera's own
 the meshes pending), open: hand-over at posed-proxy depth. The changed marks go back to directing as information
 with before/after renders.
 
-## E2 — Validation depth discovered one round at a time (ROOMS evidence case)
+## E2 — Validation depth discovered one round at a time (production evidence case)
 A remote director's blocking for a segment with several doors and four characters was checked in successive
 depths, each requested after the previous passed: 0.20 m cylinders (PASS) → cylinders in the built set with door
 leaves (walk-throughs and door sweeps found) → door leaves across routes and a closing grip too near the hinge →

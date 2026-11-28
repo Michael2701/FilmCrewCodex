@@ -31,7 +31,7 @@ Correction Handbook* (shot-matching chapter) appeared in search results; not rea
 | Generated media often has undeclared colour space / limited bit depth | `02B` R-C1-05, R-C5-05 | HY |
 | Instrument grading is filter-chain/LUT only; "one LUT per project" | `14` §4 | PK (review of the instrument) |
 
-## Production evidence (ROOMS, single project; mechanisms, not norms)
+## Production evidence (single production; mechanisms, not norms)
 | Claim | Evidence |
 |---|---|
 | Colour/exposure differences regenerated instead of graded; `grade` code never regenerated | `[P1:15 RM-M4, RQ-13, §7]` |

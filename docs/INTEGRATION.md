@@ -2,7 +2,7 @@
 
 FilmCrewCodex (FCC) owns professional knowledge, decision method, workflows and portable contracts (capability names,
 spec schemas, the owner-record contract). Instruments own execution: OpenMontage (OM) tools and its production
-control, project CLIs such as ROOMS `bin/r2`, Blender. The film project owns screenplay, canon, decisions, assets and
+control, project CLIs such as `bin/studio`, Blender. The film project owns screenplay, canon, decisions, assets and
 state. FCC never imports or patches an instrument; OM never imports FCC (it implements the published record contract,
 `docs/CONTRACT.md`). Supersedes the Phase 3 version of this guide (proposals OM-1…OM-7 are now implemented or decided,
 §6).
@@ -14,7 +14,7 @@ state. FCC never imports or patches an instrument; OM never imports FCC (it impl
    │  Bash / MCP / Agent tool calls
    ▼
  FCC PreToolUse gate (.fcc/runtime, hooks)        early, preventive: authority, locks, review, consent, protected files
-   │  bin/r2 …, bin/om <tool> …, python scripts, anything
+   │  bin/studio …, bin/om <tool> …, python scripts, anything
    ▼
  OpenMontage BaseTool.execute → production control   FINAL authority for paid calls (every route through OM code)
    │  in-process (same OS user)  or  broker (separate OS user that alone holds credentials and state)
@@ -24,7 +24,7 @@ state. FCC never imports or patches an instrument; OM never imports FCC (it impl
 
 | Route to a provider | Hook | OM production control | Credential boundary (broker installed) |
 |---|---|---|---|
-| `bin/r2 kling-clips/kling-frames/sound generate`, `bin/om <tool>` | gated | enforced | enforced |
+| `bin/studio make-clips/make-frames/sound generate`, `bin/om <tool>` | gated | enforced | enforced |
 | A script or `python -c` that calls an OM tool | not visible | enforced | enforced |
 | Renamed copy / wrapper of a project CLI | maybe | enforced | enforced |
 | Agent code calling a provider directly (curl, `kling` CLI, SDK, skill scripts) | denied when literal (`forbidden_programs`, `Read` deny on credential files, `skillOverrides`) | not visible | **enforced only when the agent's account has no credentials** |
@@ -48,7 +48,7 @@ A project binds them in `.fcc/bindings.json` (`fcc.bindings@1`):
       "cost": {"resource": "kling_credits", "rate": 10, "per": "duration", "default": 5, "raise_from": ["max_credits_estimate"]},
       "requires": ["authorization", "reference_lock", "budget", "retry_limit", "consent"],
       "entries": [
-        {"entry": {"program": ["bin/r2"], "subcommand": ["kling-clips"], "mentions": ["kling_cli_video"]},
+        {"entry": {"program": ["bin/studio"], "subcommand": ["make-clips"], "mentions": ["kling_cli_video"]},
          "unit_mode": "each_positional", "unit": "{--segment}/{0}",
          "args": {"value_flags": ["--segment"], "dry_run_flags": ["--dry-run"], "forbidden_flags": {"--approve": "…"}}},
         {"entry": {"program": ["bin/om"], "subcommand": ["kling_cli_video"]}, "unit": "{--unit}",
@@ -71,6 +71,10 @@ A project binds them in `.fcc/bindings.json` (`fcc.bindings@1`):
   delegation budget it draws on (`budgets[]` in the delegation for several resources).
 - `instrument_enforced: true`: the instrument reserves budget and counts attempts authoritatively; the hook still
   checks authority, locks, review and consent but keeps no second reservation.
+- `retry_limit` (optional, integer ≥ 1): a per-capability attempt cap. The delegation carries one retry limit per unit
+  and operation (`fcc.delegation@1` has no per-operation field); both the hook gate and the instrument's guard use
+  the lower of the delegation's and the binding's limit (ADR-0039). Per-operation caps therefore live here, in the
+  owner-approved bindings, and one delegation with a high ceiling covers a whole segment.
 - `instrument`: how OM attributes a call to a unit (`inputs.production.unit` wins; `unit_rules` otherwise; no unit →
   refused), which input keys are not consumed files, and tool → capability overrides (defaults by OM tool
   capability: video/image/tts/music/sfx/avatar/lip_sync/enhancement/analysis).
@@ -79,8 +83,8 @@ A project binds them in `.fcc/bindings.json` (`fcc.bindings@1`):
 - The owner signs a `config` approval of the exact bytes of both files; OM verifies it before every paid call.
 
 ## 3. Execution contracts
-- **Free capabilities:** the binding's `run` names a command with structured output (ROOMS: `bin/r2 probe PLAN
-  --segment S [--checks] [--lens --height --from --look-at --yaw --pitch]` returns camera, figures, render and
+- **Free capabilities:** the binding's `run` names a command with structured output (for example `bin/studio probe PLAN
+  --episode E [--checks] [--lens --height --from --look-at --yaw --pitch]` returns camera, figures, render and
   check verdicts as JSON; units metres/degrees/mm; model axes x east, y south, z up; Blender y = −model y).
 - **Paid capabilities through OM:** `bin/om <tool> --inputs FILE.json --unit U [--stage S --skill K --attempt N]`
   (= `python -m tools.run`) returns `{tool, success, data, artifacts, error, cost_usd, production_control}`; exit 3 =
@@ -89,13 +93,13 @@ A project binds them in `.fcc/bindings.json` (`fcc.bindings@1`):
   discovery and input schemas.
 - **State:** `bin/om-control status --json` (authoritative spend, open operations), `fcc state digest` (FCC state +
   instrument status), `fcc doctor` (readiness).
-- FCC spec semantics → ROOMS/OM consumers:
+- FCC spec semantics → project/OM consumers:
 
-| FCC spec | ROOMS / OM consumer | Notes |
+| FCC spec | Project / OM consumer | Notes |
 |---|---|---|
-| `camera_spec`, `camera_requirement` | working layer `config/fcc_previs_overlay.json` `cameras_added` / `plans[P]` → r2 | director overlays are canon (ADR-0026) |
+| `camera_spec`, `camera_requirement` | working layer `config/fcc_overlay.json` `cameras_added` / `plans[P]` → project CLI | director overlays are canon (ADR-0026) |
 | `blocking` | `plans[P].people`, `per_plan_marks`, `route_times_sec` | |
-| `continuity_ledger` | `presence.yaml`, `bin/r2 cinematic sequence` | |
+| `continuity_ledger` | `presence.yaml`, `bin/studio sequence` | |
 | `generation_spec` | `bin/om kling_cli_video` inputs / `clip_specs.yaml`, `prompt_specs.yaml` | prompt composition stays in the project |
 | review finding | `reviews/` + `qc/cinematic/*.json` | F1–F5 |
 | approval / delegation / lock | signed FCC records; `state/locks/*.json` | replace `--approve` owner words and seed.py budgets in controlled projects |
@@ -112,6 +116,13 @@ A project binds them in `.fcc/bindings.json` (`fcc.bindings@1`):
 | Review results | FCC `reviews/` + review ledger | — |
 | Measurements (time, cost, attempts, rejections) | OM `lib/prod_analytics` (ops.jsonl → SQLite index) | never used for authorization |
 
+## 5. Example: a project bound to an instrument
+`runtime/templates/bindings.examples/example-project.json` and `example-instrument.json` show the schema with an
+invented still/video/audio instrument: free capabilities with structured output, paid capabilities with costs and
+required guards, several entry points per capability, forbidden programs and MCP tools. A series workspace keeps its own
+bindings, calibrated costs (from its own provider ledger), patches to the instrument and copy tooling; none of that
+belongs in the harness. Coverage: `docs/implementation/phase4/CAPABILITY_COVERAGE.md`.
+
 ## 6. Status of the Phase 3 proposals
 
 | # | Status | Where |
@@ -120,7 +131,7 @@ A project binds them in `.fcc/bindings.json` (`fcc.bindings@1`):
 | OM-2 fail closed (`analytics_check:false`, unknown shot ids, missing retry policy, missing state/ids/authority) | **Implemented** for controlled projects; standalone behaviour unchanged | `kling_cli_video._controlled_refusal`, guard G-UNIT/G-CONFIG/G-STORE |
 | OM-3 content hashes | **Implemented**: registry sha256/approved_sha256/verify/backfill; every consumed input hashed against locks | `lib/asset_registry.py`, guard G-LOCK |
 | OM-4 authenticated budgets | **Implemented**: signed delegation budgets (multi-resource) reserved in the control store; seed.py not consulted in controlled projects | guard, `store.py` |
-| OM-5 direct-provider routes | **Implemented** at three levels: harness, early and best-effort (`Skill` deny + `skillOverrides`, `Read` deny, the gate denies literal mentions of credential locations in shell commands and Read/Grep/Glob paths, forbidden programs); instrument (ROOMS sound now through `elevenlabs_sfx`/`elevenlabs_tts`); credentials (broker) — **only the last is a boundary against a hostile agent** | FCC `init.py`, `gate.credential_hits`, OM `elevenlabs_sfx.py`, broker |
+| OM-5 direct-provider routes | **Implemented** at three levels: harness, early and best-effort (`Skill` deny + `skillOverrides`, `Read` deny, the gate denies literal mentions of credential locations in shell commands and Read/Grep/Glob paths, forbidden programs); instrument (project sound now through `elevenlabs_sfx`/`elevenlabs_tts`); credentials (broker) — **only the last is a boundary against a hostile agent** | FCC `init.py`, `gate.credential_hits`, OM `elevenlabs_sfx.py`, broker |
 | OM-6 all paid operations | **Implemented**: every tool with billing `paid` (API/HYBRID default) is controlled; capability-specific costs/resources/retry limits | `BaseTool.billing`, `classify` |
 | OM-7 MCP facade | **Rejected** (ADR-0025); `tools.run` is the structured contract | |
 | R-1 per-segment state | **Implemented** in FCC (per-scope state files, digest per segment, instrument status) | `fcclib/state.py` |
@@ -128,3 +139,8 @@ A project binds them in `.fcc/bindings.json` (`fcc.bindings@1`):
 ## 7. Missing capability handling
 Unbound capabilities: skills report `MISSING <capability>`, use a declared substitute (labelled) or a recorded manual
 step, or escalate. They never call a provider directly.
+
+## Project map (ADR-0036)
+The production's tool writes `state/project_map.md` (or `roles.map`) from its own records: the cast with approved
+faces and voices, each unit's status, budgets, open corrections, and the commands per stage. The session-start digest
+hands it to every session with its age. Regenerate it whenever the tool changes state, so it never goes stale.

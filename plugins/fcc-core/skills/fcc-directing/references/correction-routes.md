@@ -30,6 +30,7 @@ not a cause `[P1:15 RM-M3]`.
 | Unmotivated angle or height | Is there a stated motive? | camera motivation (brief) | §9 cinematography brief; default to eye line |
 | Shot right, sequence wrong | Was an animatic reviewed? | coverage / interpretation | sequence-level revision before spend |
 | Same defect after a correct, complete spec, twice | — | model limitation (not directing) | method change: re-cover, split, insert; record scope |
+| A planned instrument lost in execution (close-up became medium, insert or move dropped, two-shot split, a scripted person removed) | Which beat did the instrument carry, and what carries it now? Does a provider-limit card inside its scope force the loss? | visual strategy (§1a) | §1a re-plan the beat with a substitute (fcc-cinematography `shot-design.md` §3); an exclusion needs the card id; never accept it as a per-shot change |
 
 ## Worked diagnosis
 A two-person exchange: in the reverse, the listener looks into the lens. Observation: gaze within a few degrees of the
@@ -49,7 +50,7 @@ camera" added — that leaves the cause in place `[P1:15 RM-C3, RM-E3]`.
 ## Re-covering vs retrying
 Retry only when the failure class is one a new attempt can plausibly fix (stochastic artefact). Planning defects go
 upstream. A set-up that fails repeatedly with a correct spec is re-covered (split into singles, insert, different
-size) `[P1:15 RQ-11, RM-ED3]`; ROOMS re-covered a two-face eyeline exchange as singles and each was accepted at the
+size) `[P1:15 RQ-11, RM-ED3]`; the reference production re-covered a two-face eyeline exchange as singles and each was accepted at the
 first attempt `[P1:EXP EXP-06-08]`.
 
 ## When to escalate

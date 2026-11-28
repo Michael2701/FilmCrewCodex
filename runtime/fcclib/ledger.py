@@ -69,7 +69,11 @@ def read(path: Path) -> LedgerState:
         return LedgerState([], True)
     entries: list[dict[str, Any]] = []
     prev = GENESIS
-    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:          # unreadable = not intact (fails closed, never crashes callers)
+        return LedgerState([], False, f"unreadable: {e}")
+    for n, line in enumerate(text.splitlines(), 1):
         if not line.strip():
             continue
         try:

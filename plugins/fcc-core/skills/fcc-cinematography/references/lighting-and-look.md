@@ -58,7 +58,7 @@ settings stored by the instrument; the plan stores intent and references.
   practicals that cast no light, even faces in candle-lit scenes and shadows in several directions (CK-34
   signatures). Describe sources in world terms (which window, which side of the room), carry the lighting from the
   start frame or plate, and check shadow direction as a model-measured tripwire (CK-34.M1) — humans accept.
-- An unscripted flame or lamp in frame is a continuity defect with a cost: in ROOMS a lit match appeared in a hand
+- An unscripted flame or lamp in frame is a continuity defect with a cost: in the reference production a lit match appeared in a hand
   that had no match in the script and the shots were redone `[P1:15 RM-O3]`.
 
 ## 5. Look intent for colour

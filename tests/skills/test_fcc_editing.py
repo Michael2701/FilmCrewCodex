@@ -262,3 +262,20 @@ def test_edl_template_validates():
     bad = copy.deepcopy(data)
     bad["events"][0]["track"] = "video1"
     assert fcc_schema.validate(bad, EDL_SCHEMA)
+
+
+def test_coverage_size_is_an_intended_size_verified_against_the_camera_later():
+    """Blind review A-7: coverage now runs before the cameras (fcc-wf-scene-prep), so the coverage plan's `size` is an
+    intended size that the camera spec verifies later, never one computed from a camera spec that does not exist yet."""
+    def find(node):
+        if isinstance(node, dict):
+            if isinstance(node.get("size"), dict) and "description" in node["size"]:
+                yield node["size"]["description"]
+            for v in node.values():
+                yield from find(v)
+        elif isinstance(node, list):
+            for v in node:
+                yield from find(v)
+    descs = list(find(PLAN_SCHEMA))
+    assert descs and all("computed from the camera spec" not in d for d in descs)
+    assert any("Intended" in d and "verified against the camera spec later" in d for d in descs)

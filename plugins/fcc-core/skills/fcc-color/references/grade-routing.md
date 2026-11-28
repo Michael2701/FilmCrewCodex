@@ -5,7 +5,7 @@ corrections · Revalidation · Recording
 
 ## The rule
 A colour or exposure mismatch within grade range goes to post, not to regeneration (CK-36.D2, `[P1:15 RQ-13]`).
-ROOMS treated colour and exposure differences as reasons to regenerate until a `grade` failure code that is never
+The reference production treated colour and exposure differences as reasons to regenerate until a `grade` failure code that is never
 regenerated was added `[P1:15 RM-M4; §7]`. Grading is free; a paid attempt is not, and it brings new behaviour errors
 with it — re-taking four accepted clips to fix a base-asset issue introduced towel timing, flame and stranger errors
 `[P1:EXP OS-11]`.

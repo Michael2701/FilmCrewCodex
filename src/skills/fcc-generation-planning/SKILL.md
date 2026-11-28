@@ -50,7 +50,7 @@ by guessing; ask the owning skill.
 | Timing | Beats inside the clip; clip ≥ cut + handles; reaction after its trigger `[P1:15 RM-P3, RQ-10]` | GS-D2; CK-25.D2 | Re-time or split |
 | State and gaze | Start state = ledger `state_in` (before the event); gaze targets are present world ids `[P1:15 RM-CS2, RM-E3]` | GS-D3/D4 | Fix ledger or spec, not the prompt |
 | Risk | Classify per unit; 3+ people, off-screen gaze with two faces, physical events, handoffs = high `[P1:15 RM-G1, RM-E4; 06 §1.16]` | GS-D10 | Add anticipated failures and fallback |
-| Provider limits | Cite dated, scoped T4 notes; never write them as rules `[P1:15 RQ-11, RQ-24, §8]` | GS-D8 | Re-qualify (fcc-model-qualification) |
+| Provider limits | Cite dated, scoped T4 notes; never write them as rules `[P1:15 RQ-11, RQ-24, §8]`. Every rule derived from a limit is in the provider-limit register: card id, measured evidence, date, EXACT scope and what it still allows ("two people per generation pass" is not "two people per frame") `[RETRO-2 C§4, R4]` | GS-D8; review DD-12 | Re-qualify (fcc-model-qualification); restore an instrument cut outside the scope |
 | Spend | Lock only reviewed inputs; estimate; dry-run the gate; spend only inside the delegation `[P1:15 RM-M1]` | GS-D5/D7; `python3 -I .fcc/runtime/fcc.py check` | Stop; escalate budget questions |
 | Attempt review | Whole frame, used interval, against acceptance criteria; metrics reject, people accept `[P1:15 RQ-14, RQ-21]` | attempt log | Classify and route |
 | Repair | Failure class → route; one changed variable with a written hypothesis; planning defects upstream; recoverable → post `[P1:15 RQ-13, RM-M3, RM-M4]` | GS-D6; G-RETRY | Method change or escalation packet |
@@ -61,7 +61,7 @@ anything changing story, dialogue, identity or the creative brief; a workaround 
 is a compromise the owner approves `[06 §6 rule 3]`.
 
 ## Gotchas
-- Regenerating from an unchanged spec repeats a planning defect; most ROOMS rejections were behaviour failures that
+- Regenerating from an unchanged spec repeats a planning defect; most the reference production rejections were behaviour failures that
   recurred until the plan changed `[P1:15 §2, §4.1]`.
 - Spend before inputs were locked was the largest waste (≈ 26 % superseded upstream, ≈ 45 % with pre-lock rejects)
   `[P1:15 §2, RM-M1]`.
@@ -69,13 +69,22 @@ is a compromise the owner approves `[06 §6 rule 3]`.
   `[P1:EXP EXP-08-04]`.
 - Ordered clauses ("then") were still executed out of order; split shots or start+end frames worked `[P1:EXP EXP-08-01]`.
 - A limit seen on one model ("tail frame needs high resolution") was applied to all models; scope and date every note
-  `[P1:EXP X-20, OS-04]`.
+  `[P1:EXP X-20, OS-04]`. The reverse also happens: a provider refused an end (tail) image at its lowest resolution,
+  and the refusal surfaced only at the paid submit. Plan the resolution together with the method (start + end frames
+  need the tier that accepts an end image) and make the free dry run show the provider's preflight `[RETRO-2 D§2 C3]`.
 - Large mixed reference sets blended identities; differently framed references re-framed the shot `[P1:EXP EXP-07-08]`.
 - Colour and exposure differences go to the grade, never to regeneration `[P1:15 RM-M4]`.
 - A new tool or method silently dropped the old method's checks; carry every check over or have it retired `[P1:15 RM-M2]`.
 - After an infrastructure failure, check the instrument's job ledger before resubmitting: double payment `[P1:EXP EXP-13-10]`.
 - An agent's pick is not "accepted"; only owner/director acceptance locks `[P1:15 RQ-21]`.
 - Long batches hide systematic defects; run the first item alone `[P1:15 RM-M5]`.
+- Shooting video before the scene's animatic with its lines fixes the plan lengths and the line onsets at the most
+  expensive stage. Build the animatic on the approved start frames first, every time, without being asked; the
+  project's tool refuses a paid clip that the current animatic does not hold (ADR-0037) `[owner 2026-11-28]`.
+- A frame described sharp beyond its depth of field is redrawn wider. Close singles worded with the whole set "in
+  place" and "deep focus" made the generator pull the camera back. Write the spec from the camera spec's focus band
+  (CK-14.D5): name the person and what they touch, and leave the set outside the band as soft
+  `[owner 2026-11-28; production validation]`.
 
 ## Procedure
 1. **Plan the scene.** Fill `generation_plan.yaml`: units in order, risk, method, estimate per unit, totals within the

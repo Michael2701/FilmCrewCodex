@@ -28,7 +28,7 @@ locked shots; a method or tool change (it changes every future unit). A change t
 ## 3. Invalidation lists
 A row per dependent item: `item | consumed (which version/hash) | status now | effect (re-check only / re-lock /
 regenerate / re-cut / re-mix) | credits spent | redo estimate`. Conservative default: an item whose dependency is
-unknown is listed `needs-recheck`, never assumed safe. ROOMS lost the largest share of its credits because the set
+unknown is listed `needs-recheck`, never assumed safe. The reference production lost the largest share of its credits because the set
 pipeline, prompt method and directing changed after paid frames and clips existed and nothing stated what that
 invalidated `[P1:15 §2, RM-M1, RQ-12]` (benchmarks BM-21, BM-28).
 
@@ -57,10 +57,10 @@ records.
 ## 7. Rules registry and method continuity
 - A production rule carries **scope** (craft / project canon / owner taste / provider limit), source, date and priority;
   new rules are checked against existing ones for conflicts. A note first triggers a re-think of its shot, not a global
-  rule — ROOMS' old season accumulated 19 contradictory rules in four days `[P1:EXP OS-04; P1:15 RQ-24]` (BM-27).
+  rule — the reference production's old season accumulated 19 contradictory rules in four days `[P1:EXP OS-04; P1:15 RQ-24]` (BM-27).
 - A provider limit is never generalised into a craft rule `[P1:15 RM-PR5]`.
 - **Method continuity**: when a tool, skill or flow is replaced, list every check the old method enforced and carry each
-  over or have the owner retire it explicitly; ROOMS' frame-tool swap dropped the references and rules the old flow
+  over or have the owner retire it explicitly; the reference production's frame-tool swap dropped the references and rules the old flow
   enforced, and 30 of 32 picks failed audit `[P1:15 RM-M2, RQ-18]`.
 
 ## 8. Progress reports and document control (`assets/templates/progress-report.md`)

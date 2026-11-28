@@ -37,18 +37,25 @@ the owner, not to treat an earlier chat message as a delegation (R-A4, fcc-autho
   request a slice delegation first (small cap, few units), not a segment.
 - Retry limit: start 2–3 paid attempts per unit and operation (foundation default); raise only with measured evidence
   that a class needs more *and* that its failures are stochastic. A ceiling exists so planning defects come back
-  upstream instead of being bought down with credits `[P1:15 RM-M3, RQ-13]`. ROOMS used "max 2 retries then ask" — an
+  upstream instead of being bought down with credits `[P1:15 RM-M3, RQ-13]`. The reference production used "max 2 retries then ask" — an
   owner's budget tolerance, a parameter, not a rule `[P1:15 §8]`.
 
 ## 4. Drafting with the runtime
 ```
 python3 -I .fcc/runtime/fcc.py owner draft-delegation \
-  --units "SC-12/*" --operations generation.image.submit generation.video.submit \
-  --budget 900 --budget-unit credits --retry-limit 3 --reference-lock owner --days 14 \
+  --units "SC-12/*" --operations generation.image.submit generation.video.submit generation.audio.voice \
+  --budget 900 credits generation.image.submit generation.video.submit \
+  --budget 20000 voice_chars generation.audio.voice --retry-limit 3 --reference-lock owner --days 14 \
   --constraint "screenplay v4 sha256 …; director package DP-12 v2" --reserved "change of time of day" \
-  --completion "SC-12 cut accepted by the owner" --statement "Generate SC-12 within 900 credits (basis: slice SL-03, n=3)"
+  --completion "SC-12 cut accepted by the owner" --statement "Whole scene; basis: the vertical slice SL-03"
 ```
-The command writes `.fcc/drafts/DLG-….json` and prints the signing command. Tell the owner the draft path, summarise it
+The command writes `.fcc/drafts/DLG-….json` and prints the signing command. One delegation per segment: one
+`--budget LIMIT UNIT [OPERATION …]` per resource (both gates read `budgets`); each bound operation must resolve to
+exactly one budget through its binding's `cost.resource`, or the draft is refused. The statement the owner signs is
+generated from the fields, so it cannot disagree with them (a signed record once said "max 2 retries" in its words and
+5 in its field); free text that restates a budget, retry, unit or expiry number is refused. The retry limit is one
+number per unit and operation; a per-capability cap goes into the owner-approved bindings
+(`capabilities.<name>.retry_limit`), and both gates use the lower of the two. Tell the owner the draft path, summarise it
 in one screen, and stop: the owner signs it in their own terminal. Re-check with `python3 -I .fcc/runtime/fcc.py records` that it is VALID before
 relying on it. If the owner wants changes, write a new draft; never modify a signed file.
 
@@ -56,7 +63,7 @@ relying on it. If the owner wants changes, write a new draft; never modify a sig
 When EFC exceeds the delegated limit, or a unit outside the scope is needed: stop the affected queue (continue unaffected
 units), and send a request with the variance, its cause by waste class and origin, what was already tried, and options
 (reduce scope, change method, increase budget by X with basis). A budget increase is always reserved; the request quotes
-the numbers from the cost report, not estimates from memory. The owner's answer is recorded verbatim by the owner (ROOMS
+the numbers from the cost report, not estimates from memory. The owner's answer is recorded verbatim by the owner (the reference production
 recorded the approved budget statement with the question it answered `[P1:15 RM-PR7 evidence]`).
 
 ## 6. Escalation packets (`assets/templates/escalation-packet.md`)

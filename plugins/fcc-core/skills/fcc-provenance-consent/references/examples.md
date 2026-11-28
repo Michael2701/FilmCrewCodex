@@ -34,7 +34,7 @@ to redo ≈ 60 credits per fcc-producing; B seek estate permission; C keep, lega
 whether a public figure's portrait is permitted. Meanwhile SC-02 paid units are held; SC-03+ continue.
 
 ## 3. Generated small-apartment drama, synthetic cast (evidence case)
-*Generic wording of the ROOMS evidence `[P1:15 §1–§2]`.* All characters are synthetic (`likeness.kind: synthetic`,
+*Generic wording of the production evidence `[P1:15 §1–§2]`.* All characters are synthetic (`likeness.kind: synthetic`,
 `identities: []`), so the consent gate has nothing to check — the work here is provenance and acceptance.
 - **Acceptance trail.** In the old season, clips reported "accepted" were the agent's picks into the cut; the owner first
   saw them the next day and rejected the set `[P1:EXP OS-02, X-17]`. A provenance record would carry

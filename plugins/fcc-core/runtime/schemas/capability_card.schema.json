@@ -134,9 +134,11 @@
             "shot_size": {"type": "string"},
             "duration_s": {"type": "string"},
             "camera": {"type": "string"},
-            "conditions": {"type": "string"}
+            "conditions": {"type": "string"},
+            "unit_of_limit": {"type": "string", "description": "What the limit counts: per generation pass, per frame, per method, per model version (provider-limit register)."}
           }
         },
+        "still_allows": {"type": "string", "description": "What this exact scope still allows (two passes, a principal crop, an object insert); a decision that removes an instrument cites this card inside its scope."},
         "evidence": {"type": "array", "minItems": 1, "items": {"type": "string"}},
         "confidence": {"enum": ["observed_once", "repeated", "measured"]},
         "expires": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},

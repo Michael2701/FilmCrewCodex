@@ -1,6 +1,6 @@
 # Worked examples
 
-**Contents:** A Period mystery, night train (fictional, not ROOMS) · B Generated domestic dialogue scene (ROOMS as an
+**Contents:** A Period mystery, night train (fictional, not the reference production) · B Generated domestic dialogue scene (the reference production as an
 evidence case, generic wording) · C Correction routed to the earliest artifact
 
 ## A. Period mystery, night train (fictional production)
@@ -31,7 +31,7 @@ editing, which decides an over-the-shoulder reaction is not needed because the k
 **Generated exterior review.** The window plate shows a daylight sky in N2 → light/time drift (CK-23.D1) routed to the
 generation spec (time of day missing in the spec), not to a retry.
 
-## B. Generated domestic dialogue scene (ROOMS evidence, generic wording)
+## B. Generated domestic dialogue scene (production evidence, generic wording)
 *A shared-flat kitchen, mother, child and two neighbours; segment of 33 generated shots.* Evidence: `[P1:15 §3.7]`.
 
 - Two neighbours stay seated at their marks throughout. Frames picked from prompts that listed only the speakers showed

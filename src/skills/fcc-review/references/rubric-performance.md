@@ -19,5 +19,5 @@ generated action as a performance because it happened.
 
 **Typical findings.** Default neutral expression where the spec requires a reaction (F3 against the spec);
 gaze to camera when the target is off-axis (F1 if the target is named and visible in the plan); a listener frozen
-while spoken to (F3/F4 depending on the spec). ROOMS: behaviour was the largest rejection class (82 of 184 recorded
+while spoken to (F3/F4 depending on the spec). The reference production: behaviour was the largest rejection class (82 of 184 recorded
 decisions) and fixes that worked were mechanics and named targets, not adjectives `[P1:15 §2, §4.1.2]`.

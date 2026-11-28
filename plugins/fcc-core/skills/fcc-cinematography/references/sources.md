@@ -28,7 +28,7 @@ question. Labels are never upgraded.
 | S-PR2-01 (Netflix production guide 2017) | Colour pipeline document, no baked looks | VP |
 | research 02B R-C1-01…11 | DP, operator, 1st AC, gaffer, key grip, dolly grip responsibilities absorbed here | VP/PK as marked there |
 
-## Production evidence (ROOMS, single project)
+## Production evidence (single production)
 `[P1:15 RM-C1…C7]` camera placement and lens; `[P1:15 RM-B4, RM-B5]` separation, prop placement; `[P1:15 RM-E1…E5]`
 eyelines and screen direction; `[P1:15 RM-H2, RM-H3, RM-H4]` pose heights, child camera, prop scale; `[P1:15 RM-P2]`
 emotion in wides; `[P1:15 RM-CS5, RM-O3, RM-M4, RM-PD7]` practical states, unscripted flame, colour routing, render
@@ -36,6 +36,7 @@ artefacts; `[P1:15 RM-ED1–ED3, RM-D5, RM-PR5]`; `[P1:15 RQ-01, RQ-02, RQ-05, R
 `[P1:EXP EXP-04-04…08, EXP-05-02, EXP-05-05, OS-05, OS-14, OS-18, OS-22]`. Owner lesson 04 ("tilt, not pan") is
 EXP-04-08 / OS-22. These are observations of one production with specific tools; counts and thresholds are not
 general statistics.
+- `[RETRO-2 …]`: the retrospective of the second generated production segment (2026-11-28, kept with that production): part B §2 (review capture and coverage), C §2–6 (shot sizes, repetition, lost instruments, recommendations R1–R8), D §2–5 (contradictions, duplicated reviews, delegations), E §1.7–1.8 (prompt patterns that worked). One production, one provider family: the counts are observations, not norms.
 
 ## Gaps
 - No cinematography textbook inspected (Brown, S-CK-44 / S-PR2-59, IDENTIFIED only); lighting method rests on two ASC

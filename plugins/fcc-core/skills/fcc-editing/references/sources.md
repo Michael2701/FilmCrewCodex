@@ -30,7 +30,7 @@ Attempted, not accessible: Avid, "The film editor's role in creating an animated
 | Coverage families (Arijon, Katz) | S-CK-41, S-CK-42 | IDENTIFIED only — not read |
 | Murch, *In the Blink of an Eye*; Dmytryk; Pearlman | S-PR2-63, S-PR2-64, S-PR2-65 | IDENTIFIED only — not read |
 
-## Production evidence (ROOMS, single project; mechanisms, not norms)
+## Production evidence (single production; mechanisms, not norms)
 | Claim | Evidence |
 |---|---|
 | Jump cuts from one-by-one solving; angle/size as heuristic | `[P1:15 RM-ED1]` |
@@ -49,6 +49,7 @@ Attempted, not accessible: Avid, "The film editor's role in creating an animated
 | Never time-stretch speech (project policy) | `[P1:15 §8]` |
 | No editor voice before generation | `[P1:15 §4.2]` |
 | Instrument edit contract lacks timecode/interchange | `14` §6 |
+- `[RETRO-2 …]`: the retrospective of the second generated production segment (2026-11-28, kept with that production): part B §2 (review capture and coverage), C §2–6 (shot sizes, repetition, lost instruments, recommendations R1–R8), D §2–5 (contradictions, duplicated reviews, delegations), E §1.7–1.8 (prompt patterns that worked). One production, one provider family: the counts are observations, not norms.
 
 ## Labels and gaps
 - No ACE or Editors Guild craft manual was inspected; editing craft rests on the Murch interview, Yale, attention
@@ -58,4 +59,4 @@ Attempted, not accessible: Avid, "The film editor's role in creating an animated
   `[PK]`.
 - Reaction-space and handle values are project calibrations; no source gives a norm.
 - The AI-native adaptations (coverage plan before generation, alternates by risk class, generation length = plan +
-  handles) are `[AI]`, supported by ROOMS and the animation analogue, not tested across projects.
+  handles) are `[AI]`, supported by the reference production and the animation analogue, not tested across projects.

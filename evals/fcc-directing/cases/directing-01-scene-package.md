@@ -1,4 +1,4 @@
-# Case directing-01 — scene package from a locked scene (PRE, non-ROOMS)
+# Case directing-01 — scene package from a locked scene (PRE, non-reference production)
 
 **Task:** "Prepare the directing sections of the scene package for SC-03 under delegation DLG-007."
 

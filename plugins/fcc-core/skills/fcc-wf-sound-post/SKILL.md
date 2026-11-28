@@ -33,8 +33,10 @@ Dialogue edit and voice takes, cue sheet (every action/off-screen source covered
 notes and cues, mix and stems, QC report, state updates.
 
 ## Decision authority
-Agent: sound design, levels, perspective, ambience, cue placement, take selection. Owner: voice identity changes, new
-dialogue, licensed music choices, consent questions, final mix acceptance.
+Agent (the directing role): sound design, levels, perspective, ambience, cue placement, take selection — the director
+selects and ranks the takes. Owner: approves takes only where the project's authority config reserves them
+(`protected_decisions` or the delegation's reserved list); voice identity changes, new dialogue, licensed music
+choices, consent questions, final mix acceptance.
 
 ## Steps
 1. Dialogue: verify text against the locked screenplay; timing from takes; voice identity consistency; sync review

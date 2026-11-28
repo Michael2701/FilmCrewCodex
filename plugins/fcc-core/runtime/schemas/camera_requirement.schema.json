@@ -20,7 +20,7 @@
     "blocking_ref": {"type": "string"},
     "blocking_time_s": {"type": "object", "required": ["start", "end"],
       "properties": {"start": {"type": "number", "minimum": 0}, "end": {"type": "number", "minimum": 0}}},
-    "purpose": {"type": "string", "minLength": 3, "description": "What the audience must understand or feel from this shot"},
+    "purpose": {"type": "string", "minLength": 3, "description": "Copied from shot_record.purpose (fcc-directing owns the definition); what the audience must understand or feel from this shot"},
     "required_content": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/content"}},
     "must_be_absent": {"type": "array", "items": {"type": "object", "required": ["subject", "reason"],
       "properties": {"subject": {"type": "string"}, "reason": {"type": "string"},

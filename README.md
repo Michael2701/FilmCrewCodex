@@ -128,11 +128,11 @@ Production tools provide the technical capabilities necessary to execute those d
 
 Individual film projects define what is being created.
 
-FilmCrewCodex does not depend on OpenMontage, ROOMS, or any particular AI generation provider.
+FilmCrewCodex does not depend on OpenMontage, the reference production, or any particular AI generation provider.
 
 OpenMontage is the initial intended production integration.
 
-ROOMS is the first practical validation project.
+The reference production is the first practical validation project.
 
 Neither defines the limits of FilmCrewCodex.
 
@@ -629,9 +629,9 @@ A professional recommendation does not authorize an agent to modify a project's 
 
 Potential improvements must be presented through the appropriate review and approval workflow.
 
-## 17. ROOMS — First Validation Project
+## 17. The reference production — First Validation Project
 
-ROOMS is the initial practical validation environment for FilmCrewCodex.
+The reference production is the initial practical validation environment for FilmCrewCodex.
 
 It is an AI-assisted dramatic television series intended to provide real production scenarios for evaluating the framework.
 
@@ -650,9 +650,9 @@ Potential validation areas include:
 - Production quality control.
 - Generation cost optimization.
 
-Real production challenges identified during the development of ROOMS will help establish meaningful requirements and benchmark scenarios.
+Real production challenges identified during the development of the reference production will help establish meaningful requirements and benchmark scenarios.
 
-However, FilmCrewCodex must not become specialized exclusively for ROOMS.
+However, FilmCrewCodex must not become specialized exclusively for the reference production.
 
 The framework is intended to support different genres, formats, production scales, historical periods, and visual styles.
 
@@ -723,7 +723,7 @@ The implemented layout is described in `docs/implementation/DECISIONS.md` (ADR-0
 | Phase 1 | Professional research and knowledge architecture | Done (2026-11-24) |
 | Phase 2 | Agent Skills and Claude Code architecture research | Done (2026-11-24) |
 | Phase 3 | Implementation: 24 professional skills, foundation, workflows, reviewer, production controls, plugin | Done at framework level (2026-11-25) — see `docs/implementation/` |
-| Next | First real production validation on ROOMS (separate owner authorization) | Not started |
+| Next | First real production validation on the reference production (separate owner authorization) | Not started |
 | Later | Evidence-based refinement from real scenes; further crew agents only where evaluation shows a gain | — |
 
 The phase split of the original roadmap (separate phases for workflows, gates, review and tool integration) was merged
@@ -795,10 +795,6 @@ FilmCrewCodex exists to help AI-assisted filmmakers approach that challenge with
 ---
 
 **FilmCrewCodex — The knowledge of a film crew, available to AI agents.**
-
-## Sources and evidence
-
-Skills cite their evidence with stable ids (`[P1:…]`, `[P3:…]`, `research/…`). The research corpus they refer to, including the ROOMS production case study, is not part of this repository; `research/06_AI_NATIVE_FILMMAKING.md` is included because the build generates the legal snapshot from it.
 
 ## License
 

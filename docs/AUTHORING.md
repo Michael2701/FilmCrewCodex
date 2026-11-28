@@ -16,7 +16,7 @@ src/skills/fcc-<discipline>/
 ├── references/
 │   ├── <topic>.md               # depth, each named in the Reference map with "Read when …"; ToC if > 100 lines
 │   ├── failure-modes.md         # failure → signature → diagnosis → correction → evidence (required)
-│   ├── examples.md              # worked professional examples (required; at least 2, one non-ROOMS production)
+│   ├── examples.md              # worked professional examples (required; at least 2, one non-reference production)
 │   └── sources.md               # claim → source id + label (required)
 ├── assets/templates/            # every artifact a later step, gate or reviewer consumes
 └── scripts/                     # optional stdlib-only validators (read-only on inputs; name the fix; state limits)
@@ -85,8 +85,9 @@ evaluation scenarios (in `evals/`).
 ## 5. Evidence and honesty
 
 - Cite research by id: sources `S-…` resolve in `research/04_SOURCE_CATALOG.md` (or `research/agent-skills-architecture/
-  02_OFFICIAL_SOURCE_CATALOG.md`); ROOMS evidence as `[P1:15 RM-…]`, `[P1:15 RQ-…]`, `[P1:15 §n]`, experience matrix as
+  02_OFFICIAL_SOURCE_CATALOG.md`); production evidence as `[P1:15 RM-…]`, `[P1:15 RQ-…]`, `[P1:15 §n]`, experience matrix as
   `[P1:EXP …]`; foundation as CK ids.
+  `[P1:15 …]` citations refer to the production case study kept in that production's workspace (set `FCC_CASE_STUDY` for `build/trace.py`).
 - Claim labels: `[VP]` verified practice · `[VP-s]` snippet only · `[AP]` artistic principle · `[PK]` pretrained
   knowledge (not verified) · `[AI]` proposed AI adaptation · `[AR]` architectural · `[HY]` hypothesis. Never upgrade a
   label. Never claim a book was read unless it is INSPECTED in the catalog.
@@ -106,9 +107,9 @@ Units are explicit in field names or a `units` block (metres, degrees, millimetr
 
 ## 7. Project independence (lint deny-list + review)
 
-No provider or model names, no ROOMS character names, rooms, heights, paths or budgets in SKILL.md or core references.
+No provider or model names, no character names of the reference production, rooms, heights, paths or budgets in SKILL.md or core references.
 Provider limitations belong to dated T4 capability cards in the project (`fcc-model-qualification`). Project values
-belong to canon and bindings. Examples may use ROOMS *as an evidence case* with generic wording; every skill's
+belong to canon and bindings. Examples may use the reference production *as an evidence case* with generic wording; every skill's
 `examples.md` also includes at least one substantially different fictional production (genre, period, scale).
 
 ## 8. Evals (`evals/fcc-<discipline>/`, not shipped)

@@ -52,7 +52,7 @@ is hidden; a prop first seen in an insert with no source in the scene reads as a
 - **J cut**: the incoming shot's sound starts before its picture (anticipation, a voice pulls us in). **L cut**: the
   outgoing sound continues under the incoming picture (reaction to a line, continuity of thought) `[PK]`. Split edits
   smooth dialogue and carry ellipses; they need sync sound in handles. Never cut inside a word (CK-29.D2).
-- Near-identical set-ups a few degrees apart produce an unintended jump: ROOMS had pairs 3° apart and a 17° first
+- Near-identical set-ups a few degrees apart produce an unintended jump: the reference production had pairs 3° apart and a 17° first
   solve at similar size `[P1:15 RM-ED1]`. Below the angle/size heuristic it is a flag for justification (CK-20.D1).
 
 ## Screen direction and geography across cuts
@@ -91,7 +91,7 @@ around") `[VP; S-CK-30]`. Use it to *argue* a trade-off in the record, not to sc
 `[P1:EXP EXP-05-04]`). Every review of a cut answers, at speed and with sound: does the scene do what the package says
 the audience must understand and feel; is geography legible at each position-dependent beat; do reactions land; are
 cuts motivated and invisible where they should be; is there repetition; does time read; does rhythm serve the scene;
-are peaks earned? Use `assets/templates/sequence-review.md`. ROOMS found its sequence defects (eyelines across cuts,
+are peaks earned? Use `assets/templates/sequence-review.md`. The reference production found its sequence defects (eyelines across cuts,
 screen direction, repetition, orientation, levels) only once cut-pair and animatic review existed, or in the owner's
 viewing `[P1:15 §4.1 item 4]`.
 

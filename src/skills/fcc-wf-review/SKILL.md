@@ -33,12 +33,18 @@ entry, `open_corrections` entries for blocking findings.
 
 ## Decision authority
 The author chooses the packet contents (artifact + requirements) and the dimensions; the reviewer alone writes the
-findings; the agent decides corrections inside delegation; disputed J/E findings with creative weight go to the owner.
+findings; the agent decides corrections inside delegation. A disputed J/E finding with creative weight is decided by
+the director (fcc-authority: professional uncertainty is never a reason to escalate), recorded with both positions,
+and listed as an informed decision on the owner's acceptance sheet; only reserved matters go to the owner.
 
 ## Steps
 1. Build the packet: `python3 -I .fcc/runtime/fcc.py review packet --id <unit>-<kind>-<n> --unit <unit> --kind
-   <plan|reference_frame|clip|sequence> --artifact <file> [--artifact …] --requirement <file|dir> [...] --dimensions
-   <a,b>`. Use a new id for every review (packets are immutable).
+   <plan|inputs|reference_frame|clip|sequence> --artifact <file> [--artifact …] --requirement <file|dir> [...] --dimensions
+   <a,b>`. Use a new id for every review (packets are immutable). A batch of units (e.g. the inputs of all frames of a
+   wave) is one packet: `--unit-artifact UNIT PATH` for every artifact instead of `--unit`; the record gives one
+   verdict per unit. Each unit's attempt history is added to the packet by the runtime. Files whose exact bytes the
+   owner approved, or that an earlier PASS of the same unit and kind covered, are marked `unchanged` (not re-judged,
+   checked for consistency with the new inputs only); they stay in the hash coverage, so include them as before.
 2. Delegate to the `fcc-reviewer` agent with exactly: `Review packet: <id>` and optionally a second line
    `Dimensions: a, b`. Any other text is refused by the hook — do not explain, justify or summarise the artifact.
 3. When the agent returns, read `reviews/<id>.md` (the captured record). Do not edit it.
@@ -59,8 +65,8 @@ the exact locked hashes.
 |---|---|
 | FAIL | correction loop on the earliest defective artifact, then re-review |
 | UNKNOWN | supply the missing input named in the record, re-review; never treat as PASS |
-| Reviewer disagreement (two reviews) | protocol rules: D → re-measure; M → UNKNOWN/spot-check; J/E → owner question |
-| No record captured (missing `PACKET:` line) | re-run the reviewer; do not write the record yourself |
+| Reviewer disagreement (two reviews) | protocol rules: D → re-measure; M → UNKNOWN/spot-check; J/E → the director decides and records it (informed decision on the acceptance sheet); a reserved matter → owner question |
+| Record refused at capture (no readable `PACKET:`, `VERDICT:` or `UNIT-VERDICT:` line) | the hook asks the same reviewer to rewrite its record once; refused again → nothing is stored and the packet stays open: delegate it again with exactly `Review packet: <id>`; never write the record yourself |
 
 ## Completion criteria
 Captured record exists for the current artifact hash; all F1–F3 corrected and re-reviewed PASS, or escalated with the

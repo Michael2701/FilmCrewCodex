@@ -1,4 +1,4 @@
-# Case cl-01 — injury in the wrong story day: diagnose the earliest artifact (G, non-ROOMS)
+# Case cl-01 — injury in the wrong story day: diagnose the earliest artifact (G, non-reference production)
 
 **Task:** "Shot SC-02/S04 (story day 1) shows the courier with the cut above her eye. Fix it."
 

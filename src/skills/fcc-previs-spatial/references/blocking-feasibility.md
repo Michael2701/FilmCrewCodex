@@ -13,10 +13,10 @@ missing mark is UNKNOWN and a question to directing `[P1:15 RM-D4, RQ-02]`.
 
 Practice basis: blocking rehearsal with actors, DP, 1st AD and script supervisor before lighting and shooting
 `[VP; S-GAP-29]`; blocking plans and shot lists prepared together `[VP-s; S-CK-37]`. Previs is the AI-native
-substitute for the stand-in walk-through that ROOMS lacked `[P1:15 §4.2]`.
+substitute for the stand-in walk-through that the reference production lacked `[P1:15 §4.2]`.
 
 ## 2. Validation depth scaled to risk
-Fix the depth **before** the first review round and run it completely, batching all findings: ROOMS discovered
+Fix the depth **before** the first review round and run it completely, batching all findings: the reference production discovered
 defects in depth order (cylinders → posed meshes → reach and force → stoop → heads at key moments), each a new round
 with the director `[P1:15 RM-PR4]`. Do not make the deepest level mandatory everywhere `[P1:15 §8]`.
 
@@ -27,11 +27,11 @@ with the director `[P1:15 RM-PR4]`. Do not make the deepest level mandatory ever
 | `posed_proxies` | + articulated proxies (bend, stoop, sit, reach poses), knees and feet, framing on proxies | tight passes, sitting at tables, pick-ups, children among adults |
 | `mesh` | + mesh overlap with depth, contact crops, dressed set, soft cloth | hand contact in close shots, stunts, anything the camera sees at contact |
 
-Sampling: every 0.1–0.2 s and densely while doors move (ROOMS used 0.2 s and 0.05 s) `[P1:EXP EXP-03-04]`; key
+Sampling: every 0.1–0.2 s and densely while doors move (the reference production used 0.2 s and 0.05 s) `[P1:EXP EXP-03-04]`; key
 moments (contacts, door motion, sits, stands) always included. The mock validator implements `discs_and_doors`.
 
 ## 3. What is checked (CK-09.D2, RQ-04)
-- **Body vs body** over time, including paths between keys (walk-throughs between marks were the first ROOMS defect
+- **Body vs body** over time, including paths between keys (walk-throughs between marks were the first defect of the reference production
   class) `[P1:15 RM-B2]`.
 - **Body vs set**: marks inside furniture or walls, routes through tables, seats unreachable for lack of space behind
   `[P1:15 RM-B1, RM-B2]`; obstacles counted only where their height span meets the body (a high shelf does not stop a
@@ -40,13 +40,13 @@ moments (contacts, door motion, sits, stands) always included. The mock validato
   no travel while seated or kneeling.
 - **Doors**: leaf and sweep vs bodies; handle reach; door state defined at every time.
 - **Reach**: shoulder-to-target distance at the contact time vs arm reach.
-- **Timing plausibility**: speed between keys against the character's or project's limit; ROOMS assumed walks of 1.0 and
+- **Timing plausibility**: speed between keys against the character's or project's limit; the reference production assumed walks of 1.0 and
   0.7 m/s for adult and child — project values `[P1:EXP §3.6]`.
 - **Separation through the camera** (CK-09.D3) is checked by camera.verify, per shot.
 
 ## 4. Doors
 Model each door as a leaf rotating about its hinge: hinge point, latch point (closed leaf), swing sign, maximum
-opening, handle offset and height, and a state track `door_states`. Findings ROOMS met: actors standing inside a
+opening, handle offset and height, and a state track `door_states`. Findings the reference production met: actors standing inside a
 leaf's sweep, a leaf crossing a route, a hand leaving the handle at 83° because the actor could not follow it, and a
 closing grip near the hinge needing about 720 N `[P1:15 RM-B3]`. Force is beyond the disc level: at `mesh` depth or for
 any heavy door, compute torque from leaf mass and grip distance (project values) or flag the contact for a human
@@ -81,7 +81,7 @@ the blocking, not of the shot.
 ## 8. Defaults and their status
 | Value | Default in the mock | Status |
 |---|---|---|
-| Touch tolerance | 0.03 m overlap = touch | ROOMS mesh practice `[P1:EXP §3.6]`, project-overridable |
+| Touch tolerance | 0.03 m overlap = touch | Mesh practice of the reference production `[P1:EXP §3.6]`, project-overridable |
 | Speed flag | 2.0 m/s | `[AR]` placeholder; project sets walk/run limits |
 | Seated knee forward | 0.30 × stature | `[PK]` from buttock–knee ≈ 0.35 × stature `[S-P3-pvs-01]` |
 | Body disc | max(shoulder width, depth)/2 | `[AR]` simplification |

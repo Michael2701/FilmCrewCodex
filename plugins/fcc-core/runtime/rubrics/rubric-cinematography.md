@@ -15,6 +15,8 @@
 | CI-9 | Light motivated by visible or declared sources; practical states per shot; time of day consistent | D/M | PRE/SHOT | CK-34.D1, CK-34.M1, CK-23.M1 |
 | CI-10 | Size and angle serve the beat; scale progression across the scene | J/E | PRE/SEQ | CK-12.J1, CK-12.E1 |
 | CI-11 | Executed framing matches the approved camera spec | D/M | SHOT | decision/spec id (F3) |
+| CI-12 | Interior composition is not symmetric: the camera is off the room's centre line and at an angle to the walls (not square-on), unless `composition.symmetric` records the decision | D | PRE/SHOT | owner 2026-11-28; CK-11 |
+| CI-13 | Sharpness agrees with the focus band (F8): the set outside the band and any nearer OTS figure are soft; nothing outside the band is described sharp | D | PRE/SHOT | CK-14.D5, ADR-0032 |
 
 **Arithmetic to show.** hFOV = 2·atan(sensor_w / 2f); frame height at distance d = 2·d·tan(vFOV/2); vertical angle
 to eyes = atan((eye_h − cam_h) / horizontal distance). State units.
@@ -22,4 +24,5 @@ to eyes = atan((eye_h − cam_h) / horizontal distance). State units.
 **Typical findings.** "Eye level" camera at standing height on a seated subject (F1); a vertical crop "fixed" by
 panning (F1 on the correction — the defect is on the vertical axis: tilt or height) `[P1:15 §10]`; long lens loses
 geography at a position-dependent beat (F4 → E check, CK-10.E1) `[P1:15 RM-C7]`; unmotivated high angle (F4 unless a
-decision requires motivation, then F3) `[P1:15 RM-C6]`.
+decision requires motivation, then F3) `[P1:15 RM-C6]`. An exclusion of a size or a move "because of the generator" without a
+card id inside its scope is DD-12; an adult-height camera on a child's turn beat with no motive is CI-3/CI-4 F3.

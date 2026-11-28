@@ -32,12 +32,12 @@ which upstream decision was wrong. Not: physical feasibility and marks (fcc-prev
 
 ## Output contract
 `assets/templates/scene-package.md`: one package per scene; each section names its owning skill. Directing writes §1
-interpretation, §2 staging intent, §7a coverage strategy, §8 sound intent, §9 department briefs, §10 shot index, §11
+interpretation, §1a visual strategy, §2 staging intent, §7a coverage strategy, §8 sound intent, §9 department briefs, §10 shot index, §11
 decisions and questions. Every beat has a visible correlate; every shot names its beat (CK-03.D1/D2). Positions are
 world terms (named marks, furniture, openings), never screen terms. Decisions go to production state
 `decisions_applied` with the delegation id.
-`assets/templates/shot-record.yaml` (schema `shot_record`): the one canonical record per shot — beat, purpose, coverage
-role, lines, and path+hash references to every discipline's spec; downstream steps read it, never copies `[P1:15 RQ-01]`.
+`assets/templates/shot-record.yaml` (schema `shot_record`): the one canonical record per shot — beat, purpose (the one
+definition of the shot's purpose; the camera requirement copies it), coverage role, lines, and path+hash references to every discipline's spec; downstream steps read it, never copies `[P1:15 RQ-01]`.
 
 ## Core decisions
 | Decision | Understand → default | Evaluate | If it fails |
@@ -47,8 +47,9 @@ role, lines, and path+hash references to every discipline's spec; downstream ste
 | Staging intent | Distance and orientation are relationship; every move has a motive (approach, avoid, claim, task) `[PK; CK-09, CK-33]` | CK-09.J1; feasibility by previs (CK-09.D2) | Infeasible → change the staging, not the physics; keep the motive |
 | Entrances, exits, doors | An entrance has an established approach or a reaction; a door is an action with a doer, reason, state before/after `[P1:EXP EXP-03-05]` | Door state in ledger; door sweep by previs | Missing approach → add sound or a look; infeasible door → re-stage |
 | Presence vs visibility | "Where everyone is" (ledger) ≠ "who must be seen" (shot requirement); off-screen people are implied or heard `[P1:15 RQ-25]` | CK-10.D2 | Crowded frames → reduce required content, not presence |
+| Visual strategy | Before set-ups: narrative POV and eye height, scale arc (closest size on the turn; turn beats escalate), shared frame vs singles per relationship beat, instruments per beat, exclusions only with a provider-limit card id inside its scope (§1a) | Every instrument tied to a beat; every exclusion cites a card | A missing instrument → re-plan the beat; an exclusion without a card → restore the instrument |
 | Coverage strategy | Choose the family (master+coverage, planned pieces, oner) for the beat's need and risk; plan reactions and cut points first `[P1:15 RM-ED3]` | CK-25.D1/D2; fcc-editing cuttability | Missing reaction or overlap → add set-up; repeated failure → re-cover |
-| Camera motivation | Height, angle and lens follow eye line and beat; variety is never a goal `[P1:15 RM-C6, RM-C4]` | CK-12/CK-25.J1 | Unmotivated angle → state motive or return to default |
+| Camera motivation | Height, angle and lens follow eye line and beat; variety is never a goal, and repetition needs a reason too `[P1:15 RM-C6, RM-C4]` | CK-12/CK-25.J1 | Unmotivated angle → state motive or return to default |
 | Requirement priority | Every requirement is must / should / prefer, with a stop condition for searches `[P1:15 RM-D5]` | Priority field present | Must unattainable → choose (move prop / insert / split) and record |
 | Lock | After G1 the scene changes only on a demonstrated defect, failed constraint or owner decision `[P1:15 RQ-19]` | Lock state in package | Optimisation urge → note as F5, do not reopen |
 
@@ -64,10 +65,15 @@ role, lines, and path+hash references to every discipline's spec; downstream ste
   shots `[P1:15 RM-E1, RM-ED1, RM-ED2]`.
 - Durations shorter than line plus reaction space make scenes uncuttable `[P1:15 RM-D2; CK-25.D2]`.
 - A tool limit is not a craft rule; record its scope and origin, never generalise it into staging law
-  `[P1:15 RM-PR5, RQ-24]`.
+  `[P1:15 RM-PR5, RQ-24]`. A per-pass limit restated as per-frame removed scripted people and inserts from a whole
+  scene `[RETRO-2 C§4, R4]`: cut an instrument only with a card id whose scope covers it (fcc-generation-planning provider-limit register).
 - A start frame that already shows the shot's event done comes from describing content, not the first moment; state
   before-state and event separately `[P1:15 RM-CS2; CK-04.D2]`.
-- Unmotivated variety (an overhead angle "to differ") was rejected; motivate or drop `[P1:EXP EXP-05-05]`.
+- Unmotivated variety (an overhead angle "to differ") was rejected; motivate or drop `[P1:EXP EXP-05-05]`. The
+  reverse also cost a scene: the same safe set-up repeated for opposite emotions on turn beats. A repeated set-up or
+  same-size run on a carrier's turn beat records its reason (return, echo, anchor) or changes `[RETRO-2 C§2.6, R8]`.
+- An instrument lost during generation (a close-up became a medium, an insert or a move dropped) is a beat problem:
+  it comes back here with "what now carries this beat?", never accepted as a local per-shot change `[RETRO-2 C§5.4, R5]`.
 - Self-checking your own markup proves little; the reviewer re-extracts from the script `[P1:15 RM-PR1]`.
 
 ## Procedure
@@ -76,7 +82,8 @@ role, lines, and path+hash references to every discipline's spec; downstream ste
    understand and feel per beat, narrative POV (`references/scene-interpretation.md`).
 3. Stage: per beat, positions in world terms and why, motivated moves, entrances/exits, doors, props in hand, presence
    vs visibility, background action (`references/staging-and-coverage.md`).
-4. Cover: choose the coverage family, list set-ups by role (master, single, reaction, insert) and cut points with
+4. Visual strategy, then cover: fill §1a from the beats before any set-up exists (POV and eye height, scale arc, shared
+   vs singles, instruments per beat, exclusions with card ids). Then choose the coverage family, list set-ups by role (master, single, reaction, insert) and cut points with
    motivation; give each must-see item a priority and a stop condition. Ask fcc-editing for a cuttability pass.
 5. Brief departments with decisions they can execute (`references/department-briefs.md`); fill §9.
 6. Consolidate the scene package: request §4 marks (previs), §5 camera specs (cinematography), §3 performance spec

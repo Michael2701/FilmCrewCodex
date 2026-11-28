@@ -25,6 +25,7 @@
 | TC-5 | Light continuity / time of day | D/M | CK-23.D1, CK-23.M1 |
 | TC-6 | Objects persist and do not reset between independently generated shots | M | CK-22.M1 |
 | TC-7 | Is a mismatch visible at the cut in an attended region | E/J | CK-22.E1, CK-22.J1 |
+| TC-8 | Across each cut of picked clips, judged on the windows the edit uses (in/out), not on whole clips: no action completed in the outgoing shot is shown again in the incoming one (an exit, an entry, a door opened twice) unless a declared repeat | D | CK-21.D1, CK-22.D1 |
 
 ## Declared exceptions
 Read approved decisions for declared crossings, jump cuts, ellipses. A declared exception is recorded as information
@@ -34,4 +35,6 @@ consequence and name the decision owner.
 ## Typical findings
 Mug changes hands between S02 and S05 with no action (F2 against the canon ledger or F1 against the plan's own
 ledger); a person inside the frustum missing from the frame (F1, CK-10.D2); seated vs standing heights mixed across a
-reverse (F1 when computed).
+reverse (F1 when computed). A person who walks out through a door at the end of one clip's window walks out
+through it again at the start of the next (F1, TC-8): independently generated clips each play the whole action, so
+the cut must take the second clip after the shared moment (match on action).

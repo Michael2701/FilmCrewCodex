@@ -1,7 +1,7 @@
 # Lined script, dialogue completeness and continuity reports
 
 **Contents:** 1 The lined script and its generated equivalent · 2 Dialogue completeness · 3 Who is on screen for a line ·
-4 Notes for the editor · 5 Continuity reports by stage · 6 Script changes
+4 Notes for the editor · 5 Continuity reports by stage · 6 Script changes · 7 Instrument departures
 
 ## 1. The lined script and its generated equivalent
 On a shoot the supervisor draws a vertical line down the script page for each set-up, from where its coverage starts
@@ -13,7 +13,7 @@ if a character has only wavy lines in a scene, no set-up shows them speaking.
 `[AI]` In FilmCrewCodex the lined script is a **view of the ledger**, not a separate document: `shots[].covers.lines`
 says which set-up covers which lines and actions, `visibility.seen` says who is on screen. `check_ledger.py --lined`
 prints the matrix (`|` straight line: speaker on screen; `~` wavy: covered, speaker not on screen; `.` not covered).
-One canonical record avoids the drift between script, shot list and prompts that ROOMS fixed by generating everything
+One canonical record avoids the drift between script, shot list and prompts that the reference production fixed by generating everything
 from one record per plan `[P1:15 §7, RQ-01]`.
 
 ## 2. Dialogue completeness
@@ -58,3 +58,18 @@ Traditionally the supervisor notes every change from the screenplay by actors or
 affect later days to the AD team `[VP; S-P3-ss-01]`. Here: record the deviation as a finding with the line id; a change
 to approved dialogue is reserved to the owner; a change to action/business inside delegation is recorded by directing
 in `decisions_applied` and the ledger is updated with a new version.
+
+## 7. Instrument departures
+The lined script also records *how* each beat is covered. Per beat, three columns side by side:
+- **scripted**: the shot type the screenplay or cut list names (CU, ECU, insert, two-shot, wide, a move, who is seen);
+- **planned**: the instrument in the scene package (§1a visual strategy, §10 shot index, the coverage plan);
+- **executed**: what the picked frame or clip actually shows — the size measured (CK-12.D1), people counted, the move
+  seen — never the plan's label.
+A lost close-up or extreme close-up, insert, two-shot, wide, move or scripted person is an **instrument departure**.
+Each one needs, in the record, either a declared substitute that still carries the beat's need (fcc-cinematography
+`shot-design.md` §3) or a recorded acceptance by the directing role. An exclusion forced by a provider limit cites the
+capability-card id and its scope. A departure on a **turn beat** (a carrier's turning point) without a substitute or
+acceptance is F3 and goes back to fcc-directing as a beat problem ("what now carries this beat?"), not as a local fix
+of one shot. In one production 10 departures across two segments, including 4 of 6 scripted detail shots, were each
+accepted unit by unit, and the cut lost its range of scale `[RETRO-2 C§2, R5]`.
+This discipline owns the check (it records and flags); directing decides the replacement.

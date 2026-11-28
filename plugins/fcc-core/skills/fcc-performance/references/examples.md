@@ -4,7 +4,7 @@
 the frozen thief (fictional) · Example 3 — lighthouse cottage, full spec (template) · Example 4 — evaluating a
 generated reaction
 
-## Example 1 — period drama, kitchen reaction (ROOMS as evidence case)
+## Example 1 — period drama, kitchen reaction (a production as evidence case)
 *Original note (as it failed):* "The neighbour looks at the newcomer angrily. The mother is nervous. Everyone is sad
 about the news." Result: faces defaulted to smiles; the angry look did not reach a small face in a wide frame; the
 neighbour looked toward the lens `[P1:15 RM-P1, RM-P2, RM-E3]`.

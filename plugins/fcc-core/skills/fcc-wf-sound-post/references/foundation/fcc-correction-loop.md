@@ -48,7 +48,7 @@ Ask in this order; stop at the first origin that explains the evidence.
 
 ## Correct the earliest defective artifact
 - If the generation spec was wrong because the camera spec was wrong, fix the camera spec, re-derive the generation
-  spec, then regenerate. Regenerating from the same spec repeats the defect (ROOMS: behaviour failures were the most
+  spec, then regenerate. Regenerating from the same spec repeats the defect (the reference production: behaviour failures were the most
   common rejection class and recurred until the plan changed `[P1:15 §2]`).
 - Change **one declared variable per attempt** when the cause is uncertain, and write the hypothesis before the attempt.
   Keep observation ("gaze lands camera-left of target") apart from hypothesis ("target not named in world terms").
@@ -92,7 +92,7 @@ Decision needed: <exactly what, which authority>
 Record it in `open_questions`; continue with unaffected units meanwhile.
 
 ## Evidence
-- Spend before inputs were stable was the largest ROOMS waste (≈ 26 % of credits superseded upstream, ≈ 45 % including
+- Spend before inputs were stable was the largest waste of the reference production (≈ 26 % of credits superseded upstream, ≈ 45 % including
   material rejected before inputs were locked) `[P1:15 §2]`. Of 184 recorded owner/director decisions, 82 were
   behaviour rejections `[P1:15 §2]`. 56 of 78 catalogued defects were catchable before generation `[P1:15 §4.3]`
   (single project; may be inflated by documentation density).

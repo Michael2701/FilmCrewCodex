@@ -1,7 +1,7 @@
 # Worked examples
 
-**Contents:** A Maritime period drama, hauling a net in rain (fictional, not ROOMS) · B Generated domestic dialogue scene
-(ROOMS as an evidence case, generic wording) · C Regeneration decisions on five attempts
+**Contents:** A Maritime period drama, hauling a net in rain (fictional) · B Generated domestic dialogue scene
+(the reference production as an evidence case, generic wording) · C Regeneration decisions on five attempts
 
 ## A. Maritime period drama (fictional production)
 *1890s fishing drama, three-person crew on a small deck at dusk, rain; 14 generated shots; budget 600 credits; retry
@@ -32,7 +32,7 @@ no change). S04b failed twice with a correct spec (hand closes on air) → model
 covered by S04c's start state (ELI already holding the belt) plus the sound of the grab; editing confirms the cut works on
 the animatic.
 
-## B. Generated domestic dialogue scene (ROOMS evidence, generic wording)
+## B. Generated domestic dialogue scene (production evidence, generic wording)
 - A towel thrown from one character to another inside one clip was thrown twice, or waved for 3 s and thrown late, even
   with explicit order and timing; the split into a throw shot and a catch/reaction shot, with the towel leaving
   picture-right and entering from the left, was the working method `[P1:15 RM-O2, RM-ED3, RM-E6; P1:EXP EXP-08-01]`.

@@ -49,18 +49,23 @@ hash; production-state units `planned → reviewed`; review record in `reviews/`
 ## Steps
 1. **Read state and inputs.** Production state, screenplay scene, canon, decisions. Note declared exceptions.
 2. **Directing (fcc-directing).** Dramatic question, beats, turning point, what the audience must understand and feel,
-   staging intent, centre of interest per beat.
+   staging intent, centre of interest per beat; then the **visual strategy** (scene package §1a) before any set-up:
+   narrative POV and eye height, scale arc, shared frame vs singles, instruments per beat, exclusions each with a
+   provider-limit card id inside its scope, a reason for every repetition. Variety is motivated, never arbitrary.
 3. **Performance (fcc-performance).** Per beat and character: intention, stimulus, reaction, gaze targets in world
    terms, mechanics, timing; listening behaviour.
 4. **Blocking (fcc-previs-spatial + directing).** Marks, paths, poses, door states, object interactions in set
    coordinates with canon heights. Run `blocking.validate` (or the skill's `blocking_check.py`) — fix collisions/reach
    before continuing.
-5. **Camera (fcc-cinematography + previs).** Camera requirement per shot, then camera specs; verify with
-   `camera.verify` (or `camera_check.py`): FOV, eye level for pose, required content in frame, occlusion.
-6. **Continuity (fcc-script-supervision).** Ledger in/out per shot: presence vs visibility, props/hands, wardrobe,
-   doors, eyelines, screen direction; `continuity.check_cuts` if bound.
-7. **Coverage (fcc-editing).** Coverage plan per beat (master/singles/reactions/inserts, handles); every line has a
-   usable angle and a reaction where needed.
+5. **Coverage (fcc-editing), before any camera.** Cut pattern and coverage plan per beat (master/singles/reactions/
+   inserts, handles) from §1a; every line has a usable angle and a reaction where needed; run `check_coverage.py`.
+   Cameras are then solved for this cut pattern, as fcc-directing prescribes (design the cut before the shots).
+6. **Camera (fcc-cinematography + previs).** Camera requirement per set-up of the coverage plan, then camera specs;
+   verify with `camera.verify` (or `camera_check.py`): FOV, eye level for pose, required content in frame, occlusion.
+   An instrument the camera cannot deliver goes back to step 2 (§1a) with a substitute, not silently dropped.
+7. **Continuity (fcc-script-supervision).** Ledger in/out per shot: presence vs visibility, props/hands, wardrobe,
+   doors, eyelines, screen direction; `continuity.check_cuts` if bound; the planned instruments per beat against the
+   script (instrument departures).
 8. **Self-check, then independent review** — `/fcc-wf-review` with dimensions directing, cinematography, performance,
    spatial, temporal, editing.
 9. **Correction loop.** For each blocking finding: diagnose origin, correct the earliest artifact, re-run its validator,
@@ -76,10 +81,11 @@ operation).
 | Failure | Return to |
 |---|---|
 | Collision / unreachable prop / door through body | step 4 (blocking) |
-| Eye level wrong for pose, crop, occlusion | step 5, change the parameter on the axis of the defect |
-| Eyeline/axis inconsistency | step 5 (camera) or 4 (staging) — whichever explains the geometry |
-| Prop or presence contradiction | step 6, then re-check camera content |
-| Missing reaction / uncuttable coverage | step 7 |
+| Eye level wrong for pose, crop, occlusion | step 6, change the parameter on the axis of the defect |
+| Eyeline/axis inconsistency | step 6 (camera) or 4 (staging) — whichever explains the geometry |
+| Prop or presence contradiction | step 7, then re-check camera content |
+| Missing reaction / uncuttable coverage | step 5, then re-solve the cameras it changes |
+| Instrument lost or excluded without a card in scope; repetition without a reason | step 2 (§1a) |
 | Beat has no visible correlate / intent unclear | step 2 |
 | Screenplay or canon seems wrong | escalate (reserved); continue other scenes |
 

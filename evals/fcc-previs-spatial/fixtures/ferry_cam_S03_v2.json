@@ -94,5 +94,14 @@
   "height_m": 0.7,
   "relation": "level",
   "source": "canon"
+ },
+ "focus": {
+  "sharp_subjects": [
+   "CHILD"
+  ],
+  "distance_m": 1.0,
+  "f_number": 4,
+  "coc_mm": 0.025,
+  "note": "focus on the child's eyes; the cabin behind her falls off (CK-14.D5, stated since 2026-11-28)"
  }
 }

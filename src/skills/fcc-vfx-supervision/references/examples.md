@@ -20,7 +20,7 @@ seam at 24/1 fps; reverse S06 reads as the same harbour in the cut.
 **Review.** Full rate, native 4K, whole frame; one F1: the generated sky boiled at 2.1–2.6 s (VFX-R2) → element
 regenerated as a static sky plate (paid, via fcc-generation-planning, 1 attempt), then PASS. Owner acceptance requested.
 
-## 2. Generated domestic drama, small apartment (evidence case from the ROOMS production, generic wording)
+## 2. Generated domestic drama, small apartment (evidence case from the reference production, generic wording)
 **Policy** canon (dated): no masks, no composites, no pasted heads, props or mouths in frames or clips; clips are only
 trimmed, reframed and graded `[P1:15 §8]` `[P1:EXP X-01]`. The skill therefore offers rungs 1, 2, 6, 7 only.
 **Case A — stranger's hand** enters at 0.8–2.4 s of a 5 s clip `[P1:15 RM-G5]`. Used interval 2.6–4.8 s (the line

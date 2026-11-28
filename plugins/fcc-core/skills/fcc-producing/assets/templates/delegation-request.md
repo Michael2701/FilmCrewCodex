@@ -36,8 +36,12 @@ extension · consent and rights · purchases · publication · <project addition
 ## Draft command (run by the agent; produces a draft only)
 ```
 python3 -I .fcc/runtime/fcc.py owner draft-delegation --units "<pattern>" --operations <cap> <cap> \
-  --budget <N> --budget-unit <unit> --retry-limit <n> --reference-lock <owner|delegated> --days <d> \
-  [--require-review] --constraint "<versions>" --reserved "<project addition>" \
-  --completion "<condition>" --statement "<owner-readable one-line statement incl. basis>"
+  --budget <N> <unit> [<cap> …] [--budget <M> <unit2> [<cap> …]] --retry-limit <n> \
+  --reference-lock <owner|delegated> --days <d> [--require-review] --constraint "<versions>" \
+  --reserved "<project addition>" --completion "<condition>" --statement "<owner's note in words, no numbers>"
 ```
+The plain-words statement (units, operations, every budget, retry limit, lock mode, review, expiry, reserved list) is
+generated from the record's fields; `--statement` adds a note and is refused when it restates a number. One delegation
+covers the whole segment: one `--budget` per resource unit. A per-capability attempt cap goes into the owner-approved
+bindings (`capabilities.<name>.retry_limit`), not into a second delegation.
 Draft path: <.fcc/drafts/DLG-….json> · Owner signs with: `python3 -I .fcc/runtime/fcc.py owner sign <draft>`

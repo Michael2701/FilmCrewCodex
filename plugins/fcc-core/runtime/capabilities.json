@@ -1,6 +1,5 @@
 {
   "schema": "fcc.capability_catalog@1",
-  "version": "0.2.0",
   "note": "Stable capability names FilmCrewCodex skills and workflows use. A project binds each to a concrete command or MCP tool in .fcc/bindings.json. FCC defines semantics and contracts; the instrument executes. Inputs/outputs name FCC spec schemas in schemas/.",
   "capabilities": {
     "scene.inspect": {

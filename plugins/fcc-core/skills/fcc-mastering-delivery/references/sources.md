@@ -45,9 +45,9 @@ Attempted, not accessible: eCFR (bot redirect, replaced by LII); AES TD1008 PDF 
 | Mastering, QC, localization, accessibility, archive roles | 02B R-C7-01…06 | PK / AR |
 | Generation record, reproducibility, provenance, consent scope | `research/06` §1.22–1.24, §4, §7 | AR / AI |
 
-## Production evidence (ROOMS, single project)
+## Production evidence (single production)
 `[P1:15 RM-S3, RM-S4, RM-M2, RQ-02, RQ-16, RQ-18, RQ-21, RQ-24, RQ-30, RQ-34]`; `[P1:EXP OS-02, OS-13, X-01, X-17,
-EXP-11-08]`; benchmarks BM-24, BM-31. ROOMS delivered English only and never reached distribution; localization and
+EXP-11-08]`; benchmarks BM-24, BM-31. The reference production delivered English only and never reached distribution; localization and
 packaging rest on research sources, not on that production.
 
 ## Labels and gaps

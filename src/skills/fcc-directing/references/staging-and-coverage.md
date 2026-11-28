@@ -34,7 +34,7 @@ present; appearing from nowhere reads as a mistake (supported for props, not yet
 
 ## Doors and practicals as story action
 A door is operated by someone, for a reason, at a beat, with a state before and after. It belongs in §2 as story
-action and in the ledger as state. Previs checks sweep, reach and the side of the hinge; ROOMS found actors inside
+action and in the ledger as state. Previs checks sweep, reach and the side of the hinge; the reference production found actors inside
 door sweeps and a door closed from the hinge side that would need several hundred newtons `[P1:15 RM-B3]`. Do not
 fix such a finding by moving the door (canon) — re-stage the person or change who operates it. Practical states
 (lit, open, running) are per-shot data `[P1:15 RM-CS5]`.
@@ -70,8 +70,10 @@ four-person scene with doors (`15` §8 warning). Without a spatial model, physic
 2. Choose the family: master + coverage, planned pieces ("cutting in the camera"), long take, multi-camera
    `[PK; CK-25]`. A director who knows how the scene will cut does not need every actor from every angle, and every
    shot should be specific `[VP; S-P3-dir-01]`.
-3. List set-ups with a role and the beats each covers; every set-up has a reason to exist (CK-25.J1); variety is not
-   a reason `[P1:15 RM-C6]`.
+3. Fill the visual strategy (scene package §1a) first, then list set-ups with a role and the beats each covers; every
+   set-up has a reason to exist (CK-25.J1); variety is not a reason `[P1:15 RM-C6]`, and neither is safety: a set-up
+   repeated for a different beat, or the same size held across a carrier's turn, records its reason (return, echo,
+   anchor) or changes `[RETRO-2 C§2.6, R8]`.
 4. Mark intended cut points and overlaps (CK-21); stay on one side of the axis unless a crossing is declared (CK-17).
 5. Durations from evidence: recorded take or walk time, ≥ line + reaction space; handles for generated shots
    `[P1:15 RM-D2, RM-ED4, RQ-10]`.

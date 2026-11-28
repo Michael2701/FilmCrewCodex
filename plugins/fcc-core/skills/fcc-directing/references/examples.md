@@ -3,7 +3,7 @@
 **Contents:** Example 1 — period drama, small flat (evidence case, generic wording) · Example 2 — heist comedy,
 museum night (fictional, different genre and scale) · Example 3 — a correction routed upstream
 
-## Example 1 — period drama, small flat (ROOMS as evidence case)
+## Example 1 — period drama, small flat (a production as evidence case)
 *Situation.* A restrained drama set in a shared flat in the early 1980s. A mother brings her young son into the
 communal kitchen; a neighbour is cooking; an older neighbour sits at his table. Register (canon): "believable,
 underplayed acting; not comedy" `[P1:EXP EXP-09-01]`.

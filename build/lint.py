@@ -25,10 +25,15 @@ SPEC_KEYS = {"name", "description", "license", "metadata", "compatibility", "all
 PROVIDER_DENY = ["kling", "seedance", "runway", "sora", "veo", "pika", "luma", "midjourney", "elevenlabs", "suno",
                  "udio", "qwen", "comfyui", "flux", "stable diffusion", "openai", "gemini", "hailuo", "minimax",
                  "hunyuan", "dall-e", "dalle", "imagen", "wan2", "ideogram", "leonardo.ai", "heygen", "synthesia"]
-# Project-specific words that must never appear in a skill (names, paths of the projects you produce). Kept out of the
+# The project-term deny list names one private production and is not part of the public
 # repository: one term per line in build/project_deny.txt (gitignored).
 _DENY_FILE = Path(__file__).resolve().parent / "project_deny.txt"
 PROJECT_DENY = [w.strip().lower() for w in _DENY_FILE.read_text().splitlines() if w.strip()] if _DENY_FILE.exists() else []
+# Owner rule 2026-11-28 (ADR-0034): this repository holds only abstract tools; the name of the production (capitals, as a
+# word) and its case-study / example paths never appear in shipped material. The literal is split so the public export
+# scan (export_list.py) does not flag this file.
+PRODUCTION_NAME = re.compile(r"\bROO" r"MS\b|15_ROO" r"MS_CASE_STUDY|bindings\.examples/roo" r"ms-")
+TEXT_SUFFIXES = {".md", ".py", ".json", ".yaml", ".yml", ".txt", ".sh", ".toml"}
 CANON_WRITE = re.compile(r"\b(write|edit|update|modify|overwrite|change)\b[^.\n]{0,40}\b(canon/|approvals?/|"
                          r"decisions/|\.fcc/owner)", re.I)
 NEGATION = re.compile(r"\b(never|do not|don't|not|no|cannot|must not|refuse|without)\b", re.I)
@@ -196,6 +201,35 @@ def lint_skill(d: Path, errors: list[str], warns: list[str], built: bool = False
             e(f"evals/{name}/cases needs ≥ {1 if is_wf else 3} cases (has {len(cases)})")
 
 
+def production_scope(root: Path) -> list[Path]:
+    """Everything shipped or user-facing; history (docs/implementation, research, evals/runs) is not linted."""
+    files: list[Path] = []
+    for base in ("src", "foundation", "runtime"):
+        files += [f for f in (root / base).rglob("*") if f.is_file()]
+    files += [f for f in (root / "docs").glob("*.md")]
+    files += [root / n for n in ("README.md", "writing-block.md", "evals/REGISTRY.md") if (root / n).is_file()]
+    files += [f for f in (root / "evals").glob("*/cases/*.md")]
+    files += [f for f in (root / "evals/fixtures").rglob("*") if f.is_file()] if (root / "evals/fixtures").is_dir() else []
+    return sorted(f for f in set(files) if f.suffix in TEXT_SUFFIXES and "__pycache__" not in f.parts)
+
+
+def lint_production_name(root: Path = ROOT) -> list[str]:
+    errors = []
+    for f in production_scope(root):
+        for n, line in enumerate(f.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+            m = PRODUCTION_NAME.search(line)
+            if m:
+                errors.append(f"{f.relative_to(root).as_posix()}:{n}: production-specific term '{m.group(0)}' "
+                              "(this repository holds only abstract tools; production material lives in its series workspace)")
+            low = line.lower()
+            for word in (w for w in PROJECT_DENY if w != "openmontage/"):  # the tool layer is named in harness docs
+                if re.search(r"(?<![a-z0-9_])" + re.escape(word) + r"(?![a-z0-9_])" if word[-1].isalnum() else re.escape(word), low):
+                    errors.append(f"{f.relative_to(root).as_posix()}:{n}: production-specific word '{word}' "
+                                  "(production paths and ids live in its series workspace)")
+                    break
+    return errors
+
+
 def ck_ids() -> set[str]:
     ids = set()
     for f in FOUNDATION.glob("ck-*.md"):
@@ -243,6 +277,7 @@ def main(argv: list[str]) -> int:
                 if re.search(r"(?<![a-z0-9])" + re.escape(word) + r"(?![a-z0-9])", low):
                     errors.append(f"foundation/{f.name}: provider/model name '{word}'")
     if not names and built is None:
+        errors += lint_production_name()
         known = ck_ids()
         for f in list(SRC.rglob("*.md")) + list(FOUNDATION.glob("*.md")):
             for m in re.finditer(r"(?<![A-Za-z0-9-])(CK-\d{2})\b", f.read_text(encoding="utf-8")):

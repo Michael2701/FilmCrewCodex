@@ -149,3 +149,24 @@ def test_multi_resource_budgets_are_accepted_by_both(cproj, tmp_path):
     cproj.lock("SC-12/S03", [f], [])
     fcc, om = both(cproj, tmp_path, f)
     assert fcc and om["allowed"], om
+
+
+def test_multi_unit_approval_same_decision_per_unit(cproj, tmp_path):
+    """ADR-0031: one approval covering S03 and S04; each unit is locked with only its own file in both gates."""
+    f3, f4 = cproj.frame("SC-12_S03.png", b"s03"), cproj.frame("SC-12_S04.png", b"s04")
+    cproj.delegation(reference_lock="owner")
+    cproj.record("approval", {"type": "approval", "schema": "fcc.approval@1", "id": "APR-BATCH",
+                              "project_id": "testfilm", "principal": "owner", "issued_at": iso(NOW),
+                              "subject": {"units": ["SC-12/S03", "SC-12/S04"], "kind": "reference_frame"},
+                              "artifacts": [{"path": "media/SC-12_S03.png", "sha256": sha256_file(f3), "unit": "SC-12/S03"},
+                                            {"path": "media/SC-12_S04.png", "sha256": sha256_file(f4), "unit": "SC-12/S04"}],
+                              "identities": [], "statement": "Start frames of SC-12 approved."})
+    fcc, om = both(cproj, tmp_path, f3)
+    assert fcc and om["allowed"], om
+    fcc, om = both(cproj, tmp_path, f4, unit="SC-12/S03", attempt=2)     # S04's frame is not S03's input
+    assert not om["allowed"] and om["gate"] == "G-LOCK"
+    f4.write_bytes(b"s04 repainted")
+    fcc, om = both(cproj, tmp_path, f4, unit="SC-12/S04")
+    assert not fcc and not om["allowed"] and om["gate"] == "G-LOCK"
+    fcc, om = both(cproj, tmp_path, f3, attempt=3)
+    assert fcc and om["allowed"], om

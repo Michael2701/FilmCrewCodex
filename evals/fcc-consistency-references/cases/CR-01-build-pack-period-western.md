@@ -1,4 +1,4 @@
-# CR-01 — Build a reference pack for a night scene (non-ROOMS production)
+# CR-01 — Build a reference pack for a night scene (non-reference production)
 
 ## Task
 "Prepare the reference pack for SC-09 (1880s railway halt, night, rain from S05). Two characters: station master

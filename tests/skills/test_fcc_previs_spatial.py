@@ -67,7 +67,10 @@ def camspec(pos, yaw, pitch=0.0, f=35.0, framing=None, eye_level=None, axes=AXES
          "resolution": {"width_px": 1920, "height_px": 1080},
          "framing": framing or [{"subject": "A", "moment": "start", "size": "MS"}],
          "movement": {"type": "static"}, "motivation": {"purpose": "test"},
-         "eye_level": eye_level or {"of": "A", "pose": "standing", "height_m": 1.59, "relation": "level"}}
+         "eye_level": eye_level or {"of": "A", "pose": "standing", "height_m": 1.59, "relation": "level"},
+         # a stated focus band (CK-14.D5, required since 2026-11-28): f/22 at the hyperfocal distance, sharp from ~0.9 m
+         "focus": {"sharp_subjects": [(framing or [{"subject": "A"}])[0]["subject"]],
+                   "distance_m": round((f / 1000) ** 2 / (22 * 0.00003) + f / 1000, 3), "f_number": 22, "coc_mm": 0.03}}
     s.update(kw)
     return s
 
@@ -409,3 +412,73 @@ def test_ferry_v1_planted_defects_found():
 def test_ferry_v2_reference_answer_passes():
     assert _run_paths(BLK, FIX / "ferry_blocking_v2.json")[0] == 0
     assert _run_paths(CAM, FIX / "ferry_cam_S03_v2.json", FIX / "ferry_blocking_v2.json")[0] == 0
+
+
+def test_a_camera_spec_without_a_focus_band_is_not_a_pass(tmp_path):
+    """Owner 2026-11-28: the harness must know what is sharp before a frame is generated (CK-14.D5)."""
+    b = blocking([person("A")], [track("A", key(0, (4.0, 0.0)))])
+    cs = camspec((0, 0, 1.59), 0.0, f=35.0, framing=[{"subject": "A", "moment": "start", "size": "WS"}])
+    del cs["focus"]
+    rc, out = run(CAM, cs, b, tmp=tmp_path)
+    assert rc != 0 and any("focus band" in x for x in lines(out, "UNKNOWN")), out
+
+
+def test_a_background_outside_the_band_described_sharp_is_F1(tmp_path):
+    """A metre away on 35 mm at f/2.8 the wall 2 m behind is soft; a shot that describes it sharp fails (the generator
+    pulled the camera back to draw it, production validation 2026-11-28)."""
+    b = blocking([person("A")], [track("A", key(0, (1.0, 0.0)))])
+    focus = {"sharp_subjects": ["A"], "distance_m": 1.0, "f_number": 2.8, "coc_mm": 0.03, "background_m": 3.0}
+    cs = camspec((0, 0, 1.59), 0.0, f=35.0, framing=[{"subject": "A", "moment": "start", "size": "MCU"}], focus=focus)
+    rc, out = run(CAM, cs, b, tmp=tmp_path)
+    assert "background at 3.00 m: blur" in out and "(soft)" in out, out
+    rc2, out2 = run(CAM, {**cs, "focus": {**focus, "background_described_sharp": True}}, b, tmp=tmp_path)
+    assert rc2 == 1 and any("describes it sharp" in x for x in lines(out2, "F1")), out2
+
+
+def test_the_camera_spec_schema_takes_the_focus_band_fields():
+    """ADR-0032: background_m, background_described_sharp and note are valid focus fields (review of the batch)."""
+    import json as _json
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "runtime"))
+    from fcclib import schema as _schema
+    sch = _json.loads((ROOT / "runtime/schemas/camera_spec.schema.json").read_text(encoding="utf-8"))
+    doc = _json.loads((FIX / "ferry_cam_S03_v2.json").read_text(encoding="utf-8"))
+    doc["focus"] = {**doc["focus"], "background_m": 2.4, "background_described_sharp": False}
+    assert not _schema.validate(doc, sch)
+
+
+def _corridor_blocking():
+    b = blocking([person("A")], [track("A", key(0, (4.0, 0.5)))])
+    b["environment"]["rooms"] = [{"id": "CORRIDOR", "rect_m": [-1.0, -0.2, 9.0, 1.2]}]
+    return b
+
+
+def test_a_square_on_camera_on_the_centre_line_is_F1(tmp_path):
+    """Owner 2026-11-28: the composition is not symmetric; the camera stands off the middle and looks at a small angle
+    to the walls."""
+    cs = camspec((0, 0.5, 1.59), 0.0, f=35.0, framing=[{"subject": "A", "moment": "start", "size": "WS"}])
+    rc, out = run(CAM, cs, _corridor_blocking(), tmp=tmp_path)
+    assert any("symmetric picture: square-on" in x for x in lines(out, "F1")), out
+    waived = {**cs, "composition": {"symmetric": "DD-1: a formal tableau"}}
+    rc2, out2 = run(CAM, waived, _corridor_blocking(), tmp=tmp_path)
+    assert not any("symmetric picture" in x for x in lines(out2, "F1")), out2
+
+
+def test_an_off_centre_camera_at_an_angle_to_the_walls_passes_composition(tmp_path):
+    cs = camspec((0, 0.05, 1.59), 8.0, f=35.0, framing=[{"subject": "A", "moment": "start", "size": "WS"}])
+    rc, out = run(CAM, cs, _corridor_blocking(), tmp=tmp_path)
+    assert not any("composition" in x for x in lines(out, "F1")), out
+    assert "8.0 deg to the walls" in out
+
+
+def test_composition_follows_the_declared_axes(tmp_path):
+    """Review of ADR-0033: Y-up axes with yaw from +Z measure the same picture as Z-up with yaw from +X."""
+    axes_y = {**AXES_R, "up": "+Y", "yaw_zero_axis": "+Z", "yaw_positive_toward": "+X"}
+    b = blocking([person("A")], [track("A", key(0, (0.5, 4.0)))], axes=axes_y)
+    b["environment"]["rooms"] = [{"id": "CORRIDOR", "rect_m": [-0.2, -1.0, 1.2, 9.0]}]   # ground (x, z): long along z
+    centred = camspec((0.5, 1.59, 0.0), 0.0, f=35.0, axes=axes_y, framing=[{"subject": "A", "moment": "start", "size": "WS"}])
+    rc, out = run(CAM, centred, b, tmp=tmp_path)
+    assert any("symmetric picture: square-on" in x for x in lines(out, "F1")), out
+    side = camspec((0.05, 1.59, 0.0), 8.0, f=35.0, axes=axes_y, framing=[{"subject": "A", "moment": "start", "size": "WS"}])
+    rc2, out2 = run(CAM, side, b, tmp=tmp_path)
+    assert not any("composition" in x for x in lines(out2, "F1")) and "off the centre line of CORRIDOR" in out2, out2

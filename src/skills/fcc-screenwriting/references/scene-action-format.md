@@ -62,7 +62,7 @@ These matter for production more than for reading `[P1:15 RQ-25, RM-CS1, RM-CS2,
 Directions such as ANGLE ON, CLOSE ON, PAN or POV exist as screenplay elements `[VP-s; S-P3-sw-04]`, but shot choice
 belongs to directing `[PK]`. Use a camera direction only when the shot *is* the story point (an insert of the letter
 the audience must read) and mark it as such. Screen-relative wording (left/right of frame, "we see") is ambiguous
-across set-ups and caused looks into the lens and wrong objects in ROOMS `[P1:15 RM-E3, RM-E5]`.
+across set-ups and caused looks into the lens and wrong objects in the reference production `[P1:15 RM-E3, RM-E5]`.
 
 ## Format reference (default convention; projects may declare another)
 - Scene heading: `INT.`/`EXT.` location – time of day, in capitals `[VP; S-P3-sw-03]`.

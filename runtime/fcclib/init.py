@@ -90,8 +90,10 @@ def merge_settings(existing: dict[str, Any], hooks: dict[str, list[dict[str, Any
     return s
 
 
-def claude_block(project_id: str) -> str:
-    text = (TEMPLATES / "CLAUDE.block.md").read_text(encoding="utf-8").replace("{{project_id}}", project_id)
+def claude_block(project_id: str, state_role: str = "state/production.yaml") -> str:
+    """The managed CLAUDE.md block; it names the project's real state file(s), `roles.state` (ADR-0039)."""
+    text = (TEMPLATES / "CLAUDE.block.md").read_text(encoding="utf-8").replace("{{project_id}}", project_id) \
+        .replace("{{state}}", state_role)
     return f"{BEGIN}\n{text.rstrip()}\n{END}\n"
 
 
@@ -142,6 +144,10 @@ def install_runtime(root: Path) -> str:
     shutil.copytree(RUNTIME_SRC / "fcclib", stage / "fcclib", ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copytree(TEMPLATES, stage / "templates")
     shutil.copy2(RUNTIME_SRC / "capabilities.json", stage / "capabilities.json")
+    for v in (RUNTIME_SRC / "VERSION", RUNTIME_SRC.parent / "VERSION"):     # the one version: a copy beside fcclib
+        if v.is_file():
+            shutil.copy2(v, stage / "VERSION")
+            break
     if (RUNTIME_SRC / "skills_manifest.json").is_file():
         shutil.copy2(RUNTIME_SRC / "skills_manifest.json", stage / "skills_manifest.json")
     for sub in ("schemas", "rubrics"):
@@ -207,14 +213,21 @@ def init(root: Path, project_id: str, anchor_policy: str = "strict", anchor: Pat
     (root / ".fcc/drafts").mkdir(parents=True, exist_ok=True)
     for d in ("state/locks", "reviews", "changes"):  # runtime-required only; content folders follow the roles
         (root / d).mkdir(parents=True, exist_ok=True)
-    sp = root / "state/production.yaml"
-    if not sp.exists():
+    try:
+        state_role = str(json.loads(pj.read_text(encoding="utf-8")).get("roles", {}).get("state")
+                         or "state/production.yaml")
+    except (OSError, ValueError, AttributeError):
+        state_role = "state/production.yaml"
+    sp = root / state_role
+    inside = not Path(state_role).is_absolute() and ".." not in Path(state_role).parts
+    if inside and "*" not in state_role and not sp.exists():   # a per-scope pattern gets no root stub
+        sp.parent.mkdir(parents=True, exist_ok=True)
         sp.write_text((TEMPLATES / "production.yaml").read_text(encoding="utf-8").replace("{{project_id}}", project_id),
                       encoding="utf-8")
-        log.append("created state/production.yaml")
+        log.append(f"created {state_role}")
     cm = root / "CLAUDE.md"
-    cm.write_text(merge_claude_md(cm.read_text(encoding="utf-8") if cm.exists() else None, claude_block(project_id)),
-                  encoding="utf-8")
+    cm.write_text(merge_claude_md(cm.read_text(encoding="utf-8") if cm.exists() else None,
+                                  claude_block(project_id, state_role)), encoding="utf-8")
     log.append("CLAUDE.md FilmCrewCodex block written (other content untouched)")
     st = root / ".claude/settings.json"
     existing: dict[str, Any] = {}

@@ -20,7 +20,7 @@
 | Dialogue editor and ADR roles, methods | S-PR2-27, S-PR2-26, S-PR2-18; S-PR2-73 (IDENTIFIED) | VP / PK |
 | Identity vs performance, routes, perspective, verification by stage | `research/06` §1.3, §1.5, §1.6 | AP / AI |
 
-## Production evidence (ROOMS, generic wording)
+## Production evidence (the reference production, generic wording)
 | Requirement | Evidence |
 |---|---|
 | Provider voice discarded; takes laid on generated lips; per-line lag by transcript and envelope | `[P1:15 RM-S1]`, `[P1:EXP EXP-11-08]` |

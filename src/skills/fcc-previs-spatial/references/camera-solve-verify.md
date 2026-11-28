@@ -15,7 +15,7 @@ the defect's axis · 5 Cut-level checks · 6 The animatic · 7 Virtual-camera pa
 
 ## 2. Solving from a requirement (`camera.solve`)
 Input: camera_requirement (content by world identity with priority, eye level of whom, lens/height/distance ranges,
-side of axis, separation, gaze-to-lens minimum, stop condition). Method `[AR]`, as ROOMS practised it
+side of axis, separation, gaze-to-lens minimum, stop condition). Method `[AR]`, as the reference production practised it
 `[P1:15 §7]`:
 1. Candidate positions on a grid inside the set (clear of walls and people by a margin), heights from the range, aim
    at the primary subject's key landmark, lenses from the range.
@@ -24,7 +24,7 @@ side of axis, separation, gaze-to-lens minimum, stop condition). Method `[AR]`, 
 3. Rank the rest: should-items met, eye-level angle error, gaze-to-lens margin, separation, distance parity with the
    paired shot, closeness to the lens family.
 4. Stop at `max_candidates`; if nothing passes, return the requirement's `on_no_solution` options with the
-   measurements that made each must-item fail. ROOMS searched 17,984 set-ups for one shot and found none, because
+   measurements that made each must-item fail. The reference production searched 17,984 set-ups for one shot and found none, because
    prop placement made the content unshootable — the answer was an insert, chosen by the director `[P1:15 RM-B5]`.
 Variety is not a ranking term `[P1:15 RM-C6]`.
 
@@ -59,7 +59,7 @@ whole shot before it is recorded `[P1:15 RQ-33; P1:EXP OS-22]`:
 - eye-level angle → camera height (a tilt keeps the angle onto the eyes);
 - occlusion → move the camera off the line of sight, or the occluder with its owner;
 - near-lens gaze → move the camera off the eyeline, or the target.
-camera_check prints the computed tilt/pan amount and the alternative. ROOMS's walk-in shot needed about 6° of upward
+camera_check prints the computed tilt/pan amount and the alternative. The reference production's walk-in shot needed about 6° of upward
 tilt over the last half-second; a pan had been approved first `[P1:EXP EXP-04-05]`.
 
 ## 5. Cut-level checks (`continuity.check_cuts`)

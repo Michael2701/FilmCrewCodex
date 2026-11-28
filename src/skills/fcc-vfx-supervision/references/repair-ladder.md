@@ -73,5 +73,5 @@ measured improvement → escalate; every repair pass measurably lowers sharpness
 
 ## Evidence
 Ladder `[AI; 06 §1.20]`; failure modes "regeneration roulette", repairs that create defects, scope creep `[HY; 06 §1.20]`;
-roto/paint QC "clean, temporally stable mattes; no residue", "chatter, boiling edges" `[PK; 02B R-C6-06]`; ROOMS cases
+roto/paint QC "clean, temporally stable mattes; no residue", "chatter, boiling edges" `[PK; 02B R-C6-06]`; the reference production cases
 as cited.

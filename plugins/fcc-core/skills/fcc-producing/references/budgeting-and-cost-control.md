@@ -9,7 +9,7 @@ The foundation defines the metrics, waste classes, lock-before-spend, vertical s
 ## 1. Budget units policy (agree once, before the first estimate)
 Record with the owner: the budget unit per resource (provider credits, money with currency code, GPU-hours, review
 hours); whether and how credits convert to money (rate, date, source — or "no conversion"); who approves each kind; the
-reporting currency the owner wants to read. ROOMS had a budget file in money with every scope empty while budgets were
+reporting currency the owner wants to read. The reference production had a budget file in money with every scope empty while budgets were
 approved in credits, and documents saying "credits are never converted" while the owner wanted money figures
 `[P1:EXP OS-20, X-16]` → requirement RQ-32 `[P1:15 RQ-32]`. A historic conversion rate is not a quote; date every rate
 and re-check it before a new budget (prices are volatile T4 facts `[AR; 06 §1.21]`).
@@ -74,7 +74,7 @@ Compute from the ledger, never from memory (definitions: fcc-production-economic
 - waste share by class (superseded-upstream, rejected-before-lock, planning-defect, model-limitation, stochastic,
   editorial) and **preventable share** (classes 1–3);
 - rejected attempts by defect origin (fcc-correction-loop taxonomy) → where to invest preparation.
-ROOMS reference point (single project, specific models; mechanism evidence, not norms): 2.52 attempts per accepted clip,
+The reference production reference point (single project, specific models; mechanism evidence, not norms): 2.52 attempts per accepted clip,
 first-attempt acceptance 0.425, ≈ 17.3 credits per accepted generated second, 408 s generated → 176 s accepted → 104.4 s
 in the cut (3.9 : 1), ≈ 26 % of credits superseded upstream and ≈ 45 % including rejected-before-lock material
 `[P1:15 §1, §2]`. The supersession share was *derived* from dates and start-frame provenance because the database did not

@@ -8,7 +8,7 @@ The build methodology for photoreal environments (references, materials, wear, r
 fcc-production-design. This file covers what previs needs from the model and how geometric correctness is verified.
 
 ## 1. What the model must contain
-`[AR]`, from ROOMS requirements RQ-01, RQ-04 and the environment_spec contract:
+`[AR]`, from the reference production requirements RQ-01, RQ-04 and the environment_spec contract:
 - Spaces with floor, wall and ceiling bounds; **elevations** of every surface staging depends on (table, counter,
   seat, sill, shelf). An elevation nobody stated is an assumption, listed for confirmation, never silent
   `[P1:15 RM-PD5]`.
@@ -25,7 +25,7 @@ fcc-production-design. This file covers what previs needs from the model and how
 ## 2. Conventions
 State units (metres), up axis, handedness, origin, and the yaw convention (zero axis, positive direction) in one
 block reused verbatim by environment_spec, blocking and every camera_spec (schemas `$defs/axes`). Name directions by
-world (north, stage-left) and objects by stable ids, never "left of frame" `[P1:15 RM-E5]`. ROOMS used X east, Y
+world (north, stage-left) and objects by stable ids, never "left of frame" `[P1:15 RM-E5]`. The reference production used X east, Y
 south, Z up — a left-handed frame — and a reviewer's "south" mistake put a door across a toilet `[P1:15 RM-PR2;
 P1:EXP EXP-04-09]`. When two specs use different conventions the finding is F1 (fcc-capabilities); convert once,
 explicitly, and test the conversion with a known point (a door hinge) in both systems.
@@ -74,7 +74,7 @@ pass — **without moving geometry**. Re-run the geometry overlay afterwards to 
 
 ## 6. Authority between model, image and text
 Declare the project's authority order (approved image vs model numbers vs script) and log every delta
-`[P1:15 RM-PD2, RQ-17]`. In ROOMS the owner's approved image outranked the model; that is project data, not a rule.
+`[P1:15 RM-PD2, RQ-17]`. In the reference production the owner's approved image outranked the model; that is project data, not a rule.
 When the screenplay, set dressing and model disagree (a kettle on one stove in the set, on the other in the script),
 the ledger derived from the script wins for state, and the disagreement goes to its owner `[P1:15 RM-CS4]`; between
 two dated binding rules the newest wins `[P1:15 RQ-34]`.

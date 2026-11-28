@@ -33,7 +33,7 @@ assumption for its owner to confirm `[P1:15 RM-PD5]`.
 
 ## Output contract
 - `assets/templates/blocking.yaml` (schema `blocking`): axes, characters with canon heights and pose eye heights,
-  environment snapshot, marks, timed tracks (pose, facing, seat, gaze target), door states, interactions with reach
+  environment snapshot (with `rooms`: the floor outlines camera_check uses for the composition against the walls), marks, timed tracks (pose, facing, seat, gaze target), door states, interactions with reach
   targets, validation depth.
 - `assets/templates/camera-spec.yaml` / `camera-requirement.yaml`: identical to fcc-cinematography's; previs fills the
   measured fields and verdicts, cinematography owns the creative fields.
@@ -48,7 +48,7 @@ Units m, deg, mm, s; one axes block, identical in every spec of the scene.
 | Conventions stated | Units, up axis, handedness, yaw zero and sense in every spec; an ambiguous "south" moved a door onto a toilet `[P1:15 RM-PR2]` | Axes blocks equal | F1; restate both specs in one convention |
 | Geometry vs realism | Approve geometry and photorealism separately: a convincing room can be wrong (duplicated window, view through a door into the wrong room) and a correct one can look fake `[P1:EXP OS-03, OS-18]` | Cross-angle board, measured overlay | Geometry defect → model; realism → production design |
 | Mannequins are instruments | Proxies carry canon height, pose eye heights, shoulder width, reach; never resized to fit a frame `[P1:EXP EXP-02-03]`; seated = seat + seated eye height `[P1:15 RM-H2]` | character.inspect_geometry vs canon | Fix the proxy or canon (change request) |
-| Validation depth by risk | Fix the depth before the first round (discs → doors → posed proxies → mesh → dressed set) and batch all findings; ROOMS found new defects at each depth, one round each `[P1:15 RM-PR4; P1:EXP EXP-02-07]` | Depth declared in blocking | Raise depth where risk is (doors, tight passes, contact) |
+| Validation depth by risk | Fix the depth before the first round (discs → doors → posed proxies → mesh → dressed set) and batch all findings; the reference production found new defects at each depth, one round each `[P1:15 RM-PR4; P1:EXP EXP-02-07]` | Depth declared in blocking | Raise depth where risk is (doors, tight passes, contact) |
 | Feasible over time | Bodies, not points, sampled through every move; door sweeps; reach to every contact; seated needs a seat `[P1:15 RM-D1, RM-B1–B3]` | blocking.validate (CK-09.D2) | Earliest artifact: blocking (directing intent) or set (production design) |
 | Camera measured | camera.verify computes size, frustum, occlusion, eye-level angle, gaze-to-lens, separation over the whole shot `[P1:15 RQ-05]` | CK-11.D2, CK-12.D1, CK-13.D1 | Fix on the defect's axis (vertical → tilt/height, never pan) `[P1:EXP OS-22]` |
 | Cuts and sequence | Axis side, screen direction, eyelines per cut, then an animatic before spend `[P1:15 RM-E1, RM-E2; P1:EXP EXP-05-03]` | continuity.check_cuts, render.animatic | Re-cover, re-side, or declare the crossing |
@@ -70,7 +70,7 @@ request to its owner.
   re-extraction `[P1:15 RM-PR1]`.
 - An unlabeled FOV or a default sensor in the instrument silently changes every framing `[P1:EXP EXP-04-07]`.
 - An approved camera fix is re-checked over time against the defect it targets before it is recorded `[P1:15 RQ-33]`.
-- Over-depth wastes rounds too: ROOMS-level force and stoop simulation is not mandatory for a static dialogue
+- Over-depth wastes rounds too: Production-level force and stoop simulation is not mandatory for a static dialogue
   `[P1:15 §8]`.
 - A proxy is not an actor reference; mannequin guides can leak into generated frames `[P1:EXP EXP-02-08]`.
 

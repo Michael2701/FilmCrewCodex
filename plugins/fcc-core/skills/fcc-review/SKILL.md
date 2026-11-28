@@ -41,7 +41,9 @@ F<1-5> | <item> | <evidence> | <rule + source> | origin=<defect origin> | fix=<s
 VERDICT: PASS|FAIL|UNKNOWN
 ```
 FAIL only from cited F1–F3. `VERDICT` is FAIL if any dimension FAILs, UNKNOWN if none fail but a requested dimension
-is UNKNOWN.
+is UNKNOWN. Write the verdict line plainly with exactly one of the three words; a record whose verdict cannot be read is
+refused at capture and you are asked to rewrite it. Files the manifest marks `unchanged` are checked for consistency
+with the new inputs only (`references/rubric-inputs-consistency.md`).
 
 ## Core decisions
 | Decision | Default and why | Evaluate | If it fails |
@@ -51,6 +53,7 @@ is UNKNOWN.
 | Declared departure | Information, not a defect (R-A3); only its objective consequence can be F1, naming the decision owner | No F1–F3 against a declared item itself | Re-read the decision; report the consequence only |
 | D vs M vs J vs E | Conclude D items yourself with the arithmetic shown; M are tripwires; J is judgement; E needs a cut | Arithmetic present for D findings | Cannot compute → UNKNOWN, not a guess |
 | Whole frame | Review the entire frame and whole person (face, body, hands, wardrobe, props, background) | Each frame has a whole-frame line in Facts | Re-review the frame whole |
+| Focus | Sharpness agrees with the camera spec's focus band (F8, CK-14.D5): background and any nearer OTS figure only as sharp as the band allows; a set sharper than the band, or a camera wider than the guide, is a FAIL (cause: deep-focus wording or a sharp guide) | A focus line in Facts with the band's numbers | Route to cinematography (band) and generation planning (wording) |
 | Performance | Observable behaviour vs the spec (gaze target, timing, mechanics, listening); never emotion scores (CK-32) | Findings cite spec fields | Rewrite as observation vs spec |
 | Origin and fix | Name the earliest defective artifact (fcc-correction-loop) and the smallest correction on it | `origin=` and `fix=` on blocking lines | Origin unclear → `origin=unknown`, say which evidence would decide |
 | Scope | Do not redesign; improvements are F4 with a purpose, taste F5; confirmations go in Facts, not in findings | No finding without a defect or a purpose | Move it to Facts or drop it |
@@ -89,6 +92,8 @@ to the packet).
 - Read `references/protocol.md` before the first review in a session (packet roles, re-review, conflicts, aggregation).
 - Read `references/rubric-directing-drama.md` for dramatic/directorial intent dimensions.
 - Read `references/rubric-cinematography.md` for framing, lens, height, movement, light.
+- Read `references/rubric-inputs-consistency.md` for packet kind `inputs` (before any paid generation): every claim
+  of the text checked against the images, repeated failure classes (`ADDRESSES:` lines), batch packets.
 - Read `references/rubric-performance.md` for acting and behaviour.
 - Read `references/rubric-continuity.md` for spatial and temporal continuity (axis, eyelines, ledger, presence).
 - Read `references/rubric-identity-plausibility.md` for identity, wardrobe, physical plausibility, authenticity.

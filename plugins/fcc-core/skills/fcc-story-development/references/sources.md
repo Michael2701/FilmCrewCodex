@@ -5,7 +5,7 @@
 ## New sources consulted this session (S-P3-sdev-…)
 | ID | Source | URL | Accessed | Status | Used for |
 |---|---|---|---|---|---|
-| S-P3-sdev-01 | "What is a Script Editor?" — Introduction to Script Editing, slide deck (5 slides, author Zina Wegrzynski per file metadata, 2023-10-09), National Film and Television School | https://nfts.co.uk/sites/default/files/NFTS%20C4%20Slides%20Intro%20to%20Script%20Editing.pdf | 2026-11-25 | INSPECTED (full text extracted) | script editor as "guide, champion, shield, diplomat"; development documents (pitch 1–3 pp, treatment 4–10 pp, bible 10–30 pp); notes: "midwives not parents (eliminating personal preference)", "drafts dictate the notes", "suggestions versus guides", "start big and go small … character, story, structure", "always try to find something positive"; production drafts → shooting script; amends issued in colours "White Pink Blue Green Yellow and so on" for location, actors, weather, schedule `[VP]` (film-school teaching; one deck) |
+| S-P3-sdev-01 | "What is a Script Editor?" — Introduction to Script Editing, slide deck (5 slides, author Z. Wegrzynski per file metadata, 2023-10-09), National Film and Television School | https://nfts.co.uk/sites/default/files/NFTS%20C4%20Slides%20Intro%20to%20Script%20Editing.pdf | 2026-11-25 | INSPECTED (full text extracted) | script editor as "guide, champion, shield, diplomat"; development documents (pitch 1–3 pp, treatment 4–10 pp, bible 10–30 pp); notes: "midwives not parents (eliminating personal preference)", "drafts dictate the notes", "suggestions versus guides", "start big and go small … character, story, structure", "always try to find something positive"; production drafts → shooting script; amends issued in colours "White Pink Blue Green Yellow and so on" for location, actors, weather, schedule `[VP]` (film-school teaching; one deck) |
 | S-P3-sdev-02 | Search results: BBC Writersroom blog posts on notes and script reading (mirror copies), WGGB good-practice coverage | (search results; bbc.co.uk refused the fetcher) | 2026-11-25 | SNIPPET | corroborates that readers' and producers' notes are combined into one feedback set for writers `[VP-s]` |
 
 Tried and not usable: New Zealand Film Commission best-practice guide for screenwriters and producers (HTTP 404).
@@ -29,7 +29,7 @@ Tried and not usable: New Zealand Film Commission best-practice guide for screen
 | Researcher method; AI cannot certify cultural authenticity | S-PR1-21:SE, S-PR1-21:RES; CK-40.J1 | VP / AR |
 
 ## Production evidence
-- ROOMS case study `research/15_ROOMS_CASE_STUDY.md`: RM-D3, RM-D4, RM-P5, RM-PR1, RM-PR3, RM-PR7; requirements
+- the production case study (kept with that production): RM-D3, RM-D4, RM-P5, RM-PR1, RM-PR3, RM-PR7; requirements
   RQ-02, RQ-03, RQ-17, RQ-19, RQ-24, RQ-31, RQ-34; §2 (behaviour rejections recurring until the plan changed).
 - Experience matrix `research/_work/experience_evidence_matrix.md`: OS-19 (script vs canon vs rules; approval status),
   EXP-09-01 (register), EXP-15-01 (no unauthorised story changes).

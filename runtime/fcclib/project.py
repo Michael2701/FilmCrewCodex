@@ -87,7 +87,7 @@ class Project:
 
     def instrument_paths(self) -> tuple[Path, Path] | None:
         """(instrument root, its python) from `instrument: {root, python?}`; relative paths are relative to the
-        project root (ROOMS lives inside the OpenMontage tree: root "../../..")."""
+        project root (the reference production lives inside the OpenMontage tree: root "../../..")."""
         import os
         inst = self.data.get("instrument") or {}
         if not isinstance(inst, dict) or not inst.get("root"):

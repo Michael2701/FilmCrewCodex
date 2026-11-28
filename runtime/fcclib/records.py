@@ -67,14 +67,19 @@ def validate_structure(kind: str, data: Any) -> list[str]:
         arts = data.get("artifacts")
         if not isinstance(arts, list) or not arts:
             p.append("artifacts must be a non-empty list of {path, sha256}")
+            arts = []
         else:
             for a in arts:
                 if not (isinstance(a, dict) and isinstance(a.get("path"), str) and isinstance(a.get("sha256"), str)
                         and len(a["sha256"]) == 64):
                     p.append(f"bad artifact entry {a!r}")
         subj = data.get("subject")
-        if not (isinstance(subj, dict) and isinstance(subj.get("unit"), str) and isinstance(subj.get("kind"), str)):
-            p.append("subject must be {unit, kind}")
+        if not (isinstance(subj, dict) and isinstance(subj.get("kind"), str)):
+            p.append("subject must be {unit, kind} or {units, kind}")
+        elif "units" in subj:
+            p += _multi_unit_problems(subj, arts)
+        elif not isinstance(subj.get("unit"), str):
+            p.append("subject must be {unit, kind} or {units, kind}")
         if "identities" in data and not isinstance(data["identities"], list):
             p.append("identities must be a list")
         if "authorizes" in data and not isinstance(data["authorizes"], list):
@@ -98,6 +103,58 @@ def validate_structure(kind: str, data: Any) -> list[str]:
     if kind == "consent" and not isinstance(data.get("uses"), list):
         p.append("uses must be a list of capability names")
     return p
+
+
+def _multi_unit_problems(subj: dict[str, Any], arts: list[Any]) -> list[str]:
+    """A multi-unit approval (ADR-0031): subject.units lists the units; every artifact names the unit it belongs to and
+    every unit has at least one artifact."""
+    units = subj.get("units")
+    if not (isinstance(units, list) and units and all(isinstance(u, str) and u for u in units)):
+        return ["subject.units must be a non-empty list of unit names"]
+    p: list[str] = []
+    if len(set(units)) != len(units):
+        p.append("subject.units lists a unit twice")
+    if "unit" in subj:
+        # mutually exclusive: an older gate reads subject.unit and would lock that unit with every artifact
+        p.append("subject.unit and subject.units are mutually exclusive")
+    globbed = [u for u in units if any(c in u for c in "*?[")]
+    if globbed:
+        p.append("subject.units must name exact units, not patterns: " + ", ".join(globbed))
+    tagged: set[str] = set()
+    for a in arts:
+        u = a.get("unit") if isinstance(a, dict) else None
+        if u not in units:
+            p.append(f"artifact {a.get('path') if isinstance(a, dict) else a!r} of a multi-unit approval must carry "
+                     "a unit from subject.units")
+        else:
+            tagged.add(u)
+    missing = [u for u in units if u not in tagged]
+    if missing:
+        p.append("units without an artifact: " + ", ".join(missing))
+    return p
+
+
+def approval_units(data: dict[str, Any]) -> list[str]:
+    """The units an approval covers: subject.units (multi-unit form) or [subject.unit]."""
+    s = data.get("subject") or {}
+    if isinstance(s.get("units"), list):
+        return [u for u in s["units"] if isinstance(u, str)]
+    return [s["unit"]] if isinstance(s.get("unit"), str) else []
+
+
+def approval_covers(data: dict[str, Any], unit: str) -> bool:
+    return unit in approval_units(data)
+
+
+def approval_artifacts(data: dict[str, Any], unit: str) -> list[dict[str, Any]]:
+    """The artifacts an approval locks for `unit`: in the multi-unit form only those tagged with the unit, in the
+    single-unit form all of them."""
+    if not approval_covers(data, unit):
+        return []
+    arts = data.get("artifacts") or []
+    if isinstance((data.get("subject") or {}).get("units"), list):
+        return [a for a in arts if a.get("unit") == unit]
+    return list(arts)
 
 
 def budgets_of(delegation: dict[str, Any]) -> list[dict[str, Any]]:

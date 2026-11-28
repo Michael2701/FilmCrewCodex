@@ -42,7 +42,7 @@ project parameters, never library rules `[P1:15 §10.1 X-01, §8]`.
 |---|---|---|
 | single | one main action, generator qualified for the content | cheapest if it works |
 | split | two actions, two-person interaction, ordered clauses the generator executes out of order | more units, but each cuttable; continuity of the split checked on previs `[P1:15 RM-ED3; P1:EXP EXP-08-01]` |
-| re-cover | an eyeline or composition the generator cannot hold (two faces + off-screen gaze) | new set-ups; ROOMS re-covered a failed two-face eyeline as singles, each accepted at attempt 1 `[P1:15 RM-E4; P1:EXP EXP-06-08]` |
+| re-cover | an eyeline or composition the generator cannot hold (two faces + off-screen gaze) | new set-ups; the reference production re-covered a failed two-face eyeline as singles, each accepted at attempt 1 `[P1:15 RM-E4; P1:EXP EXP-06-08]` |
 | insert | required content unshootable in one frame (face and hands at a niche facing a wall) | an extra shot the edit must want `[P1:15 RM-B5]` |
 | composite / plate-plus-generation | locked set geometry rendered or photographed, people generated; or elements for compositing | whole-frame review required; a project may forbid it `[P1:15 RQ-22, OS-01]` |
 | still-only | held frames, stylised montage | — |
@@ -59,7 +59,7 @@ person's likeness or voice is declared in `identities` (consent gate).
 
 ## 5. When to split, re-cover, insert or composite
 Decide before spend, from the risk factors: interaction between bodies, object handoff, more than two people,
-off-screen gaze with two faces in frame, partial secondary figures, close-to-camera subjects, physical events. ROOMS
+off-screen gaze with two faces in frame, partial secondary figures, close-to-camera subjects, physical events. The reference production
 saw extra/double people and swaps with 3–4 people per frame, partial-person requests drawn as whole heads, and people
 near the camera pushed back `[P1:15 RM-G1, RM-O5, RM-G4]` — dated observations of specific models, recorded as T4 notes,
 not rules; the craft allows partial figures and crowds `[P1:15 RM-PR5, §8]`. A workaround that lowers the approved

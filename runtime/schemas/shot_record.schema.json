@@ -10,7 +10,7 @@
     "unit": {"type": "string", "pattern": "^[^/\\s]+/[^/\\s]+$"},
     "scene": {"type": "string", "minLength": 1},
     "beat": {"type": "string", "minLength": 1, "description": "Beat id from the directing brief this shot serves (CK-03.D2)"},
-    "purpose": {"type": "string", "minLength": 3, "description": "What the audience must understand or feel from this shot"},
+    "purpose": {"type": "string", "minLength": 3, "description": "What the audience must understand or feel from this shot. The one authoritative definition: camera_requirement.purpose copies it; coverage_plan set-up purpose is a coverage role"},
     "centre_of_interest": {"type": "string"},
     "coverage_role": {"enum": ["master", "single", "two-shot", "over-the-shoulder", "reaction", "insert", "cutaway", "pov", "establishing", "transition"]},
     "lines": {"type": "array", "items": {"type": "string"}, "description": "Screenplay line ids spoken or heard in this shot (may be empty)"},

@@ -265,21 +265,16 @@ def test_two_level_subcommand(proj):
     assert decision(proj.bash("bin/studio sound generate --segment seg01")) == "deny"
 
 
-def test_rooms_example_binding_loads_and_gates(proj):
-    import shutil
-    _ex = proj.root / ".fcc/runtime/templates/bindings.examples/rooms-r2-openmontage.json"
-    if not _ex.exists():
-        import pytest
-        pytest.skip("production binding example not shipped in this distribution")
-    proj.set_bindings(json.loads(_ex.read_text()))
-    assert decision(proj.bash("bin/r2 kling-clips 003.1 --segment s01e01_seg02 --dry-run")) == "context"
-    assert decision(proj.bash("bin/r2 kling-clips 003.1 --segment s01e01_seg02")) == "deny"
-    assert decision(proj.bash("bin/r2 kling-clips 003.1 --segment s01e01_seg02 --approve 'ok'")) == "deny"
-    assert decision(proj.bash("bin/r2 kling-frames all --segment s01e01_seg02")) == "deny"
-    assert decision(proj.bash("kling video create --prompt x")) == "deny"
-    assert decision(proj.bash("bin/r2 validate 001.1 005.5 --segment s01e01_seg02")) == "none"
-    assert decision(proj.bash("bin/r2 sound coverage --segment s01e01_seg02")) == "none"
-    assert decision(proj.hook("mcp__kling__text_to_video", {"prompt": "x"})) == "deny"
+def test_example_binding_loads_and_gates(proj):
+    proj.set_bindings(json.loads((proj.root / ".fcc/runtime/templates/bindings.examples/example-instrument.json").read_text()))
+    assert decision(proj.bash("bin/studio make-clips 003.1 --episode ep01 --dry-run")) == "context"
+    assert decision(proj.bash("bin/studio make-clips 003.1 --episode ep01")) == "deny"
+    assert decision(proj.bash("bin/studio make-clips 003.1 --episode ep01 --approve 'ok'")) == "deny"
+    assert decision(proj.bash("bin/studio make-frames all --episode ep01")) == "deny"
+    assert decision(proj.bash("provider-cli video create --prompt x")) == "deny"
+    assert decision(proj.bash("bin/studio validate 001.1 005.5 --episode ep01")) == "none"
+    assert decision(proj.bash("bin/studio sound coverage --episode ep01")) == "none"
+    assert decision(proj.hook("mcp__provider__text_to_video", {"prompt": "x"})) == "deny"
 
 
 def test_cli_check_uses_installed_hook_anchor_without_flags(proj):
@@ -332,7 +327,7 @@ def test_help_of_a_paid_entry_point_is_not_a_paid_call(proj):
 
 
 def test_program_name_as_directory_or_module_is_not_a_mention(proj):
-    """M19: ROOMS's program `r2` is also its package directory; editing r2/… code must not look like running it."""
+    """M19: a project's program `r2` can also be its package directory; editing r2/… code must not look like running it."""
     b = json.loads((proj.root / ".fcc/bindings.json").read_text())
     b["capabilities"]["generation.video.submit"]["entry"]["program"] = ["bin/r2"]
     proj.set_bindings(b)
@@ -354,8 +349,8 @@ def test_two_delegations_at_the_same_instant_are_ambiguous(proj):
 
 def test_consent_is_only_required_where_a_lock_declares_the_identities():
     """Consent is checked against the `identities` of the governing lock/approval. A paid capability that requires
-    consent but no reference lock can never be authorized (ROOMS start frames were refused at G-CONSENT in every
-    configuration, 2026-11-27)."""
+    consent but no reference lock can never be authorized (start frames of a supervised production were refused at
+    G-CONSENT in every configuration, 2026-11-27)."""
     from pathlib import Path
     root = Path(__file__).resolve().parents[2] / "runtime/templates"
     for f in [root / "bindings.json", *sorted((root / "bindings.examples").glob("*.json"))]:
@@ -366,28 +361,24 @@ def test_consent_is_only_required_where_a_lock_declares_the_identities():
                 assert "reference_lock" in req, f"{f.name}: {name} requires consent without a reference lock"
 
 
-def test_rooms_start_frames_need_an_owner_approval_of_their_inputs(proj):
-    """Supervised ROOMS production: the start-frame inputs (plate, references) are approved by the owner with an
+def test_start_frames_need_an_owner_approval_of_their_inputs(proj):
+    """Supervised production: the start-frame inputs (plate, references) are approved by the owner with an
     `identities` declaration; then start frames are allowed, and the clip still needs the approved frame."""
     import hashlib
-    _ex = proj.root / ".fcc/runtime/templates/bindings.examples/rooms-r2-openmontage.json"
-    if not _ex.exists():
-        import pytest
-        pytest.skip("production binding example not shipped in this distribution")
-    proj.set_bindings(json.loads(_ex.read_text()))
-    proj.delegation(scope={"units": ["s01e01_seg02/006.2"]}, reference_lock="owner",
+    proj.set_bindings(json.loads((proj.root / ".fcc/runtime/templates/bindings.examples/example-instrument.json").read_text()))
+    proj.delegation(scope={"units": ["ep01/012.3"]}, reference_lock="owner",
                     permitted_operations=["generation.image.submit", "generation.video.submit"],
-                    budget=None, budgets=[{"unit": "kling_credits", "limit": 250}], retry_limit=3)
-    frames = "bin/r2 kling-frames 006.2 --segment s01e01_seg02"
+                    budget=None, budgets=[{"unit": "video_credits", "limit": 250}], retry_limit=3)
+    frames = "bin/studio make-frames 012.3 --episode ep01"
     out = proj.bash(frames)
     assert decision(out) == "deny" and "approval" in out["hookSpecificOutput"]["permissionDecisionReason"]
-    plate = proj.frame("bplate_flat_006_2_v05.png", b"plate")
-    proj.record("approval", {"type": "approval", "schema": "fcc.approval@1", "id": "APR-IN-006.2",
+    plate = proj.frame("bplate_012_3_v05.png", b"plate")
+    proj.record("approval", {"type": "approval", "schema": "fcc.approval@1", "id": "APR-IN-012.3",
                              "project_id": "testfilm", "principal": "owner", "issued_at": iso(NOW),
-                             "subject": {"unit": "s01e01_seg02/006.2", "kind": "inputs"}, "identities": [],
-                             "artifacts": [{"path": "media/bplate_flat_006_2_v05.png",
+                             "subject": {"unit": "ep01/012.3", "kind": "inputs"}, "identities": [],
+                             "artifacts": [{"path": "media/bplate_012_3_v05.png",
                                             "sha256": hashlib.sha256(plate.read_bytes()).hexdigest()}],
-                             "statement": "Start-frame inputs of 006.2 approved; fictional characters only."})
+                             "statement": "Start-frame inputs of 012.3 approved; fictional characters only."})
     assert decision(proj.bash(frames)) == "context"
 
 

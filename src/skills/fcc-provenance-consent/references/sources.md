@@ -41,7 +41,7 @@ this skill.
 | Consent gate benchmark BM-20 | `research/13` §3 | AR |
 | Responsibility matrix: consent gate may block, never approves | `research/08` | AR |
 
-## Production evidence (ROOMS, single project)
+## Production evidence (single production)
 | Claim | Evidence |
 |---|---|
 | Acceptance provenance (agent picks reported as accepted) | `[P1:EXP OS-02, X-17]`, `[P1:15 RQ-21]` |
@@ -49,7 +49,7 @@ this skill.
 | Resolution/sharpness chain | `[P1:EXP OS-06]`, `[P1:15 RQ-26]` |
 | Decisions cite versions/hashes; verbatim source packages with checksums | `[P1:15 RM-PR3, §7]` |
 | Role and authority model; scope of constraints | `[P1:15 RQ-17]` |
-ROOMS used synthetic characters only; it provides no evidence on real-person consent workflows.
+The reference production used synthetic characters only; it provides no evidence on real-person consent workflows.
 
 ## Gaps
 - Performer guild contract texts (2023, 2026) not read (403); their consent provisions here are from secondary sources.

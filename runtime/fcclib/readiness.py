@@ -37,7 +37,7 @@ def _hooks(p: Project) -> dict[str, Any]:
               "PreToolUse gate installed with onFailure=block" if ok else "PreToolUse gate missing or not blocking")
 
 
-# Project-instruction phrases that hand directing to someone else (the cause of routine-question escalation, ROOMS
+# Project-instruction phrases that hand directing to someone else (the cause of routine-question escalation, the reference production
 # 2026-11-25). Heuristic: reported as a recommendation, never a blocker.
 LEGACY_ROLE_PHRASES = ("technical executor", "never changes directing", "hand the decision back",
                        "director designs the space", "writer/director")

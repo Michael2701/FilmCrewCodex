@@ -57,7 +57,7 @@ bluffing" is the writer's own intent note in an unlocked draft; flagged to the w
 *What it shows.* The diagnosis drove a structural fix the suggestion did not name; the new line follows the voice
 marker (a question for an answer); a declined note stayed declined.
 
-## Example 3 — domestic drama, defect not on the page (ROOMS as evidence case)
+## Example 3 — domestic drama, defect not on the page (a production as evidence case)
 *Situation.* A locked scene reads `She turns the mug in her hands.` A generation spec copied a planner's gloss "she
 is sad and withdrawn"; three clips show a generic sad face and one a smile. Planning asks whether the script should
 "say more clearly how she feels".

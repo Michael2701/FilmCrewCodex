@@ -120,6 +120,7 @@
       "description": "Dated, scoped T4 observations from the project's capability cards. Never universal rules.",
       "items": {"type": "object", "required": ["card", "as_of", "scope", "note"], "additionalProperties": false,
                 "properties": {"card": {"type": "string"}, "as_of": {"$ref": "#/$defs/date"}, "scope": {"type": "string"},
+                               "allows": {"type": "string", "description": "What the limit's exact scope still allows (provider-limit register)"},
                                "note": {"type": "string"}, "n": {"type": "integer", "minimum": 0},
                                "confidence": {"enum": ["observed_once", "repeated", "measured"]}}}
     },

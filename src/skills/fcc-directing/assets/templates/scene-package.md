@@ -33,6 +33,31 @@ terms. Units: seconds, metres, degrees, millimetres. Unknown = UNKNOWN + an open
 |---|---|---|---|---|---|---|
 | B1 | L01–L03 | | | | action / object / spatial change, or "dialogue-carried by decision D-__" | face / body / staging / sound |
 
+## §1a Visual strategy  `[owner: fcc-directing]`
+<!-- Filled from §1 BEFORE any set-up is listed (§7a) or any camera is specified (§5). It makes the scene's visual arc a
+decision: an instrument that is lost later (a close-up, an insert, a move, a two-shot) is then visible as a change to
+this block, not as a side effect of a per-shot fix. Every entry is tied to a beat. Variety is motivated, never
+arbitrary; repetition needs a reason too. -->
+- **Narrative POV and eye height:** whose point of view the camera keeps (CK-07), on whose side of the space, at whose
+  eye height in which pose (a child's turn beats at the child's eye height unless a motive is recorded).
+- **Scale arc:** the beat that gets the closest size (normally the turning point); for each carrier's turn beat, does
+  its size escalate from that person's previous shot? If not, why.
+- **Shared frame vs singles per relationship beat:** where two people share a frame (intimacy, alliance) and where
+  they are cut apart (separation, isolation); a change of this pattern is a story event.
+
+| Beat | Planned instrument (insert · POV · OTS/dirty single · reveal · motivated move · depth staging · held still · other) | What it does for the beat | Carrier |
+|---|---|---|---|
+
+- **Excluded instruments:** an instrument the scene would use but cannot — each with the capability-card id, its date
+  and its EXACT scope from the provider-limit register (fcc-generation-planning `references/provider-notes.md` §6),
+  and what that scope still allows. No card id → not excluded.
+
+| Instrument | Beat | Card id · date | Scope of the limit | What the scope still allows (the substitute used) |
+|---|---|---|---|---|
+
+- **Repetition with a reason:** each repeated set-up, and each run of the same size on a carrier's turn beat, with its
+  purpose (return, echo, anchor) — or it is changed.
+
 ## §2 Staging intent and background action  `[owner: fcc-directing]`
 **Per beat** (feasibility is §4's job; this section says *why*):
 
@@ -113,6 +138,8 @@ priorities) · **Deliverable and check** · **Due before** (gate).
 
 ## §12 Self-check and lock  `[owner: fcc-directing]`
 - [ ] Every beat: event, understand, feel, visible correlate (CK-03.D1)
+- [ ] §1a filled before §7a: POV and eye height, scale arc, shared vs singles, instruments per beat, exclusions each
+      with a card id inside its scope, a reason for every repeated set-up or same-size run on a turn beat
 - [ ] Every shot: beat, coverage role, before-state separate from event (CK-03.D2, CK-04.D2)
 - [ ] No screen-relative positions or gaze; every look names a world target (CK-18.D3)
 - [ ] §4 feasibility PASS, no UNKNOWN on blocking items (CK-09.D2)

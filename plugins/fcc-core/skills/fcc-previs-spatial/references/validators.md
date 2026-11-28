@@ -60,5 +60,5 @@ findings and verdict into `feasibility-report.md`; never paraphrase a measuremen
 ## What a pass does not prove
 Bodies are discs and furniture is boxes: arms, bags, hair, stooping torsos, swinging legs and small props inside a box
 are invisible to it; contact is not force; the lens is ideal; nothing judges composition, light, naturalness or the
-beat. In ROOMS, cylinder passes were later failed at mesh level and in the dressed set `[P1:EXP EXP-02-07]` — a pass
+beat. In the reference production, cylinder passes were later failed at mesh level and in the dressed set `[P1:EXP EXP-02-07]` — a pass
 means the next depth is worth running, not that the staging is approved.

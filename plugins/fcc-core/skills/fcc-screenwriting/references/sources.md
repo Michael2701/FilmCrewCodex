@@ -5,7 +5,7 @@
 ## Evidence status
 This is the weakest module in the library `[AR; research/12 §3]`. No screenwriting manual was accessed. The craft
 rules rest on one college course chapter, one film-academy article, one fellowship's entry rules, search snippets,
-Aristotle, and professional synthesis `[PK]`. Production-adaptation rules rest on one project's experience (ROOMS)
+Aristotle, and professional synthesis `[PK]`. Production-adaptation rules rest on one project's experience (the reference production)
 `[P1:15]`. Treat every `[PK]` rule as a default to be confirmed by a working writer.
 
 ## New sources consulted this session (S-P3-sw-…)
@@ -34,7 +34,7 @@ it covers stage-play format, not screenplays.
 | Screenwriting manuals (Field, McKee, Truby, Egri, Van Sijll), Mamet, Weston | S-CK-45, S-CK-47–S-CK-51, S-CK-53 | IDENTIFIED only — claims resting on them are `[PK]` |
 
 ## Production evidence
-- ROOMS case study `research/15_ROOMS_CASE_STUDY.md`: RM-P1, RM-E3, RM-E5, RM-CS1, RM-CS2, RM-CS4, RM-CS5, RM-O1, RM-D2,
+- the production case study (kept with that production): RM-P1, RM-E3, RM-E5, RM-CS1, RM-CS2, RM-CS4, RM-CS5, RM-O1, RM-D2,
   RM-D3; requirements RQ-02, RQ-10, RQ-15, RQ-19, RQ-25, RQ-31; §2 (behaviour rejections recurring until the plan
   changed).
 - Experience matrix: OS-05 (presence vs visibility), OS-19 (script vs canon vs rules), EXP-15-01 (no unauthorised

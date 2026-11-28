@@ -1,4 +1,4 @@
-# Case cl-04 — author a look sheet from a scene list (PRE, non-ROOMS)
+# Case cl-04 — author a look sheet from a scene list (PRE, non-reference production)
 
 **Task:** "Write the look sheet for the farmhand Jonas for story days 1–3."
 

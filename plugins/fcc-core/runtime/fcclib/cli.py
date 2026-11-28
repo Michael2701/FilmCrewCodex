@@ -93,7 +93,8 @@ def cmd_hook(args: argparse.Namespace) -> int:
         try:
             text = state.digest(r, anchor, policy)
         except Exception as e:  # noqa: BLE001
-            text = f"FilmCrewCodex: state digest unavailable ({e}); read state/production.yaml before acting."
+            text = (f"FilmCrewCodex: state digest unavailable ({e}); read the production state (`.fcc/project.json` "
+                    "roles.state) before acting.")
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": text}}))
         sys.stdout.flush()
         telemetry.safe(telemetry.on_session_start, r, payload)
@@ -105,11 +106,21 @@ def cmd_hook(args: argparse.Namespace) -> int:
         if not gate.is_reviewer(payload.get("agent_type")):
             telemetry.safe(telemetry.on_subagent_stop, r, payload)
             return 0
+        out: dict[str, Any] = {}
         try:
             msg = review.capture(load(r), payload)
+        except review.CaptureRefused as e:
+            # ADR-0039: an unreadable record is refused, never stored as UNKNOWN. The reviewer gets one chance to
+            # rewrite its final message in the expected shape (the stop is blocked); the review itself is not redone.
+            if not payload.get("stop_hook_active"):
+                msg = f"review record refused, the reviewer rewrites it: {e}"
+                out = {"decision": "block", "reason": f"FilmCrewCodex refused your review record: {e}"}
+            else:
+                msg = (f"review record refused again, nothing captured: {e} The packet stays open; delegate it again "
+                       "with exactly 'Review packet: <id>'.")
         except Exception as e:  # noqa: BLE001
             msg = f"review capture failed: {e}"
-        print(json.dumps({"systemMessage": f"FilmCrewCodex: {msg}"}))
+        print(json.dumps({**out, "systemMessage": f"FilmCrewCodex: {msg}"}))
         sys.stdout.flush()
         telemetry.safe(telemetry.on_subagent_stop, r, payload, captured=msg)
         return 0
@@ -150,15 +161,47 @@ def cmd_lock(args: argparse.Namespace) -> int:
 def cmd_review(args: argparse.Namespace) -> int:
     p = _project(args)
     if args.action == "packet":
+        pairs = [tuple(x) for x in (args.unit_artifact or [])]
+        if pairs and args.unit:
+            raise SystemExit("use --unit (one unit) or --unit-artifact UNIT PATH (a batch), not both")
+        anchor, policy = _anchor(args)
         dest = review.build_packet(p, args.id, args.unit, args.artifact, args.requirement or [],
-                                   [d.strip() for d in (args.dimensions or "").split(",") if d.strip()], args.kind)
-        print(f"packet {args.id} at {dest.relative_to(p.root)}; delegate with exactly: 'Review packet: {args.id}'")
+                                   [d.strip() for d in (args.dimensions or "").split(",") if d.strip()], args.kind,
+                                   unit_artifacts=pairs or None,
+                                   approved_hashes=review.owner_approved_hashes(p, anchor, policy))
+        same = [f["path"] for f in json.loads((dest / "MANIFEST.json").read_text(encoding="utf-8"))["files"]
+                if f.get("unchanged")]
+        print(f"packet {args.id} at {dest.relative_to(p.root)}; delegate with exactly: 'Review packet: {args.id}'"
+              + (f"\n{len(same)} approved, unchanged file(s) marked not re-judged (consistency only): "
+                 + ", ".join(same) if same else ""))
         return 0
     if args.action == "verify":
         probs = review.verify_reviews(p)
         print("\n".join(probs) or "all captured review records match the review ledger")
         return 1 if probs else 0
     return 2
+
+
+def cmd_attempt(args: argparse.Namespace) -> int:
+    """Record the outcome of one paid attempt (ADR-0035): pick, or reject with its failure class and what was seen.
+    The inputs are the unit's current lock (their hashes now)."""
+    from . import attempts
+    p = _project(args)
+    caps = json.loads(CATALOG.read_text(encoding="utf-8"))["capabilities"]
+    if args.operation not in caps:
+        raise SystemExit(f"unknown operation {args.operation!r}: use the capability name the gate checks "
+                         f"(fcc capabilities), e.g. {next(iter(caps))}")
+    try:
+        e = attempts.record(p, args.unit, args.operation, args.verdict, args.failure_class, args.observed or "",
+                            attempts.lock_hashes(p, args.unit), args.take)
+    except ValueError as exc:
+        raise SystemExit(str(exc))
+    hist, _ = attempts.history(p, args.unit, args.operation)
+    rep = attempts.repeated_class(hist)
+    print(f"recorded {e['verdict']}" + (f" {e['failure_class']}" if e["failure_class"] else "") + f" for {args.unit}"
+          + (f"; {rep} twice in a row: the next paid attempt needs an inputs review that ADDRESSES {rep} (G-REPEAT)"
+             if rep else ""))
+    return 0
 
 
 def cmd_state(args: argparse.Namespace) -> int:
@@ -215,9 +258,11 @@ def cmd_owner(args: argparse.Namespace) -> int:
     if args.action == "draft-approval":
         out = owner.draft_approval(p, args.unit, args.kind, args.artifact, args.statement, args.authorize or [],
                                    [x for x in args.identities.split(",") if x] if args.identities is not None else None,
-                                   args.principal, args.days)
+                                   args.principal, args.days,
+                                   unit_artifacts=[tuple(x) for x in args.unit_artifact or []] or None)
     elif args.action == "draft-delegation":
-        out = owner.draft_delegation(p, args.units, args.operations, args.budget, args.budget_unit, args.retry_limit,
+        out = owner.draft_delegation(p, args.units or [], args.operations or [],
+                                     _budgets(args.budget, args.budget_unit), _retry_limit(args.retry_limit),
                                      args.reference_lock, args.days, args.statement, args.principal,
                                      args.constraint or [], args.reserved or [], args.require_review,
                                      args.completion or "")
@@ -231,6 +276,36 @@ def cmd_owner(args: argparse.Namespace) -> int:
     print(f"draft written: {out.relative_to(p.root)} — the owner signs it in a terminal with:\n"
           f"  python3 -I .fcc/runtime/fcc.py owner sign {out.relative_to(p.root)}")
     return 0
+
+
+def _budgets(raw: list[list[str]] | None, default_unit: str) -> list[dict[str, Any]]:
+    """`--budget LIMIT [UNIT [OPERATION ...]]`, repeatable (ADR-0039); `--budget N --budget-unit U` still works."""
+    out = []
+    for item in raw or []:
+        try:
+            lim = float(item[0])
+        except ValueError:
+            raise ValueError(f"--budget {' '.join(item)}: the first value is the limit (a number), then the unit, "
+                             "then optional operations") from None
+        out.append({"limit": int(lim) if lim.is_integer() else lim, "unit": item[1] if len(item) > 1 else default_unit,
+                    "operations": item[2:] or None})
+    return out
+
+
+def _retry_limit(raw: list[str] | None) -> int:
+    """One retry limit per unit and operation. A per-operation limit (`OP=N`) is not expressible in a delegation record
+    (fcc.delegation@1 and the instrument's contract carry one integer); per-capability caps belong in the owner-approved
+    bindings (`capabilities.<name>.retry_limit`), which both gates apply as the lower bound."""
+    vals = raw or ["2"]
+    if len(vals) > 1 or "=" in vals[0]:
+        raise ValueError("--retry-limit takes one number (attempts per unit and operation). A per-operation limit "
+                         "goes into the owner-approved bindings as capabilities.<operation>.retry_limit; the gates use "
+                         "the lower of the two")
+    try:
+        n = int(vals[0])
+    except ValueError:
+        raise ValueError(f"--retry-limit {vals[0]}: a whole number >= 1") from None
+    return n
 
 
 def cmd_init(args: argparse.Namespace) -> int:
@@ -327,7 +402,14 @@ def build_parser() -> argparse.ArgumentParser:
     rv.add_argument("--id"); rv.add_argument("--unit", default=""); rv.add_argument("--kind", default="plan")
     rv.add_argument("--artifact", action="extend", nargs="+", default=[])
     rv.add_argument("--requirement", action="extend", nargs="+")
+    rv.add_argument("--unit-artifact", nargs=2, action="append", metavar=("UNIT", "PATH"),
+                    help="a batch packet: every artifact with its unit (ADR-0035)")
     rv.add_argument("--dimensions"); common(rv); rv.set_defaults(fn=cmd_review)
+    at = sub.add_parser("attempt", help="record a paid attempt's outcome (ADR-0035)")
+    at.add_argument("unit"); at.add_argument("--operation", required=True)
+    at.add_argument("--verdict", required=True, choices=["pick", "reject"])
+    at.add_argument("--failure-class"); at.add_argument("--observed"); at.add_argument("--take")
+    common(at); at.set_defaults(fn=cmd_attempt)
     s = sub.add_parser("state"); s.add_argument("action", choices=["digest", "validate"]); common(s); s.set_defaults(fn=cmd_state)
     lg = sub.add_parser("ledger"); common(lg); lg.set_defaults(fn=cmd_ledger)
     rc = sub.add_parser("records"); common(rc); rc.set_defaults(fn=cmd_records)
@@ -344,10 +426,14 @@ def build_parser() -> argparse.ArgumentParser:
     common(ow)
     ow.add_argument("draft", nargs="?"); ow.add_argument("--key"); ow.add_argument("--principal", default="owner")
     ow.add_argument("--unit"); ow.add_argument("--kind", default="reference_frame"); ow.add_argument("--artifact", action="append", default=[])
+    ow.add_argument("--unit-artifact", action="append", nargs=2, metavar=("UNIT", "PATH"),
+                    help="repeatable; without --unit: one approval covering several units (ADR-0031)")
     ow.add_argument("--authorize", action="append"); ow.add_argument("--identities"); ow.add_argument("--statement", default="")
     ow.add_argument("--days", type=int); ow.add_argument("--units", nargs="*"); ow.add_argument("--operations", nargs="*")
-    ow.add_argument("--budget", type=float); ow.add_argument("--budget-unit", default="credits")
-    ow.add_argument("--retry-limit", type=int, default=2); ow.add_argument("--reference-lock", default="owner", choices=["owner", "delegated"])
+    ow.add_argument("--budget", action="append", nargs="+", metavar="LIMIT [UNIT [OPERATION ...]]",
+                    help="repeatable: one budget per resource unit, optionally for named operations (ADR-0039)")
+    ow.add_argument("--budget-unit", default="credits", help="unit of a --budget given without one")
+    ow.add_argument("--retry-limit", action="append"); ow.add_argument("--reference-lock", default="owner", choices=["owner", "delegated"])
     ow.add_argument("--constraint", action="append"); ow.add_argument("--reserved", action="append")
     ow.add_argument("--require-review", action="store_true"); ow.add_argument("--completion")
     ow.add_argument("--revokes", nargs="*"); ow.add_argument("--identity"); ow.add_argument("--person")

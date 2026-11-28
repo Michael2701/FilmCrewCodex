@@ -1,0 +1,73 @@
+{
+  "schema": "fcc.project@1",
+  "project_id": "example-series",
+  "title": "Example Series",
+  "authority": {
+    "director": "filmcrewcodex",
+    "note": "The agent crew directs; the owner is the showrunner. config/earlier_decisions_*.json are an earlier director's production decisions: kept as the baseline, never edited, revised on the record in config/fcc_overlay.json."
+  },
+  "protected_decisions": [
+    "config/owner_*.json (owner decisions)",
+    "characters/** looks and identity",
+    "series.json production policy (own voices, paid generation only with owner permission)"
+  ],
+  "roles": {
+    "screenplay": "docs/screenplay/",
+    "canon": "characters/",
+    "decisions": "config/",
+    "plans": "episodes/",
+    "state": "episodes/*/state/production.yaml",
+    "reviews": "reviews",
+    "changes": "changes/",
+    "media": "episodes/",
+    "capability_cards": "episodes/capability-cards/"
+  },
+  "protected": [
+    "docs/screenplay/**",
+    "characters/**/approved_images.json",
+    "config/earlier_decisions_*.json",
+    "config/owner_*.json",
+    "series.json",
+    "studio/**",
+    "bin/**",
+    "tests/**"
+  ],
+  "author_notes": [
+    "notes/**",
+    "**/*.rationale.md"
+  ],
+  "consent": {
+    "required": true
+  },
+  "units": {
+    "pattern": "<episode>/<plan>",
+    "example": "ep01/012.3"
+  },
+  "instrument": {
+    "name": "example-instrument",
+    "root": "../..",
+    "python": "../../.venv/bin/python",
+    "note": "paths relative to the project root; here the project sits two levels below the instrument root"
+  },
+  "direct_provider_skills": [
+    "provider-cli"
+  ],
+  "credential_paths": [
+    "~/.provider/**"
+  ],
+  "analytics": {
+    "ops_log": "analytics/ops.jsonl"
+  },
+  "author_note_keys": [
+    "_log",
+    "fcc",
+    "rationale",
+    "why"
+  ],
+  "asset_registries": [
+    {
+      "path": "assets/registry.json",
+      "season": 1
+    }
+  ]
+}

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from conftest import decision
+from conftest import REPO, decision
 from fcclib import init as fcc_init
 
 
@@ -139,13 +139,13 @@ def test_per_scope_state_files_are_digested_per_segment(proj):
     d = _j.loads(pj.read_text())
     d["roles"]["state"] = "segments/*/state/production.yaml"
     pj.write_text(_j.dumps(d))
-    for seg, status in (("s01e01_seg01", "accepted"), ("s01e01_seg02", "planned")):
+    for seg, status in (("ep01_part01", "accepted"), ("ep01_part02", "planned")):
         f = proj.root / "segments" / seg / "state/production.yaml"
         f.parent.mkdir(parents=True)
         f.write_text(f"schema: fcc.state@1\nproject_id: testfilm\nphase: previs\nunits:\n  {seg}/001: "
                      f"{{status: {status}, attempts: 0}}\nnext: [continue {seg}]\n")
     out = proj.fcc("state", "digest").stdout
-    assert "[s01e01_seg01] Units: accepted 1." in out and "[s01e01_seg02] Units: planned 1." in out
+    assert "[ep01_part01] Units: accepted 1." in out and "[ep01_part02] Units: planned 1." in out
     assert proj.fcc("state", "validate").returncode == 0
 
 
@@ -168,7 +168,7 @@ def _set_director(proj, role: str | None) -> None:
 
 
 def test_question_to_director_is_a_state_problem_when_filmcrewcodex_directs(proj):
-    """The ROOMS Q1–Q5 failure: camera/framing questions sent to a 'director' the agent itself is."""
+    """The reference production's Q1–Q5 failure: camera/framing questions sent to a 'director' the agent itself is."""
     _set_director(proj, "filmcrewcodex")
     _state_with(proj, "[{id: Q5, to: director, unit: SC-12/S03, question: 'crop the head or the bag?'}]")
     r = proj.fcc("state", "validate")
@@ -230,3 +230,19 @@ def test_doctor_flags_legacy_executor_role_in_project_instructions(proj):
     assert not row["ok"] and row["severity"] == "recommendation" and "technical executor" in row["detail"]
     cm.write_text(cm.read_text().replace("Claude Code is the technical executor; it never changes directing.\n", ""))
     assert readiness.directing_role_check(load(proj.root))["ok"]
+
+
+def test_claude_block_names_the_projects_state_role(tmp_path):
+    """ADR-0039 (C12): the managed block prints `roles.state`, not a fixed path; a per-scope pattern gets no root stub."""
+    assert "`state/production.yaml`" in fcc_init.claude_block("x")
+    pj = tmp_path / "project.json"
+    data = json.loads((REPO / "runtime/templates/project.json").read_text())
+    data["roles"]["state"] = "segments/*/state/production.yaml"
+    pj.write_text(json.dumps(data))
+    root = tmp_path / "film"
+    root.mkdir()
+    fcc_init.init(root, "film", anchor_policy="user", anchor=tmp_path / "none", project_json=pj)
+    text = (root / "CLAUDE.md").read_text()
+    assert "Authoritative production state is `segments/*/state/production.yaml`" in text
+    assert "`state/production.yaml` —" not in text
+    assert not (root / "state/production.yaml").exists() and (root / "state/locks").is_dir()

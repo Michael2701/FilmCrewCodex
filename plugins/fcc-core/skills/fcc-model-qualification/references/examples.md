@@ -36,7 +36,7 @@ flag it. It did not separate cleanly → wardrobe scored J only, noted on the ca
 a method (sign composited from the approved still in the edit) — the owner accepts the compromise in a decision
 record; the card only cites its id.
 
-## 3. Small-apartment drama — evidence case from the ROOMS production (generic wording)
+## 3. Small-apartment drama — evidence case from the reference production (generic wording)
 **What happened.** Off-screen gaze with two faces in picture failed 8 of 8 still images; intended "hands/shoulder
 only" inserts came out with a full head 8 of 8; frames with three to four people swapped or doubled people
 `[P1:15 RM-E4, RM-O5, RM-G1]`. The executor generalised one constraint into "a person is fully visible or out of the

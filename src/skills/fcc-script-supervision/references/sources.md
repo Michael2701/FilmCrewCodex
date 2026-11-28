@@ -22,16 +22,17 @@
 | Script supervision manuals (Rowlands; Miller) | S-CK-67, S-PR1-51 | IDENTIFIED — not read |
 
 ## Production evidence
-- ROOMS case study `research/15_ROOMS_CASE_STUDY.md`: RM-CS1…CS6, RM-O1…O3, RM-E1…E6, RM-H4, RM-PR1, RM-PR2, RM-PR4,
+- the production case study (kept with that production): RM-CS1…CS6, RM-O1…O3, RM-E1…E6, RM-H4, RM-PR1, RM-PR2, RM-PR4,
   RM-D4, RM-M4, RM-G6, RQ-01, RQ-02, RQ-07, RQ-14, RQ-22, RQ-25, RQ-27, RQ-31, RQ-34; §4.2 (script supervisor was the most
   missing discipline); §8 (overfitting warnings).
 - Experience matrix `research/_work/experience_evidence_matrix.md`: EXP-06-05…08 (ledger fields partly implemented;
   hand only in decision text), OS-05, OS-07, OS-16, OS-19, X-01…X-20 (newest wins).
 - OpenMontage integration `research/agent-skills-architecture/14_OPENMONTAGE_INTEGRATION.md` §4.2 (no generic
   continuity-report artifact in the instrument; geometry findings come from project/instrument code; FCC interprets).
+- `[RETRO-2 …]`: the retrospective of the second generated production segment (2026-11-28, kept with that production): part B §2 (review capture and coverage), C §2–6 (shot sizes, repetition, lost instruments, recommendations R1–R8), D §2–5 (contradictions, duplicated reviews, delegations), E §1.7–1.8 (prompt patterns that worked). One production, one provider family: the counts are observations, not norms.
 
 ## Evidence gaps
 - No professional script-supervision manual inspected; the method rests on ScreenSkills, a film-school tutorial, an
   encyclopedia entry and a practitioner blog. Facing-page conventions and studio-specific report formats are not
   verified.
-- Generative continuity classes are drawn from one production (ROOMS) and benchmark literature; frequencies are not norms.
+- Generative continuity classes are drawn from one production (the reference production) and benchmark literature; frequencies are not norms.

@@ -34,7 +34,8 @@ focal_length_mm: 50
 sensor: {width_mm: 36.0, height_mm: 24.0, fit: horizontal, name: "full-frame 3:2 (example)"}
 resolution: {width_px: 1920, height_px: 1080}  # picture aspect 16:9 -> active height 20.25 mm with horizontal fit
 fov_deg: {value: 39.6, dimension: horizontal}  # optional record; never without its dimension
-focus: {distance_m: 1.45, subject: CHAR-B, f_number: 2.8, coc_mm: 0.03, sharp_subjects: [CHAR-B]}
+focus: {distance_m: 1.45, subject: CHAR-B, f_number: 2.8, coc_mm: 0.03, sharp_subjects: [CHAR-B],   # required for
+        background_m: 3.2}                # a generated frame (ADR-0032): the set behind is graded by F8
 clipping_m: {near: 0.03, far: 100}
 shot_scale_table:                          # the production's table (CK-12); replace with the project's own
   basis: frame_height_over_subject_height

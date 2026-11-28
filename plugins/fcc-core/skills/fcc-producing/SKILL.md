@@ -88,9 +88,10 @@ Units are explicit in every number (credits, currency code, seconds, attempts). 
 3. **Schedule**: dependency graph → critical path → free work first, paid queue gated on locks; first item of each batch.
 4. **Estimate** (`budget-estimate.md`): per segment × kind from measured basis or a slice plan; include rejects and
    contingency; give a range. If the delegation is missing or short, fill `delegation-request.md` and run
-   `python3 -I .fcc/runtime/fcc.py owner draft-delegation --units … --operations … --budget … --budget-unit …
-   --retry-limit … --reference-lock … --days … --statement "…" --completion "…"`. Tell the owner the draft path and
-   that only they sign it in a terminal. Never sign, edit a signed record or extend one.
+   `python3 -I .fcc/runtime/fcc.py owner draft-delegation --units … --operations … --budget LIMIT UNIT [OPERATION …]
+   (one per resource) --retry-limit … --reference-lock … --days … --statement "…" --completion "…"` — one delegation
+   per segment. The statement's numbers are generated from the fields; free text that restates them is refused. Tell
+   the owner the draft path and that only they sign it in a terminal. Never sign, edit a signed record or extend one.
 5. **Track**: after each gate result and instrument report, update state; run `scripts/cost_report.py` on the ledger
    export (`--budget`, `--retry-limit`, `--remaining-units`); route its findings.
 6. **Control change**: on any change to approved or locked material run `/fcc-wf-change-request` with

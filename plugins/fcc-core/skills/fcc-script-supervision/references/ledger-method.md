@@ -63,7 +63,7 @@ Two different questions `[P1:15 RQ-25, OS-05]`:
 - *Where is everyone?* → `state.people[].present/mark/where` (ledger).
 - *Who must be seen?* → `visibility.seen/partial/heard_only` (shot requirement, set with directing and camera).
 `in_camera_field` is measured by `camera.verify` (`fcc-capabilities`). A present person inside the field who is
-neither seen, partial nor occluded will "vanish" — the defect that cost ROOMS 28 picked frames before anyone noticed
+neither seen, partial nor occluded will "vanish" — the defect that cost the reference production 28 picked frames before anyone noticed
 the empty chairs `[P1:15 RM-CS1]`. The opposite error — every person whose place is in the field must be visible —
 forced 3–4-person generations and collage frames in the old season `[P1:15 OS-05]`. An off-screen person can be implied
 by a look or heard (`heard_only`). Where `camera.verify` is not bound, the check is UNKNOWN, not PASS `[P1:15 RQ-02]`.

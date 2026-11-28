@@ -22,11 +22,12 @@
 | Reaction shots stand in for the audience (comedy) | S-GAP-31 | VP |
 
 ## Production evidence
-- ROOMS case study `research/15_ROOMS_CASE_STUDY.md`: RM-D1–D5, RM-B1–B5, RM-C1, C3, C4, C6, C7, RM-E1, E3, E4,
+- the production case study (kept with that production): RM-D1–D5, RM-B1–B5, RM-C1, C3, C4, C6, C7, RM-E1, E3, E4,
   RM-CS1, CS2, CS5, RM-O3–O5, RM-P1, P2, P5, RM-ED1–ED4, RM-S3, RM-PR1–PR5; requirements RQ-01–04, 06, 07, 10, 11, 17,
   19, 24, 25, 33.
 - Experience matrix `research/_work/experience_evidence_matrix.md`: EXP-03-01, 03-05, 05-01…05-05, 06-08, 09-01,
   15-01, 15-04; OS-05, OS-22.
+- `[RETRO-2 …]`: the retrospective of the second generated production segment (2026-11-28, kept with that production): part B §2 (review capture and coverage), C §2–6 (shot sizes, repetition, lost instruments, recommendations R1–R8), D §2–5 (contradictions, duplicated reviews, delegations), E §1.7–1.8 (prompt patterns that worked). One production, one provider family: the counts are observations, not norms.
 
 ## Gaps
 - No directing manual was read; beat and objective method rests on practitioner pages and theatre pedagogy plus

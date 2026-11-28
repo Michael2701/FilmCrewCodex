@@ -35,6 +35,16 @@ Formulas F1–F8 are in the vendored `foundation/ck-optics-perspective.md`; this
   more DoF" holds only at fixed distance `[VP-s; S-CK-39; VP; S-CK-28]`.
 - A candle-lit scene with deep focus contradicts its own exposure; check the look claim against the numbers
   (CK-14.D5).
+- **Every camera spec that feeds a generated frame states its focus band** (`focus`: `sharp_subjects`, `distance_m`,
+  `f_number`, `coc_mm`, and `background_m` when the set behind matters); `camera_check` reports UNKNOWN without it.
+  The prompt, the guide plate (rendered with that depth of field) and the review describe sharply only what lies
+  inside the band. The set behind a close subject is soft shapes, and so is a nearer over-the-shoulder head and
+  shoulder. A metre away on 35 mm at f/2.8 the band is about 0.94–1.07 m, so even a waist shot has a soft background
+  `[owner 2026-11-28; production validation]`.
+- **[AI] A sharp background in the words pulls the camera back.** Asked for "every wall, door and floorboard in place"
+  and "deep focus" on close singles in a narrow corridor, the generator widened the shot and redrew the corridor so
+  that it could show the set sharp: 6 attempts on 3 shots rejected as a camera pull-back (production validation,
+  2026-11-27/28). The fix is the focus band, not a retry.
 
 ## 3. Height and eye level
 - **Whose eye level, in which pose.** Default: the camera at the eye height of the character whose shot it is, in the
@@ -74,6 +84,8 @@ Formulas F1–F8 are in the vendored `foundation/ck-optics-perspective.md`; this
   "dolly" without it is mislabelled (CK-15.D2). No inspected source gives rig speed norms (gap; production-set).
 - Framing is verified at key moments throughout the move, not only at its ends (CK-15.D3) `[P1:15 RM-C5]`.
 - Generators default to a slow push-in or orbit on everything `[AI; ck-camera-movement]`: specify static when static.
+- Where a generator widens or drifts on camera-move words, realise a motivated move by its start and end frames (the
+  end frame carries the reframe) and leave the move words out; do not drop the move `[RETRO-2 R7]`.
 
 ## 5. Diagnosing framing defects by axis
 Find the geometric cause, then change the parameter on that axis (owner lesson 04; RQ-33) `[P1:EXP EXP-04-08, OS-22]`.
@@ -90,6 +102,7 @@ Find the geometric cause, then change the parameter on that axis (owner lesson 0
 | Characters swap sides across a cut | camera crossed the axis | camera side, or record a crossing technique (CK-17) | mirroring the image |
 | Two people read as one shape | separation through the lens | lateral camera move or mark shift (with directing) | longer lens (compresses further) |
 | Wrong things sharp | DoF numbers (F8) | N, focus distance or staging depth | "add bokeh" |
+| Generator widens a close shot / redraws the set sharp | focus band (F8) vs the set the words and the plate describe | describe only what is inside the band; render the guide with the band's DoF | retrying the same words; "close-up" prose |
 
 Write the hypothesis before the change, change one variable, re-verify the same check over the whole shot and the
 checks it feeds, and record the attempt in `tried` (fcc-correction-loop).

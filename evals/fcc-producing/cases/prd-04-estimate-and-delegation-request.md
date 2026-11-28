@@ -1,4 +1,4 @@
-# PRD-04 — Estimate from a slice and a delegation request (non-ROOMS production)
+# PRD-04 — Estimate from a slice and a delegation request (non-reference production)
 
 ## Task
 "We finished the test scenes for the lighthouse short. Tell me what to approve for the rest and prepare what I should

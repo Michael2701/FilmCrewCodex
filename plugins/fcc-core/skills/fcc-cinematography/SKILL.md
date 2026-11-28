@@ -32,7 +32,8 @@ Missing input → produce what you can, mark the field UNKNOWN, list the gap in 
 invent a mark, height or source (RQ-02).
 
 ## Output contract
-- `assets/templates/camera-requirement.yaml` (schema `camera_requirement`): purpose, required content per subject (part,
+- `assets/templates/camera-requirement.yaml` (schema `camera_requirement`): purpose (copied from the shot record, which
+  fcc-directing owns; never a second definition), required content per subject (part,
   framing, facing, when, priority), must-be-absent, eye level of whom, lens and height ranges, motivation, stop condition.
 - `assets/templates/camera-spec.yaml` (schema `camera_spec`): position [x,y,z] m, yaw/pitch/roll deg, focal length mm,
   sensor width/height mm and fit, resolution, axes block (= blocking's), framing at start/key/end per subject, movement
@@ -65,7 +66,8 @@ reserved; a different lens or position that serves the same look is not.
 - "Eye level" without *whose* and *which pose* is meaningless: an adult-height camera on a kneeling person or a child
   looks down on the crown `[P1:15 RM-C4, RM-H3]`.
 - Variety is not a motivation; an unusual height or lens chosen only to differ from the neighbour is rejected
-  `[P1:15 RM-C6]`.
+  `[P1:15 RM-C6]`. Repetition needs a reason too: the same set-up or size on a turn beat records why, or changes
+  (fcc-directing §1a) `[RETRO-2 R8]`.
 - Framing judged on the first frame misses the head leaving frame later; check key moments throughout `[P1:15 RM-C5]`.
 - An approved fix can be on the wrong axis (a pan for a vertical crop); re-check the fix against the defect before
   recording it `[P1:EXP OS-22]`.
@@ -75,7 +77,9 @@ reserved; a different lens or position that serves the same look is not.
   `[AI; ck-light-colour]`.
 - A colour or exposure mismatch is a grade note, not a regeneration `[P1:15 RM-M4, RQ-13]`.
 - Provider limits (people per frame, minimum distance) are dated project data; never write them as craft rules
-  `[P1:15 RM-PR5]`.
+  `[P1:15 RM-PR5]`. Cite the card id and keep its exact scope: a limit per generation pass is not a limit per frame
+  (fcc-generation-planning provider-limit register). A blocked close-up or OTS has a standard substitute
+  (`references/shot-design.md` §3) before the instrument is dropped `[RETRO-2 C§4, R4, R6]`.
 
 ## Procedure
 1. Read the beat: what the audience must understand and feel, whose point of view (CK-07), what the edit needs.

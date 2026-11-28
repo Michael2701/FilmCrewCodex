@@ -1,6 +1,6 @@
 # Sources
 
-**Contents:** Research catalogue sources used · ROOMS evidence · New sources consulted in Phase 3 · Gaps
+**Contents:** Research catalogue sources used · Production evidence · New sources consulted in Phase 3 · Gaps
 
 ## Research catalogue sources (resolve in `research/04_SOURCE_CATALOG.md`)
 | Claim | Source | Label |
@@ -13,8 +13,8 @@
 | Identity is more than the face; embeddings ignore make-up/age/costume | `research/06_AI_NATIVE_FILMMAKING.md` §1.1 (S-AN-01, S-AN-09, S-AN-13 abstracts) | AI / HY |
 | Editors accept minor mismatches for performance | S-CK-30 (via CK-22) | VP |
 
-## ROOMS evidence (single production; generic wording in this skill)
-`research/15_ROOMS_CASE_STUDY.md` RM-P4, RM-CS2, RM-H5, RM-M4, RQ-02, RQ-07, RQ-21, RQ-27, §8;
+## Production evidence (single production; generic wording in this skill)
+the production case study RM-P4, RM-CS2, RM-H5, RM-M4, RQ-02, RQ-07, RQ-21, RQ-27, §8;
 `research/_work/experience_evidence_matrix.md` EXP-06-05, EXP-07-04, EXP-07-05, EXP-07-06, EXP-07-08, EXP-07-09,
 EXP-10-01, EXP-10-02, OS-07, OS-11, OS-14, OS-16; owner files 02, 07, 10 (corrected). Owner file 02's heights are canon
 examples only; this skill uses only the principle that canon heights are numbers and look deltas modify the expected

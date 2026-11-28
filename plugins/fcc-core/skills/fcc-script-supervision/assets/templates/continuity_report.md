@@ -26,6 +26,11 @@ F1 | SC-07/S03 PR-cup.location | S02 out counter.left_end → S03 in counter.rig
 | Cut | Eyelines meet? | Direction / exit–entry | Action phase at cut | Finding |
 |---|---|---|---|---|
 
+## 4a. Instrument departures (scripted vs planned vs executed)
+| Beat | Turn beat? | Scripted | Planned | Executed (measured) | Departure | Substitute or acceptance (decision id; card id if a provider limit) | Finding |
+|---|---|---|---|---|---|---|---|
+<!-- A lost CU/insert/two-shot/move/person on a turn beat without a substitute or acceptance is F3 → fcc-directing. -->
+
 ## 5. Declared departures honoured (information, not defects)
 <!-- id, what, decision id + date; confirm the departure's "still required" condition holds. -->
 

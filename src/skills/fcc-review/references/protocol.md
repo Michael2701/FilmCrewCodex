@@ -26,7 +26,7 @@ argument.
 | Editing compatibility | coverage, handles, cuttability | usable in/out | does it cut (E) |
 | Sound | cue coverage | sync (gross), voice identity | perspective, continuity |
 | Technical | deliverable spec | artefacts, levels | master compliance |
-Most value lies before generation: 56 of 78 ROOMS defects were catchable on the plan `[P1:15 §4.3]`.
+Most value lies before generation: 56 of 78 defects of the reference production were catchable on the plan `[P1:15 §4.3]`.
 
 ## Steps
 1. Scope from the manifest. 2. Facts from `requirement/`. 3. D checks with arithmetic shown. 4. M items as

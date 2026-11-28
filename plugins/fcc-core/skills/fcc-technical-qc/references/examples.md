@@ -30,7 +30,7 @@ rate, contrast or area; or replace the clip) is chosen by editorial.
 strobe → editor. After fixes: −23.0 LUFS, PSE PASS, tags BT.709 → **Verdict** PASS with `not_proven`: "the analyser
 assumes 200 cd/m² SDR peak white; broadcaster acceptance pending".
 
-## 3. Generated dialogue shot — small-apartment drama (evidence case from the ROOMS production, generic wording)
+## 3. Generated dialogue shot — small-apartment drama (evidence case from the reference production, generic wording)
 **Inputs.** Shot record: two people in view (mother standing, son seated, canon heights from the project), gaze: son
 looks at mother; used interval 0.6–3.1 s of a 5 s clip; calibration CAL-ID-03 (identity, 6 positive/4 negative controls)
 and CAL-SC-01 (scale, head-top gap tolerance) exist; no calibration for faces under the project's minimum face size.

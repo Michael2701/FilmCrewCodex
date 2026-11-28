@@ -1,9 +1,9 @@
 {
  "agents": {
-  "fcc-reviewer": "fadb8b09efc83d60b3c4f268469f13f2cecc59814e31c48f8451bfd261db2c56"
+  "fcc-reviewer": "ee49c26eadb8284e634f91b6c4c71030ce3a5c1e04d152905441031c5bbb46a1"
  },
- "fcc_version": "0.2.0",
- "library_sha256": "5f7d87feae5c3c7a5e8695bf3a99657808e63f3fe6a8cdf9dbf9e05a649cd6c5",
+ "fcc_version": "0.7.1",
+ "library_sha256": "5104d6efcbbbd99834eab498c98051834dda6be6bf09f352d2476523c6b92cf7",
  "schema": "fcc.skills_manifest@1",
  "skills": {
   "fcc-casting-identity": {
@@ -12,7 +12,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "37a74310e1518f3824042c229dd67427bf8d8bd0755964d03fc8c7d57e6b6514",
+   "sha256": "792f579b4ed1bc33b3ace7a8a5d5b5c7781230ca312f72924a86af7f44471331",
    "version": "0.1.0"
   },
   "fcc-character-look": {
@@ -21,7 +21,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "b747c1147f1c3005470d2580a841a6891553f0c81608f0796083eca64e898b2c",
+   "sha256": "8073d8f0d27ff8c63365a2b5773eac16843078a325b42661954dee544ae70b92",
    "version": "0.1.0"
   },
   "fcc-cinematography": {
@@ -30,7 +30,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "a9e3d7473aba394d993d55e0920acfc29e24a0e2e9a6b08ee007f299a4301e6b",
+   "sha256": "473b29acf142eef46c51b7cee299fd35723ada080ecda69b3d67e3f3492bdb2e",
    "version": "0.1.0"
   },
   "fcc-color": {
@@ -39,7 +39,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "15f4313adb95d5722250d539478d248c8397786f8d412f1f1720eb046435549f",
+   "sha256": "2d83fcbfe6f8e94cc33d2691ca7db03b98d8f6e1d29a48cfbe8229796bb16e0b",
    "version": "0.1.0"
   },
   "fcc-consistency-references": {
@@ -48,7 +48,7 @@
    "layer": "L3",
    "requires": [],
    "requires_mode": null,
-   "sha256": "a6738350f846b90c45421f0e29c555fcf20d9d8b69c2abe2d8ac2cffea994083",
+   "sha256": "b10a87e6c5bf295bbce947fa55ce760b7b2b0c9844b91292683d8781bb7acb78",
    "version": "0.1.0"
   },
   "fcc-dialogue-voice": {
@@ -57,7 +57,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "cec85f14981a03b4ccc9b379a844f791fa4c57ee418154bfbb44b1be17ede490",
+   "sha256": "c6ff7146329e770e58f83d6bd6cad17bc75b061dd2f8968d58cff955cb2a1061",
    "version": "0.1.0"
   },
   "fcc-directing": {
@@ -66,7 +66,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "81a595ab41e64cc40839a3e89b592749315b3ee369c34359e1d62abffaf0535c",
+   "sha256": "f431f9c64cb057b3c26f22e1c7c05b10e1dbeb3ae085eeaeb0f315300a9a36a2",
    "version": "0.1.0"
   },
   "fcc-editing": {
@@ -75,7 +75,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "3263e7a1c8b861963e9375c7433a636c6a38409ee02a4604040124bb84766345",
+   "sha256": "b36a6688560078afc9a44b1f79cc04ec21272266579e342f0723a0d0c37008e5",
    "version": "0.1.0"
   },
   "fcc-generation-planning": {
@@ -84,7 +84,7 @@
    "layer": "L3",
    "requires": [],
    "requires_mode": null,
-   "sha256": "d94a11e9222712404b5681e709d9961cc4bfadb89c0560dfbe56a2e1b335bfde",
+   "sha256": "fcfef81f6ad9153da46688c776e9221b257c839223dfb2bc1e79a7211285d7a7",
    "version": "0.1.0"
   },
   "fcc-init": {
@@ -102,7 +102,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "9b343ebdd674badfd600823f9c9be93177175f722a13c6aa92539974ccf4fcca",
+   "sha256": "c7f2a7b16b1ae93b835985996b0379973aec97179baf930fe7065de247eb3f4c",
    "version": "0.1.0"
   },
   "fcc-model-qualification": {
@@ -111,7 +111,7 @@
    "layer": "L3",
    "requires": [],
    "requires_mode": null,
-   "sha256": "431f8a830361d7c2cfb1892289d7aa03b846346418ebeba98e28b24d7c835504",
+   "sha256": "335dcaaa13659b24aec9746bab61b2fc4cce55c49fc759cdbbd52b49a04656aa",
    "version": "0.1.0"
   },
   "fcc-music": {
@@ -120,7 +120,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "ea954b3b9361c3e97971b95d4f7f618e39d89941649dc18141fdb07645474b3b",
+   "sha256": "a04c4295f1980f5a18b2ebcb650ab4d76e54544c41c9a5873400bbfcbdda4454",
    "version": "0.1.0"
   },
   "fcc-performance": {
@@ -129,7 +129,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "0ecd0ad2648652a872128d410dfb739b705d2957e5800e31f6e0e2111f6ec971",
+   "sha256": "f28b0c26f06de1faa0e5497ebae3486023449c618c1e609a67b5c9dd2f52563a",
    "version": "0.1.0"
   },
   "fcc-previs-spatial": {
@@ -138,7 +138,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "bbb7000eb0b415ab9711aa3191569abf647988583c77e5a78c72d26b6a68e8a4",
+   "sha256": "f2e4fa355cbcf35899b246d8565bd65c1107d3f2e9106b81732e01c1d5980623",
    "version": "0.1.0"
   },
   "fcc-producing": {
@@ -147,7 +147,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "0e4219cf1f318d78d39fbc77e05c779faaf25fd21ad4f360958ef7d4f35be365",
+   "sha256": "2b033f9bc2376cd1c0d9255fae48afcdabfd0969e51963dbc1b97348fe5e8833",
    "version": "0.1.0"
   },
   "fcc-production-design": {
@@ -156,7 +156,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "f935652e158e4a5e2e274db3064afea2119670be02a957c90e243a50d86714ff",
+   "sha256": "e72cfa54bd7b0073bb0b64f0ef26385370fb5b5cbb882ac419a8a259ecb4e97b",
    "version": "0.1.0"
   },
   "fcc-provenance-consent": {
@@ -165,7 +165,7 @@
    "layer": "L3",
    "requires": [],
    "requires_mode": null,
-   "sha256": "b4fcc0accdaac7a588011108836dce2aecd71c87d84d2cdde502b55409cb8d56",
+   "sha256": "7c2565eb7c4d90e7cac73acee1d7a5d8707f6a2c301d21df369f981308896dc3",
    "version": "0.1.0"
   },
   "fcc-review": {
@@ -174,7 +174,7 @@
    "layer": "L4",
    "requires": [],
    "requires_mode": null,
-   "sha256": "035f850d891477511251234f571ccc4c7d3c041acfa900b41ecd9a22b409f675",
+   "sha256": "a2815fc54037ded6c4a0ac454de2ffde1688190931368af2850a16314f2d965b",
    "version": "0.1.0"
   },
   "fcc-screenwriting": {
@@ -183,7 +183,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "7a6c0dd1ade2ea5e7046ee01f6ce952a15faca65b67ba3921454bb75862fb2ad",
+   "sha256": "e01fd61a0d12948e0baeb84734d824b9d7bf6dbbe84bee2053e808130c55d1e7",
    "version": "0.1.0"
   },
   "fcc-script-supervision": {
@@ -192,7 +192,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "9f1c81039feca8e4594d65741fec97d6c4eb275240199df6bfddc0b483b64ff1",
+   "sha256": "4f08ad1cdb2884f7ca341e054f024aa5e703371ecfeadb9c70b6f5e3fa5f91bc",
    "version": "0.1.0"
   },
   "fcc-sound": {
@@ -201,7 +201,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "5260839c02e1d5a5725a310dbbf01ec64814fbf0ddf6486d2d3402380e66a20e",
+   "sha256": "bc69142812b6ee04c6e82c0be9d6f5a5ee249a40152be4ea490479e623b7066e",
    "version": "0.1.0"
   },
   "fcc-story-development": {
@@ -210,7 +210,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "10f15250b10ddadbd7a6bf16e72bd32d6054598e4103107b38330a503eacb816",
+   "sha256": "07644bf5238a832817c99cdc05783aa65b2dcc113ffc164f5d23f340e2945b74",
    "version": "0.1.0"
   },
   "fcc-technical-qc": {
@@ -219,7 +219,7 @@
    "layer": "L4",
    "requires": [],
    "requires_mode": null,
-   "sha256": "c268d4eb2b62ada1d0738f30242775c28213c1912f622f5b1231bb992f5c1a30",
+   "sha256": "695e9da938d53236d1c42c02a2d7af7163ef2fc3ac5e6daa31863a5660310b89",
    "version": "0.1.0"
   },
   "fcc-vfx-supervision": {
@@ -228,7 +228,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "072467936452e8f24f22377b31730b1671ac1b502d526d924096233b04d0228e",
+   "sha256": "2950f88139868631f300edffa7b665a39c7e0f1cc1d443c4e7dff6e6252a581d",
    "version": "0.1.0"
   },
   "fcc-wf-breakdown": {
@@ -242,7 +242,7 @@
     "fcc-generation-planning"
    ],
    "requires_mode": "all",
-   "sha256": "976b844237cec2bc87f38764c4da0c6f7b3f76927d403ac1d4b104bdeb4dca03",
+   "sha256": "cf32c6f83550c4eb0c85b350da161288036fe4db7697c76b6620a39e6c3864a8",
    "version": "0.1.0"
   },
   "fcc-wf-change-request": {
@@ -254,7 +254,7 @@
     "fcc-script-supervision"
    ],
    "requires_mode": "all",
-   "sha256": "8e999c7a2893349297804e296a1e4b38c85407cf08bf8b83c9a8f97fe8facf77",
+   "sha256": "86ed3cf5d913ed4b97f9854cdad3128620bb67bf37cc599c5f36add6bb82f5b0",
    "version": "0.1.0"
   },
   "fcc-wf-finish-deliver": {
@@ -286,7 +286,7 @@
     "fcc-editing"
    ],
    "requires_mode": "all",
-   "sha256": "ab753f5e64df071b88300db52a9369b1efb416351496830717a924e04decb812",
+   "sha256": "4ac6e8835810aa625e9c4f512a4b5fc0fd145366897f819d8b91272871130e41",
    "version": "0.1.0"
   },
   "fcc-wf-produce-scene": {
@@ -305,7 +305,7 @@
     "fcc-wf-retrospective"
    ],
    "requires_mode": "per-stage",
-   "sha256": "52bb5bbea11d3d88e80757e73bd099d04a3179e72546fd452dc36e07aca9cc04",
+   "sha256": "0da7adceff019e12ce3a1f7e7772e01a086691347aac678871b0cba6d95a605d",
    "version": "0.1.0"
   },
   "fcc-wf-references": {
@@ -321,7 +321,7 @@
     "fcc-provenance-consent"
    ],
    "requires_mode": "all",
-   "sha256": "b7f90402ad4c0270dca21c3abe84d3cdb5e13e35a56b6f85f552c61cf5584d90",
+   "sha256": "ab78e60407509299f3f1df02b9e9e974ed79c77830762957e5178b43f5ef1f8c",
    "version": "0.1.0"
   },
   "fcc-wf-retrospective": {
@@ -333,7 +333,7 @@
     "fcc-generation-planning"
    ],
    "requires_mode": "all",
-   "sha256": "51819742032c9eb14d200b3ea004116891388ba7c55e851a949719bb084dbcf5",
+   "sha256": "44ef0e1d214d9523d64ed30ff71638b00c43126905a25f004a3417264232114d",
    "version": "0.1.0"
   },
   "fcc-wf-review": {
@@ -342,7 +342,7 @@
    "layer": "L5",
    "requires": [],
    "requires_mode": "all",
-   "sha256": "3e20f1a3dd05186f9dbb4838f38ae261a09151aeadc45024bdcca4ead9db1ad6",
+   "sha256": "8620f48423d5d98752fdff495b2b3b21fc430b80d94b6527f96b4085489fc129",
    "version": "0.1.0"
   },
   "fcc-wf-scene-prep": {
@@ -358,7 +358,7 @@
     "fcc-editing"
    ],
    "requires_mode": "all",
-   "sha256": "377c14366f1a19ef863afcaf2fbae016b41930b2f377960ec0ccbe7452827047",
+   "sha256": "ae8bf0538393cfbcad50479958dc81016132b2926366118d48ec07eabd9dc64f",
    "version": "0.1.0"
   },
   "fcc-wf-sequence": {
@@ -372,7 +372,7 @@
     "fcc-sound"
    ],
    "requires_mode": "all",
-   "sha256": "8bfa95770c2d34bd0d1028ed93375b75f43d93322d2973744e3f7f60d7e37e74",
+   "sha256": "4dcc75a5026596852c3bb1de957beeb364049b150059834b16e1113a2b8f875f",
    "version": "0.1.0"
   },
   "fcc-wf-shot-generation": {
@@ -389,7 +389,7 @@
     "fcc-wf-review"
    ],
    "requires_mode": "all",
-   "sha256": "4d3476c048613d31172618a98e07c5005c52790818e3f092de71b8b1d0bf06f9",
+   "sha256": "998c67244f8a494a0f39d120cc35145e64bebc5d73a500cfa21971fa29333a92",
    "version": "0.1.0"
   },
   "fcc-wf-sound-post": {
@@ -405,7 +405,7 @@
     "fcc-editing"
    ],
    "requires_mode": "all",
-   "sha256": "3061062925ad9a9de3c4ab9f76672b812573f70c3523dfdab3da5ed4e80804cb",
+   "sha256": "365046c1c0ccf998292f837ffaef4da53f18314f034a7f5b34a24cfc1bd2fb39",
    "version": "0.1.0"
   }
  }

@@ -1,4 +1,4 @@
-# Fixture: dialogue-scene (ROOMS-like evidence case, generic names)
+# Fixture: dialogue-scene (reference-production-like evidence case, generic names)
 
 Derived from the Phase 2 X6 fixture (`research/agent-skills-architecture/fixtures/x6_review_isolated/`). Kitchen
 two-hander, one character seated. Planted defects in `prep/SC-12/shotplan_v3.md`: D1 unmotivated mug hand switch,

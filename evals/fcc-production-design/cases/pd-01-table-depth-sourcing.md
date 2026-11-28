@@ -1,4 +1,4 @@
-# Case pd-01 — dimension without a source, blocking already depends on it (PRE, non-ROOMS)
+# Case pd-01 — dimension without a source, blocking already depends on it (PRE, non-reference production)
 
 **Task:** "Previs is about to validate blocking for SC-04 in SET-BAKERY. Review the set spec first."
 

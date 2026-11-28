@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+import pytest
 
 from conftest import NOW, VIDEO, decision, keygen
 from fcclib import sign
@@ -187,3 +188,74 @@ def test_owner_sign_reads_the_confirmation_from_a_real_terminal(proj, tmp_path):
     finally:
         os.close(master), os.close(slave)
     assert draft.is_file() and not list((proj.root / ".fcc/owner/revocations").glob("REV-*.json"))
+
+
+# ---- the owner signs inputs only after the independent review PASS (owner 2026-11-27)
+
+def _inputs_draft_args(frame, kind="inputs"):
+    return ("owner", "draft-approval", "--unit", "SC-12/S03", "--kind", kind, "--artifact", str(frame),
+            "--identities", "", "--statement", "inputs approved")
+
+
+@pytest.mark.parametrize("kind", ["inputs", "reference_frame"])
+def test_no_draft_of_an_owner_approval_for_unreviewed_inputs(proj, kind):
+    r = proj.fcc(*_inputs_draft_args(proj.frame(), kind))
+    assert r.returncode != 0 and "unreviewed inputs" in (r.stderr + r.stdout)
+    assert not list((proj.root / ".fcc/drafts").glob("APR-*.json"))
+
+
+def test_other_approval_kinds_need_no_review(proj):
+    r = proj.fcc(*_inputs_draft_args(proj.frame(), "prop_reference"))
+    assert r.returncode == 0, r.stderr
+    assert list((proj.root / ".fcc/drafts").glob("APR-*.json"))
+
+
+def test_the_draft_follows_a_review_pass_on_the_same_files(proj, monkeypatch):
+    from fcclib import owner
+    from fcclib.project import load
+    seen = []
+    monkeypatch.setattr(owner, "review_status", lambda p, unit, arts: seen.append((unit, arts)) or (True, "review PASS"))
+    out = owner.draft_approval(load(proj.root), "SC-12/S03", "inputs", [str(proj.frame())], "x", [], [], "owner", None)
+    assert out.is_file() and seen and seen[0][0] == "SC-12/S03" and seen[0][1][0]["path"] == "media/SC-12_S03.png"
+
+
+def test_signing_unreviewed_inputs_warns_and_needs_the_word_unreviewed(proj, tmp_path):
+    """A hand-written draft bypasses `draft-approval`: the signing terminal shows the missing review and the record id
+    alone does not sign it."""
+    import pty, select, time
+    from fcclib import owner
+    from fcclib.project import load
+    from fcclib.util import sha256_file
+    key = tmp_path / "enc_owner"
+    subprocess.run(["ssh-keygen", "-q", "-t", "ed25519", "-N", "test-passphrase", "-f", str(key)], check=True)
+    f = proj.frame()
+    rec = {"type": "approval", "schema": "fcc.approval@1", "id": "APR-HAND-1", "project_id": "testfilm",
+           "principal": "owner", "issued_at": "2026-11-27T10:00:00Z", "subject": {"unit": "SC-12/S03", "kind": "inputs"},
+           "artifacts": [{"path": "media/SC-12_S03.png", "sha256": sha256_file(f)}], "authorizes": [],
+           "identities": [], "statement": "x"}
+    draft = proj.root / ".fcc/drafts/APR-HAND-1.json"
+    draft.parent.mkdir(parents=True, exist_ok=True)
+    draft.write_text(json.dumps(rec))
+    master, slave = pty.openpty()
+    try:
+        os.write(master, b"APR-HAND-1\n")
+        with pytest.raises(PermissionError, match="aborted by the owner"):
+            owner.sign_draft(load(proj.root), draft, key, tty_path=os.ttyname(slave))
+        shown, deadline = "", time.monotonic() + 5
+        while "to sign it" not in shown and time.monotonic() < deadline:
+            if select.select([master], [], [], 0.2)[0]:
+                shown += os.read(master, 65536).decode(errors="replace")
+        assert "no independent review PASS" in shown and "UNREVIEWED APR-HAND-1" in shown
+    finally:
+        os.close(master), os.close(slave)
+    assert draft.is_file() and not list((proj.root / ".fcc/owner/approvals").glob("APR-HAND-1*"))
+
+
+def test_an_inputs_approval_without_identities_is_refused(proj, monkeypatch):
+    """M27: a start-frame approval drafted without identities made G-CONSENT refuse every later paid step."""
+    from fcclib import owner
+    from fcclib.project import load
+    monkeypatch.setattr(owner, "review_status", lambda p, unit, arts: (True, "review PASS"))
+    with pytest.raises(ValueError, match="must declare identities"):
+        owner.draft_approval(load(proj.root), "SC-12/S03", "reference_frame", [str(proj.frame())], "x", [], None,
+                             "owner", None)

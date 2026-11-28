@@ -4,7 +4,7 @@
 wording) · Example 2 — period courtroom drama, coverage and scene function · Example 3 — near-future serial, bible
 delta and a rank conflict
 
-## Example 1 — restrained domestic drama (ROOMS as evidence case)
+## Example 1 — restrained domestic drama (a production as evidence case)
 *Situation.* A series in a shared flat in the early 1980s; register (canon): "believable, underplayed acting; not
 comedy" `[P1:EXP EXP-09-01]`. The episode screenplay is locked. Three sources arrive after the animatic: the owner
 ("the ending is too quiet"), an independent review (F4: "the neighbour's offer of the stove lands without a reaction

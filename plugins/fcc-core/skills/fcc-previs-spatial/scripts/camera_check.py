@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Implements ROOMS requirements RQ-05 (computed camera language: FOV, framing, visibility, eye level for pose),
+"""Implements the reference production requirements RQ-05 (computed camera language: FOV, framing, visibility, eye level for pose),
 RQ-06 (cut-level side-of-line / screen-order checks, geometry layer) and RQ-33 (fix named on the defect's axis).
 camera_check: verify what a camera_spec actually frames against a blocking (mock of `camera.verify`).
 
@@ -254,6 +254,7 @@ def run(spec, scene: g.Scene, req, axes: g.Axes, a) -> int:
     # ---- gaze to lens, separation, perspective
     check_gaze_and_separation(R, spec, scene, axes, sid, framed_chars, w, h, t0b, L, moment_t, a)
     check_dof(R, spec, scene, axes, sid, t0b)
+    check_composition(R, spec, scene, axes, sid)
     check_movement(R, spec, scene, axes, sid, w, h, t0b, L, moment_t)
     return R.emit(NOT_PROVED)
 
@@ -580,9 +581,51 @@ def check_gaze_and_separation(R, spec, scene, axes, sid, framed, w, h, t0b, L, m
                           fix="shift a mark or the camera laterally; check both still read")
 
 
+# owner 2026-11-28: "the composition must not be symmetric; that comes from the angle of the camera: in a room or a
+# corridor the camera stands off the middle and looks forward at a small angle to the walls"
+SQUARE_ON_DEG, CENTRE_BAND, CENTRE_MIN_DEG = 5.0, 0.15, 12.0
+
+
+def check_composition(R, spec, scene, axes, sid):
+    rooms = (scene.b.get("environment") or {}).get("rooms") or []
+    if not rooms:
+        R.note(f"{sid} composition: no room outline in the blocking (environment.rooms); symmetry not checked")
+        return
+    # rooms are rectangles on the ground plane, in the blocking's ground coordinates (Axes.ground order); the look
+    # direction is the yaw through the declared axes, so any up axis and yaw convention measures the same picture
+    x, y = axes.ground(tuple(float(v) for v in spec["position_m"]))
+    inside = [r for r in rooms if r["rect_m"][0] <= x <= r["rect_m"][2] and r["rect_m"][1] <= y <= r["rect_m"][3]]
+    room = min(inside, key=lambda r: (r["rect_m"][2] - r["rect_m"][0]) * (r["rect_m"][3] - r["rect_m"][1]), default=None)
+    yaw = float((spec.get("orientation_deg") or {}).get("yaw", 0.0))
+    h = axes.heading(yaw)
+    dx, dy = (h[i] for i in axes.ground_idx)
+    a = math.degrees(math.atan2(dy, dx)) % 90.0
+    wall = min(a, 90.0 - a)                       # 0 = square-on to the walls (parallel or perpendicular)
+    off = None
+    if room:
+        x0, y0, x1, y1 = room["rect_m"]
+        if x1 > x0 and y1 > y0:
+            off = abs(y - (y0 + y1) / 2) / ((y1 - y0) / 2) if abs(dx) >= abs(dy) else abs(x - (x0 + x1) / 2) / ((x1 - x0) / 2)
+    R.note(f"{sid} composition: {wall:.1f} deg to the walls" + (f", {off:.2f} of the half-width off the centre line of "
+                                                                f"{room['id']}" if room else ", outside every room outline"))
+    why = None
+    if wall < SQUARE_ON_DEG:
+        why = f"square-on to the walls ({wall:.1f} deg)"
+    elif off is not None and off < CENTRE_BAND and wall < CENTRE_MIN_DEG:
+        why = f"on the centre line of {room['id']} ({off:.2f}) looking nearly along it ({wall:.1f} deg)"
+    if why and not (spec.get("composition") or {}).get("symmetric"):
+        R.add("F1", f"{sid} composition", f"symmetric picture: {why}", "owner 2026-11-28 (asymmetric composition; CK-14)",
+              origin="camera-placement", fix="turn the camera a few degrees off the walls and move it off the centre "
+              "line, or record the decision in composition.symmetric")
+
+
 def check_dof(R, spec, scene, axes, sid, t0b):
     fo = spec.get("focus")
     if not fo or not fo.get("sharp_subjects"):
+        # owner 2026-11-28: a frame without a stated focus band leaves the generation spec and the prompt guessing
+        # what is sharp; a close shot described with a sharp set behind it made the generator pull the camera back
+        R.unknown(f"{sid} focus", "focus band (sharp_subjects, distance_m, f_number, coc_mm)",
+                  "CK-14.D5 (F8): state what is sharp before any frame is generated")
         return
     need = [k for k in ("distance_m", "f_number", "coc_mm") if k not in fo]
     if need:
@@ -594,6 +637,15 @@ def check_dof(R, spec, scene, axes, sid, t0b):
     Df = D * (Hh - f) / (Hh - D) if D < Hh else math.inf
     R.note(f"F8 hyperfocal {g.fmt(Hh)} m; focus {D} m: near {g.fmt(Dn)} m, far "
            f"{'inf' if Df == math.inf else g.fmt(Df)} m")
+    bg = fo.get("background_m")         # the set behind the subject: what the prompt may describe sharply
+    if isinstance(bg, (int, float)) and bg > f:
+        blur = f * f * abs(bg - D) / (N * bg * (D - f)) / c
+        look = "sharp" if blur <= 1 else "slight" if blur <= 3 else "soft"
+        R.note(f"F8 background at {g.fmt(bg)} m: blur {blur:.1f}·c ({look}); describe it only as {look}")
+        if look != "sharp" and fo.get("background_described_sharp"):
+            R.add("F1", f"{sid} focus/background", f"background at {g.fmt(bg)} m is {look} at f/{N} but the shot "
+                  "describes it sharp", "CK-14.D5 (F8)", origin="camera-placement",
+                  fix="describe the subject and what they touch; the set behind is soft shapes")
     cam_pos = tuple(spec["position_m"])
     for s in fo["sharp_subjects"]:
         P = scene.point_of(s, t0b)

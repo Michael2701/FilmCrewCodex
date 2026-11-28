@@ -32,7 +32,7 @@
 | Choreographer duties (02A C3.6) | no primary inspected | PK |
 
 ## Production evidence
-- ROOMS case study `research/15_ROOMS_CASE_STUDY.md`: §2 (82 behaviour rejections of 184 decisions), §4.1, RM-P1–P5,
+- the production case study (kept with that production): §2 (82 behaviour rejections of 184 decisions), §4.1, RM-P1–P5,
   RM-E3, RM-C3, RM-O1, RM-O2, RM-O3, RM-O4, RM-S1, RM-CS2, RM-G2, RM-M3; requirements RQ-09, RQ-10, RQ-13, RQ-21, RQ-28.
 - Experience matrix `research/_work/experience_evidence_matrix.md`: EXP-09-01, 09-02, 09-03, 10-01, 10-02, 06-04,
   06-08, 05-04; OS-02; X-02.

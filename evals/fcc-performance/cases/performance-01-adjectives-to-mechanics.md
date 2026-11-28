@@ -1,4 +1,4 @@
-# Case performance-01 — adjective direction to an observable spec (PRE, non-ROOMS; BM-18)
+# Case performance-01 — adjective direction to an observable spec (PRE, non-reference production; BM-18)
 
 **Task:** "Turn these performance notes into a performance spec for SC-21."
 

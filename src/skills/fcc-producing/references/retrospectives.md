@@ -14,7 +14,7 @@ both and flag. Report review rounds and human hours beside credits.
 ## 3. Classifying waste
 Every rejected or unused paid attempt gets a waste class (fcc-production-economics) and a defect origin
 (fcc-correction-loop). For each class ask: what was the earliest point it was catchable, and which check would have
-caught it? ROOMS counted 56 of 78 catalogued defects as catchable before generation `[P1:15 §4.3]` (single project; the
+caught it? The reference production counted 56 of 78 catalogued defects as catchable before generation `[P1:15 §4.3]` (single project; the
 ratio may be inflated by documentation density) — so the default question is "which pre-generation review missed
 this?", not "which seed was unlucky?". Unknown origin stays `unknown`; do not guess.
 

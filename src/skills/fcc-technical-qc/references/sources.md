@@ -37,7 +37,7 @@ Attempted, not accessible: ATSC A/85:2026-07 PDF (HTTP 403), A/85:2013 PDF (404)
 | Real-vs-generated detectors generalise poorly; not provenance | S-AN-29 | VP |
 | Generative artefact classes and repair ladder | `research/06` §1.15, §1.19, §1.20 | AI / HY |
 
-## Production evidence (ROOMS, single project)
+## Production evidence (single production)
 `[P1:15 RM-G1, RM-G5, RM-G6, RM-H1, RM-E3, RM-E4, RM-PD3, RM-M2, RM-M4, RM-PR1, RM-PR5, RM-S1, RM-S2, RM-ED5]`;
 requirements `[P1:15 RQ-03, RQ-11, RQ-13, RQ-14, RQ-15, RQ-18, RQ-21, RQ-25, RQ-26, RQ-27, RQ-30]`;
 experience matrix `[P1:EXP OS-07, OS-13, OS-14, OS-15, OS-16, X-02, EXP-13-09]`; benchmarks BM-24, BM-25, BM-31

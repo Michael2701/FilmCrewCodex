@@ -12,7 +12,7 @@ place to make them: if the beat, mark, gaze target or end state is missing upstr
 question goes to the owning skill `[P1:15 RM-D4, RQ-02]`.
 
 ## 2. From beat to unit
-1. Copy `intent` from the directing brief: beat id, purpose, what the audience must understand, coverage role.
+1. Copy `intent` from the shot record (fcc-directing): beat id, purpose, what the audience must understand, coverage role.
 2. Decide the unit boundary: one unit carries one main action (`primary: true`) `[HY: H-ONE-PRIMARY, P1:EXP EXP-08-01]`.
    A beat with two main actions, or an interaction the generator must render between two bodies, becomes two units
    cut together (split) — planned as coverage from the start `[P1:15 RM-ED3]`.
@@ -22,7 +22,7 @@ question goes to the owning skill `[P1:15 RM-D4, RQ-02]`.
 ## 3. Start and end state
 - `start_state` is the ledger's `state_in` for that shot: who is **present** (in the space), who is **in_frame** (must
   be seen), where tracked items are, who holds what in which hand, and a one-line description of the *first moment*.
-  A start frame that already shows the event done was 10 of 32 frames in ROOMS `[P1:15 RM-CS2]`.
+  A start frame that already shows the event done was 10 of 32 frames in the reference production `[P1:15 RM-CS2]`.
 - `end_state` is the ledger's `state_out`; use it as an end key (`video.between-keys`) when the end matters for the
   next cut, for a handoff, or when moving people occlude detailed set pieces the generator tends to redraw
   `[P1:EXP OS-15]`.
@@ -34,7 +34,7 @@ Each beat: `id, t_start, t_end, who, action, gaze_target, mechanics`, optional `
   handles) must contain the primary beat.
 - Sequence actions for one performer; overlapping actions for one person are high-risk (avoid prescribing simultaneous
   complex movements without testing `[P1:EXP EXP-09-02]`).
-- A reaction names its trigger and starts after it; ROOMS movements before a line delayed it 1.0–2.5 s and reactions
+- A reaction names its trigger and starts after it; the reference production movements before a line delayed it 1.0–2.5 s and reactions
   after a line landed after the cut when a 5 s clip prompt was used for 1.5–3.5 s plans `[P1:15 RM-P3]`.
 - Generated timing differs from planned timing; the edit measures onsets, so leave handles `[P1:15 RM-ED4]`.
 
@@ -49,6 +49,11 @@ and hand: a hand turning a knob in the air passed review once `[P1:15 RM-O1]`.
 "off screen". Screen-relative wording drove lens gaze `[P1:15 RM-E3]` (CK-18.D3). The target must be present (presence,
 not visibility). `lens` is allowed only for a declared direct address. If the camera spec puts the target near the lens
 axis, that is a camera defect to route back before spend (CK-18.D2, `[P1:15 RM-C3]`).
+In the derived wording the pattern that worked is **a gaze verb plus a world target**: "looks down at the toy lorry on
+the floor", "looks at the boy in the doorway". A picture edge may appear only as the *place* of a named target that is
+outside the picture ("at the boy, who stands beyond the right edge of the picture"), never as the direction itself:
+bare "looks left", "looks to the right of frame" or "screen-left" is refused. A side named alone was once even the
+wrong side and was written into a correction record `[RETRO-2 E§1.7–1.8, D§2 C15]`.
 
 ## 7. Character behaviour
 Per person in frame: objective, register (tone: restrained, dry, playful — a per-project parameter `[P1:15 §8]`) and

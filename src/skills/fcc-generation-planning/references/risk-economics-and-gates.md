@@ -11,7 +11,7 @@
 | high | two people interacting, object handoff, off-screen gaze with two faces in frame, 3+ people, partial secondary figures, close-to-camera subject, physical event | anticipated failures + fallback route before spend; consider split/re-cover now |
 | very-high | novel physics, crowds with action, long continuous action, fire/liquid/glass interaction | plan as VFX/plate/composite or re-design; vertical-slice it |
 Risk drives attempts planned, contingency and review depth; it never justifies skipping pre-generation review — those
-are the cheapest defects to fix `[AI; 06 §1.21]`. Of 78 ROOMS defects, 56 were catchable before generation `[P1:15 §4.3]`.
+are the cheapest defects to fix `[AI; 06 §1.21]`. Of 78 defects of the reference production, 56 were catchable before generation `[P1:15 §4.3]`.
 
 ## 2. Estimates and budgets
 `estimate = per_attempt × attempts_planned`, in the budget unit agreed with the owner (credits or money; the unit policy
@@ -23,7 +23,7 @@ before the first call (budget increases are reserved).
 The delegation's `retry_limit` is the maximum paid attempts per unit and operation (gate G-RETRY); the spec's
 `retry_policy.limit` (retries after the first) never exceeds it. A retry needs a failure class a new attempt can fix
 (stochastic artefact, minor motion glitch; a behaviour miss only with one changed variable; identity drift only after
-the references were verified). Planning defects route upstream (fcc-correction-loop). ROOMS: retries without diagnosis
+the references were verified). Planning defects route upstream (fcc-correction-loop). The reference production: retries without diagnosis
 (4 retries on one burner shot) ended in a re-design anyway; the project then required failure code + observation +
 declared changes and capped retries `[P1:15 RM-M3]`. The cap value is a project parameter `[P1:15 §8]`.
 

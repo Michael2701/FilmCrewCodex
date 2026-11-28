@@ -47,9 +47,11 @@ mode), any identity or wardrobe canon change, consent questions.
 4. Run `check_reference_pack.py` (fcc-consistency-references) and the generation spec checker for the shots.
 5. Independent review of the frame set (`/fcc-wf-review`, kind reference_frame).
 6. Correct and repeat until PASS (correction loop; record attempts and spend).
-7. Lock: delegated mode → `python3 -I .fcc/runtime/fcc.py lock <unit> <files…> --identities <ids or empty>`; owner
+7. Lock **only after the PASS of step 6 on these exact files** (owner mode: never ask the owner to sign inputs the
+   independent review has not passed; a failed review after the signature costs the owner a second signature). Lock: delegated mode → `python3 -I .fcc/runtime/fcc.py lock <unit> <files…> --identities <ids or empty>`; owner
    mode → `python3 -I .fcc/runtime/fcc.py owner draft-approval --unit <unit> --kind reference_frame --artifact <f> …
-   --identities <…> --statement "<what is approved>"`, prepare the owner review sheet (fcc-producing template
+   --identities <…> --statement "<what is approved>"` (several units reviewed together, e.g. all start frames of a
+   segment: one draft for one signature, `--unit-artifact <unit> <f>` repeated instead of `--unit`/`--artifact`), prepare the owner review sheet (fcc-producing template
    `owner-review-sheet.md`: pictures, what changed, the decision asked) and add the unit to `pending_approvals`; the owner signs in a
    terminal. Continue with other units meanwhile.
 8. `python3 -I .fcc/runtime/fcc.py check generation.video.submit <unit> --estimate <n>` (dry, no reservation) to confirm
@@ -69,6 +71,6 @@ Every unit in scope is locked (or signed-approved) with current hashes, reviewed
 gate check passes; state lists any units waiting for the owner.
 
 ## Carry-forward
-Lock before spend; never generate from frames that may still change (ROOMS: ≈ 26 % of credits went to clips from frames
+Review before the owner signs, lock before spend; never generate from frames that may still change (the reference production: ≈ 26 % of credits went to clips from frames
 replaced the same day). Review whole frames. Declare identities (`[]` if none). Owner approval is a signed record, never
 words in the chat.

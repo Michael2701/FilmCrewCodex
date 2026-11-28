@@ -447,7 +447,7 @@
         "fcc-wf-sound-post"
       ],
       "file": "fcc-correction-loop.md",
-      "sha256": "6a1db3e728af41142f2e639eaccfed0ec83cbf157b5034adfe745c4c50afb302",
+      "sha256": "64d200e94d8d966d7185da1062d979a17ed1dba6a89ef88f3e2aca0a1d6aecce",
       "title": "Autonomous correction loop",
       "units": [
         "loop",
@@ -522,7 +522,7 @@
         "fcc-wf-shot-generation"
       ],
       "file": "fcc-production-economics.md",
-      "sha256": "8f82d014ae57dce0f60c7f9cb905cc3bdd4205b60651d599a26cd9c46387ca35",
+      "sha256": "6e781c9a71b28a2bd625139b900f4932396cac4134b1bb242010973672e96259",
       "title": "Production economics for generated media",
       "units": [
         "metrics",

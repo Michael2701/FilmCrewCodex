@@ -23,7 +23,7 @@ Search attempted, not used: a production-guild "forecasting and cost reporting" 
 | Competency mapping (scheduling → generation-queue planning) | `research/03` §4.10 | AR |
 | Lock-before-spend and change-impact benchmarks BM-21, BM-28; acceptance audit BM-26; rule conflicts BM-27 | `research/13` §3 | AR |
 
-## Production evidence (ROOMS, single project)
+## Production evidence (single production)
 | Claim | Evidence |
 |---|---|
 | ≈ 26 % superseded upstream, ≈ 45 % incl. rejected before lock; 2.52 attempts; 0.425 first-attempt; 17.3 credits per accepted second; 3.9 : 1 | `[P1:15 §1, §2]` |

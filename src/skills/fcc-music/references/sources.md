@@ -27,7 +27,7 @@ love (Masterclass, Soundstripe, No Film School) — they agree with S-P3-mus-01/
 | Composer, music editor, supervisor methods and errors (temp love, uncleared temp, missing master/sync side) | 02B R-C4-01…04 synthesis; S-PR2-25 (snippet) | PK |
 | Scoring textbooks (Davis; Karlin & Wright) | S-PR2-69, S-PR2-70 | IDENTIFIED, **not read** |
 
-## Production evidence (ROOMS, generic wording)
+## Production evidence (the reference production, generic wording)
 | Requirement | Evidence |
 |---|---|
 | Levels against a measured reference, not ear rounds | `[P1:15 RM-S3]` |

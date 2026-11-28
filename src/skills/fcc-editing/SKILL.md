@@ -33,7 +33,8 @@ sound design and mix (fcc-sound), grade (fcc-color), technical QC (fcc-technical
 
 ## Output contract
 - `assets/templates/coverage_plan.yaml` (schema `coverage_plan`): per beat lines (duration + evidence), set-ups
-  (purpose master/single/reaction/insert/cutaway/pov/two-shot/over, size, subject by world id, covers_lines, reacts_to,
+  (`purpose` = the coverage role master/single/reaction/insert/cutaway/pov/two-shot/over; the shot's dramatic
+  purpose is the shot record's, owned by fcc-directing), size, subject by world id, covers_lines, reacts_to,
   handles_s per end, planned_duration_s, source_length_s, risk, alternate, status), reaction_needed, cut_motivation.
   Units: seconds.
 - `assets/templates/edl.yaml` (schema `edl`): events with asset_id, sha256, in_s, out_s, track, transition, speed,
@@ -62,9 +63,10 @@ sound design and mix (fcc-sound), grade (fcc-color), technical QC (fcc-technical
 - Retrying a two-face off-screen gaze failed 8 of 8; singles worked first time — plan the alternate `[P1:15 RM-E4]`.
 - Long-lens singles chosen for face size lost the room for 4.5 s; check geography in the sequence `[P1:15 RM-C7]`.
 - A one-line sync fix moved another line on a weak correlation; unasked changes destroy trust `[P1:15 RM-ED5]`.
-- Variety is not a motivation; an overhead angle "to differ" was rejected `[P1:15 RM-C6]`.
+- Variety is not a motivation; an overhead angle "to differ" was rejected `[P1:15 RM-C6]`. Repetition needs a reason
+  too: a repeated set-up in the plan names its purpose (return, echo, anchor) or changes (fcc-directing §1a) `[RETRO-2 R8]`.
 - The 30° and size heuristics flag, never reject; deliberate exceptions are legitimate (CK-20.D1) `[P1:15 §8]`.
-- Speeding up speech changes the performance; ROOMS made "never time-stretch speech" binding policy `[P1:15 §8]`.
+- Speeding up speech changes the performance; the reference production made "never time-stretch speech" binding policy `[P1:15 §8]`.
 - Sound cues timed to one take went silently wrong after a re-pick; list what each change invalidates `[P1:15 RM-S4]`.
 - Generators default to fixed clip lengths; do not let the default decide the rhythm (CK-29.D3).
 - A metric or validator PASS is not a cut that works; E-class questions need the cut (fcc-findings).
