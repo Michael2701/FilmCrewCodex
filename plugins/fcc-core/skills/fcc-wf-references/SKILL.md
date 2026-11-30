@@ -57,6 +57,10 @@ mode), any identity or wardrobe canon change, consent questions.
 8. `python3 -I .fcc/runtime/fcc.py check generation.video.submit <unit> --estimate <n>` (dry, no reservation) to confirm
    the gates would pass.
 
+## Images and context (token economy, E36)
+Frames and reference sheets reach the main session only as text verdicts; build sheets by code, downscale them (long
+side about 1024 px) before anyone looks, and let a subagent do the looking. One review packet per stage for all units.
+
 ## Checks and gates
 G-REF-FRAME (hash-bound lock/approval), G-CONSENT (identities declared, consent records), G-REVIEW when required.
 Any edit to a locked file invalidates the lock automatically.

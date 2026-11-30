@@ -1,4 +1,4 @@
-# fcc-core 0.7.1 — FilmCrewCodex
+# fcc-core 0.8.0 — FilmCrewCodex
 
 Professional filmmaking competence for Claude Code: 24 discipline skills (directing, cinematography, performance, script supervision, previs, production design, editing, sound, colour, VFX, producing, generation planning, review, technical QC and more), 13 explicit production workflows (`/fcc-init`, `/fcc-wf-scene-prep`, `/fcc-wf-produce-scene`, …), the independent `fcc-reviewer` agent, and a stdlib-only runtime that gates paid generation on signed owner authority, locked inputs, budget, retries and consent.
 

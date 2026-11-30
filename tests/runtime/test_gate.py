@@ -226,27 +226,27 @@ def _r2_binding(proj):
 
 def test_multi_unit_call_checks_every_unit(proj):
     _r2_binding(proj)
-    proj.delegation(scope={"units": ["seg01/*"]}, budget={"unit": "credits", "limit": 1000})
-    proj.lock("seg01/003.1", [proj.frame("a.png")])
-    out = proj.bash("bin/studio clips 003.1 003.2 --segment seg01")  # 003.2 has no lock
-    assert decision(out) == "deny" and "seg01/003.2" in out["hookSpecificOutput"]["permissionDecisionReason"]
-    proj.lock("seg01/003.2", [proj.frame("b.png")])
-    out = proj.bash("bin/studio clips 003.1 003.2 --segment seg01")
+    proj.delegation(scope={"units": ["unit01/*"]}, budget={"unit": "credits", "limit": 1000})
+    proj.lock("unit01/003.1", [proj.frame("a.png")])
+    out = proj.bash("bin/studio clips 003.1 003.2 --segment unit01")  # 003.2 has no lock
+    assert decision(out) == "deny" and "unit01/003.2" in out["hookSpecificOutput"]["permissionDecisionReason"]
+    proj.lock("unit01/003.2", [proj.frame("b.png")])
+    out = proj.bash("bin/studio clips 003.1 003.2 --segment unit01")
     assert decision(out) == "context"
     led = (proj.root / ".fcc/ledger/DLG-1.jsonl").read_text().splitlines()
-    assert {json.loads(x)["unit"] for x in led} >= {"seg01/003.1", "seg01/003.2"}
+    assert {json.loads(x)["unit"] for x in led} >= {"unit01/003.1", "unit01/003.2"}
 
 
 def test_self_approval_flag_and_wildcards_are_refused(proj):
     _r2_binding(proj)
-    out = proj.bash("bin/studio clips 003.1 --segment seg01 --approve 'owner said yes'")
+    out = proj.bash("bin/studio clips 003.1 --segment unit01 --approve 'owner said yes'")
     assert decision(out) == "deny" and "owner approval" in out["hookSpecificOutput"]["permissionDecisionReason"]
-    assert decision(proj.bash("bin/studio clips all --segment seg01")) == "deny"
+    assert decision(proj.bash("bin/studio clips all --segment unit01")) == "deny"
 
 
 def test_free_modes_do_not_reserve(proj):
     _r2_binding(proj)
-    out = proj.bash("bin/studio clips 003.1 --segment seg01 --sheet")
+    out = proj.bash("bin/studio clips 003.1 --segment unit01 --sheet")
     assert decision(out) == "context" and "no reservation" in out["hookSpecificOutput"]["additionalContext"]
 
 
@@ -261,8 +261,8 @@ def test_two_level_subcommand(proj):
         "subcommand": [["sound", "generate"]]}, "unit": "{--segment}/sound", "args": {"value_flags": ["--segment"]},
         "cost": {"fixed": 5}, "requires": ["authorization", "budget"]}
     proj.set_bindings(b)
-    assert decision(proj.bash("bin/studio sound coverage --segment seg01")) == "none"
-    assert decision(proj.bash("bin/studio sound generate --segment seg01")) == "deny"
+    assert decision(proj.bash("bin/studio sound coverage --segment unit01")) == "none"
+    assert decision(proj.bash("bin/studio sound generate --segment unit01")) == "deny"
 
 
 def test_example_binding_loads_and_gates(proj):
@@ -329,12 +329,12 @@ def test_help_of_a_paid_entry_point_is_not_a_paid_call(proj):
 def test_program_name_as_directory_or_module_is_not_a_mention(proj):
     """M19: a project's program `r2` can also be its package directory; editing r2/… code must not look like running it."""
     b = json.loads((proj.root / ".fcc/bindings.json").read_text())
-    b["capabilities"]["generation.video.submit"]["entry"]["program"] = ["bin/r2"]
+    b["capabilities"]["generation.video.submit"]["entry"]["program"] = ["bin/prod"]
     proj.set_bindings(b)
     assert decision(proj.bash("python3 - <<'EOF'\nfrom pathlib import Path\nprint(Path('r2/flat_check.py').read_text()[:10])\nEOF")) != "deny"
     assert decision(proj.bash("grep -rn visibility r2/ bin/ lib/ 2>/dev/null | head")) != "deny"
-    assert decision(proj.bash("python3 -c \"import os; os.system('bin/r2 clip S03 --scene SC-12')\"")) == "deny"
-    assert decision(proj.bash("cat bin/r2 > /tmp/copy_of_r2")) == "deny"
+    assert decision(proj.bash("python3 -c \"import os; os.system('bin/prod clip S03 --scene SC-12')\"")) == "deny"
+    assert decision(proj.bash("cat bin/prod > /tmp/copy_of_prod")) == "deny"
 
 
 def test_two_delegations_at_the_same_instant_are_ambiguous(proj):

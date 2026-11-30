@@ -44,7 +44,7 @@ Audit reports: `docs/implementation/audit/`; resolution status: `docs/implementa
 
 | # | Sev | Limitation |
 |---|---|---|
-| L-30 | L | (Phase 3) OM-1…OM-7, R-1, R-2 — implemented or decided in Phase 4 (INTEGRATION §6); OpenMontage changes are on branch `fcc-integration` and the production changes are a patch series, both awaiting the owner's merge |
+| L-30 | L | (Phase 3) OM-1…OM-7, R-1, R-2 — implemented or decided in Phase 4 (INTEGRATION §6); OpenMontage changes are on the production-control branch and the production changes are a patch series, both awaiting the owner's merge |
 | L-31 | L | The reference production binding costs calibrated from the first segment's ledger (Phase 4); paid entries exercised only with the fake Kling CLI |
 
 ## Phase 4 (OpenMontage integration)

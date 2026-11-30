@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.8.0 — 2026-11-29
+Token economy of long production runs (E36): cost ≈ model calls × context re-read per call.
+- New `runtime/fcclib/economy.py`, project settings `token_economy` (all optional):
+  - the main session's Read of a full-size image (long side > `image_max_side`, default 1280) is denied with the way
+    out; subagents (hook input carries `agent_id`; the main thread has none, so `agent_type` is not used) are never
+    affected; `main_image_read: "allow"` switches it off;
+  - the SessionStart digest carries the project map as a summary (`map_summary_chars`, default 1500) plus the path of
+    the full map; `0` restores the whole map;
+  - an allowed gate call adds one trimmed line per note (at most 240 characters, six notes) (denials keep their full text).
+- Procedures (`fcc-wf-produce-scene`, `fcc-wf-review`, `fcc-wf-shot-generation`, `fcc-wf-references`): who does what
+  by model, stage chain with short handoffs, images only through subagents and downscaled, instruments instead of
+  ad-hoc scripts, waiting without polling, one review packet per stage.
+- Tests: `tests/runtime/test_economy.py`.
+
 ## 0.7.1 — 2026-11-28
 Fixes from the blind review of the 0.7.0 batch (ADR-0040).
 - Review capture: the verdict is the first token after `VERDICT:` / `UNIT-VERDICT: <unit>` (markup stripped).

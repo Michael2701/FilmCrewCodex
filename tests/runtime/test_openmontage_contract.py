@@ -49,7 +49,7 @@ BINDINGS = {
 def om_decide(proj, frame: Path, unit: str, attempt: int, tmp_path: Path) -> dict:
     env = {"PATH": os.environ["PATH"], "HOME": os.environ.get("HOME", ""),
            "OPENMONTAGE_CONTROL_INSECURE_TEST": "1", "OPENMONTAGE_CONTROL_TEST_ANCHOR": str(proj.anchor),
-           "ROOMS_ANALYTICS_OPS": str(tmp_path / "ops.jsonl"), "ROOMS_ANALYTICS_DB": str(tmp_path / "a.db")}
+           "PROD_ANALYTICS_OPS": str(tmp_path / "ops.jsonl"), "PROD_ANALYTICS_DB": str(tmp_path / "a.db")}
     r = subprocess.run([str(PY), "-c", PROBE, str(OM), str(frame), unit, str(attempt)], cwd=str(proj.root),
                        capture_output=True, text=True, env=env, timeout=120)
     assert r.returncode == 0, r.stderr

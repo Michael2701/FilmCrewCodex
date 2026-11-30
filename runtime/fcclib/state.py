@@ -200,6 +200,13 @@ def project_map(project: Project, max_chars: int = MAP_MAX_CHARS) -> str:
     text = f.read_text(encoding="utf-8", errors="replace")
     head = (f"PROJECT MAP ({rel}, generated {age_h:.1f} h ago"
             + ("; OLDER THAN A DAY - regenerate it before relying on it" if age_h > 24 else "") + "):\n")
+    from .economy import settings
+    summary = int(settings(project)["map_summary_chars"])
+    if 0 < summary < min(len(text), max_chars):          # E36: a pointer plus a summary; the session reads the rest on need
+        cut = text[:summary]
+        cut = cut[:cut.rfind("\n")] if "\n" in cut else cut
+        return (head + cut + f"\n[map summary: {len(cut)} of {len(text)} characters; read {project.root / rel} "
+                "in full only for the part you need]")
     return head + text[:max_chars] + ("\n[map truncated]" if len(text) > max_chars else "")
 
 

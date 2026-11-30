@@ -101,6 +101,13 @@ Read `reviews/` (independent reviews), `changes/` (change requests), `state/gate
 the retrospectives. Final acceptance of shots and cuts is yours: sign an approval of the accepted asset if you want
 the acceptance recorded machine-checkably.
 
+## 8a. Token economy (E36)
+A session costs about *model calls × context per call*. Keep both small: run a scene as a chain of short stage runs
+(each starts from the state files and ends with a handoff of at most 40 lines); the main session never reads a
+full-size image (denied by the gate; subagents look at downscaled copies and answer in text); the SessionStart digest
+carries the project map as a summary plus the path; allowed gate calls add one line. Settings: `token_economy` in
+`.fcc/project.json` (`main_image_read`, `image_max_side`, `map_summary_chars`, `downscale_hint`).
+
 ## 9. What FilmCrewCodex does not guarantee
 
 Skill selection, quality of professional judgement and adherence to text rules are probabilistic. The hook layer

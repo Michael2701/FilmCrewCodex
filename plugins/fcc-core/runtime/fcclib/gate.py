@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from . import ledger, records, sign
+from . import economy, ledger, records, sign
 from .project import ConfigError, Project, find_root, load
 from .shellparse import INTERPRETERS, SHELLS, WRITE_COMMANDS, analyze, is_dynamic
 from .util import canonical_json, glob_match, iso, now_utc, parse_time, sha256_bytes, sha256_file
@@ -892,6 +892,11 @@ def handle_pretooluse(payload: dict[str, Any], anchor: Path, anchor_policy: str,
                          "author rationale reaches the reviewer. Wait for the review record in reviews/.")
         return None
 
+    if tool == "Read":
+        denial = economy.main_image_read_denial(project, tool, tin, payload, cwd)
+        if denial:
+            return _deny(denial)
+
     if tool in ("Write", "Edit", "NotebookEdit", "MultiEdit"):
         fp = tin.get("file_path") or tin.get("notebook_path") or ""
         rel = project.rel(fp, cwd)
@@ -960,5 +965,5 @@ def _run_calls(project: Project, payload: dict[str, Any], calls: list[Call], anc
             return _deny(d.reason_text())
         notes.append(d.reason_text())
     if notes:
-        return _context(" | ".join(notes))
+        return _context(" | ".join(economy.one_line(n, 240) for n in notes[:6]))   # E36: an allowed call adds one short line
     return None

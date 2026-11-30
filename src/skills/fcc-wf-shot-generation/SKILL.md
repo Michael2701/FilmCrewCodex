@@ -59,6 +59,12 @@ the creative brief. Owner: final acceptance of shots when not delegated, budget 
 7. Stop and escalate on a stop condition (budget, retry limit, no improvement after two different corrections,
    reserved decision, missing capability) with the escalation packet; continue with other units.
 
+## Batches and waiting (token economy, E36)
+Submit a stage's units as one batch through the project's batch command (uploads, quotes and submissions recorded in
+one pass; the gate still evaluates every paid call). Wait for the jobs in one long blocking call (the provider's wait
+tool with a long timeout, or the project's wait command), never in a wake-up polling loop. Clip checks run as one
+command per batch and print a short table; look at a clip only through its downscaled storyboard, by a subagent.
+
 ## Checks and gates
 G-AUTH, G-REF-FRAME, G-BUDGET, G-RETRY, G-CONSENT, G-REPEAT (and G-REVIEW if required) at every paid call, enforced
 by the hook and the instrument's own guard. Inputs of a batch are reviewed in one batch packet (`fcc review packet

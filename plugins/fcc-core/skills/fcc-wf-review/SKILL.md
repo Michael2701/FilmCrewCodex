@@ -55,6 +55,12 @@ and listed as an informed decision on the owner's acceptance sheet; only reserve
    re-review with a fresh reviewer.
 7. Update production state (unit status, review id, verdict).
 
+## Batching (token economy, E36)
+One packet per stage for all of its units, not one per unit; the packet carries downscaled sheets (long side about
+1024 px) and the reviewer answers in text. After findings, re-review only the units that changed (a new packet naming
+just them); allow at most one re-review round per stage unless an F3 remains. Reviewers are cheaper than the author's
+long context: never re-read the same sheet in the main session to "double check" a verdict.
+
 ## Checks and gates
 Hooks enforce: packet-confined reads, fixed delegation message, no reviewer writes, capture to `reviews/`.
 `python3 -I .fcc/runtime/fcc.py review verify` detects records edited after capture. With `require_review`, G-REVIEW needs a captured PASS for
