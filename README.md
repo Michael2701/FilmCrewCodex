@@ -601,6 +601,17 @@ The library should remain useful as generation technologies evolve.
 
 The current limitations of AI models must not redefine cinematic quality standards.
 
+### Optional: cheap structured checks with Jev
+
+FilmCrewCodex can ask [Jev](https://typesafe.ai/), TypeSafe AI's decision model, small bounded questions:
+- Does this long log hide an error?
+- Which skill fits this task?
+- Does this spec contradict its requirements?
+- Is this the same face as the reference?
+
+Jev is off by default. It never approves, signs or spends on its own, and its key stays with the instrument, never
+in FilmCrewCodex. See [docs/JEV.md](docs/JEV.md) for what it does, setup, costs and limits.
+
 ## 16. Creative Authority and Project Canon
 
 FilmCrewCodex provides professional knowledge and recommendations.

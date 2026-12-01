@@ -8,7 +8,7 @@
     {
       "name": "fcc-core",
       "source": "./plugins/fcc-core",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "description": "FilmCrewCodex: professional filmmaking skills, explicit production workflows, an independent reviewer agent and deterministic production controls for AI-assisted cinema."
     }
   ]

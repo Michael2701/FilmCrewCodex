@@ -28,12 +28,6 @@ PROVIDER_DENY = ["kling", "seedance", "runway", "sora", "veo", "pika", "luma", "
 # The project-term deny list names one private production and is not part of the public
 # repository: one term per line in build/project_deny.txt (gitignored).
 _DENY_FILE = Path(__file__).resolve().parent / "project_deny.txt"
-# The project-term deny list names one private production and is not part of the public
-# repository: one term per line in build/project_deny.txt (gitignored).
-_DENY_FILE = Path(__file__).resolve().parent / "project_deny.txt"
-# The project-term deny list names one private production and is not part of the public
-# repository: one term per line in build/project_deny.txt (gitignored).
-_DENY_FILE = Path(__file__).resolve().parent / "project_deny.txt"
 PROJECT_DENY = [w.strip().lower() for w in _DENY_FILE.read_text().splitlines() if w.strip()] if _DENY_FILE.exists() else []
 # Owner rule 2026-11-28 (ADR-0034): this repository holds only abstract tools; the name of the production (capitals, as a
 # word) and its case-study / example paths never appear in shipped material. The literal is split so the public export

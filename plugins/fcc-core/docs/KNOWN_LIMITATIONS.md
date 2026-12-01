@@ -74,3 +74,13 @@ Audit reports: `docs/implementation/audit/`; resolution status: `docs/implementa
 | L-AN-04 | L | Token attribution per skill uses Claude Code's `attributionSkill` (the skill active at the message); several skills share one context, so it is an attribution, not exclusive use; API-equivalent cost needs Anthropic pricing rows | — |
 | L-AN-05 | M | A routing window is complete only when a later workflow closes it or the session has been idle for an hour (no SessionEnd event); a session resumed after a longer pause reopens nothing already counted | SessionEnd telemetry |
 | L-AN-06 | M | The FCC state validator is not run when production state is written: the E2E run left two correction origins outside the taxonomy and a correction without a `correction` field; analytics flags them as data-quality issues | Validate state in the hook on writes to state files |
+
+## Jev decision provider (0.9.0)
+
+| # | Sev | Limitation | Next step |
+|---|---|---|---|
+| L-JEV-01 | M | TypeSafe labels its image mode "Dreamer-ready" (not production-ready); visual answers are signals, and identity on face pairs is tested only on synthetic images | Shadow-mode comparison with reviewer verdicts on real frames (owner allows `production_images`) |
+| L-JEV-02 | L | Measured context saving on a reference production is about 2% of Bash output (its logs were already short); savings elsewhere are unmeasured | Measure in shadow mode per project |
+| L-JEV-03 | L | Image tokens are billed once per question; an image request carries at most 6 questions (64k-token context); token prices and limits are as documented on 2026-12-01 | Re-check docs.typesafe.ai on model updates |
+| L-JEV-04 | L | Routing advice depends on skill descriptions; the first live test gave the right top skill below the 0.8 confidence threshold, so it was not shown | Tune thresholds from shadow-mode logs |
+| L-JEV-05 | L | The production-control instrument counts every Jev call as one paid attempt on the Jev unit, so the delegation's retry limit must equal `max_requests` | Per-call units in the instrument |

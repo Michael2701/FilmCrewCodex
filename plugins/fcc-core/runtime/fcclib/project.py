@@ -15,7 +15,7 @@ BINDINGS_FILE = Path(".fcc/bindings.json")
 DEFAULT_PROTECTED = [
     ".fcc/owner/**", ".fcc/project.json", ".fcc/bindings.json", ".fcc/runtime/**", ".fcc/ledger/**",
     ".claude/settings.json", ".claude/settings.local.json", ".claude/agents/**", ".fcc/review-packets/**",
-    ".fcc/install.json", ".fcc/drafts/*.sig", ".fcc/instrument/**", ".fcc/telemetry/**",
+    ".fcc/install.json", ".fcc/drafts/*.sig", ".fcc/instrument/**", ".fcc/telemetry/**", ".fcc/jev/**",
 ]
 CONFIG_FILES = (".fcc/bindings.json", ".fcc/project.json")
 

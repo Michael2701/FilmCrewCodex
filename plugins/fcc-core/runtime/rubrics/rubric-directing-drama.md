@@ -20,11 +20,14 @@ Requirement sources: screenplay extract, scene package (directing section), appr
 | DD-12 | Every decision that removes a scripted character, shot size, insert or camera move cites a capability-card id whose EXACT scope covers that case (per pass is not per frame) and states what the scope still allows; none → F3 | D | PRE/SHOT | fcc-generation-planning provider-limit register; `[RETRO-2 R4]` |
 | DD-13 | Repetition has a reason: a repeated set-up, or the same size held across a carrier's turn beats, records its purpose (return, echo, anchor) | D/J | PRE/SEQ | fcc-directing §1a; CK-20.D1 |
 | DD-14 | Executed instruments match the plan per beat: a lost CU, insert, move, two-shot or scripted person on a turn beat has a declared substitute or a recorded acceptance by the directing role | D/M | SHOT/SEQ | fcc-script-supervision instrument departures; `[RETRO-2 R5]` |
+| DD-15 | Every person in a shot has physical business tied to their objective (a task with an object or the set: a key, a bag, a coat, a door), or the spec records why this person is still at this moment; posture or gaze alone ("stands", "hands at his sides", "turns, looks") is not business; bodies at a conversation are angled, not squared to each other and the lens, and the guide-plate pose carries the task | D/J | PRE/SHOT | CK-31.D1, CK-09.J1; owner 2026-11-30 |
 
 **Typical blocking findings.** Changed dialogue or story event (F2/F3, reserved — route to owner, not to the maker);
 a beat with no visible correlate (F1 against the plan's own contract); staging contradicting an approved decision (F3).
 An instrument removed by a provider limit cited outside its scope, or with no card (DD-12, F3); a turn-beat instrument
 lost without a substitute or acceptance (DD-14, F3, origin = visual strategy) — these are not "a stronger image"
-suggestions.
+suggestions. People on a landing in a dialogue, each standing on a mark with hands at their sides while they talk and
+look: "mannequins" (DD-15, F3; owner, Segment 03, 2026-11-30); the fix is a task per person written into the plan
+and the guide-plate pose, not a livelier wording.
 
 **Non-blocking.** Alternative staging ideas, a stronger image for a beat, pacing preferences (F4/F5).

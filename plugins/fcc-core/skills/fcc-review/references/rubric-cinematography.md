@@ -17,12 +17,16 @@
 | CI-11 | Executed framing matches the approved camera spec | D/M | SHOT | decision/spec id (F3) |
 | CI-12 | Interior composition is not symmetric: the camera is off the room's centre line and at an angle to the walls (not square-on), unless `composition.symmetric` records the decision | D | PRE/SHOT | owner 2026-11-28; CK-11 |
 | CI-13 | Sharpness agrees with the focus band (F8): the set outside the band and any nearer OTS figure are soft; nothing outside the band is described sharp | D | PRE/SHOT | CK-14.D5, ADR-0032 |
+| CI-14 | People sharing one frame as partners in one exchange (a two-shot, a pair at one door): apparent size of the far person relative to the near one = (H_far/H_near)·(d_near/d_far) (F4, canon heights) is shown; below 0.6 the far person reads as smaller (a child) and is F3 unless a decision records the size contrast; 0.6–0.8 is an F4 note | D | PRE/SHOT | CK-14.D3, CK-14.M1 |
 
 **Arithmetic to show.** hFOV = 2·atan(sensor_w / 2f); frame height at distance d = 2·d·tan(vFOV/2); vertical angle
-to eyes = atan((eye_h − cam_h) / horizontal distance). State units.
+to eyes = atan((eye_h − cam_h) / horizontal distance); relative size of two people (CI-14) = (H_far/H_near)·(d_near/d_far).
+State units.
 
 **Typical findings.** "Eye level" camera at standing height on a seated subject (F1); a vertical crop "fixed" by
 panning (F1 on the correction — the defect is on the vertical axis: tilt or height) `[P1:15 §10]`; long lens loses
 geography at a position-dependent beat (F4 → E check, CK-10.E1) `[P1:15 RM-C7]`; unmotivated high angle (F4 unless a
 decision requires motivation, then F3) `[P1:15 RM-C6]`. An exclusion of a size or a move "because of the generator" without a
-card id inside its scope is DD-12; an adult-height camera on a child's turn beat with no motive is CI-3/CI-4 F3.
+card id inside its scope is DD-12; an adult-height camera on a child's turn beat with no motive is CI-3/CI-4 F3. Two adults talking at one door, camera
+1.30 m from one and 2.91 m from the other: relative size 0.45, the far adult reads as a child in a geometrically correct
+plate (CI-14 F3; production evidence 2026-11-30); prompt wording does not repair it, the camera or the marks must move.

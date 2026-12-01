@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.9.0 — 2026-12-01
+Jev (TypeSafe AI) as an optional decision provider (docs/JEV.md). Default OFF; owner activation needed.
+- `fcclib/jev.py`: one stdlib client over the `analysis.external` binding (the instrument holds the key):
+  - modes off/shadow/active per feature, and `FCC_JEV=off`;
+  - a data allowlist, local spending and request caps, a decision cache;
+  - answer validation, bounded retries, a usage ledger and `jev.decision` telemetry.
+- Context economy: a PostToolUse (Bash) hook and `fcc jev squeeze`.
+  - Deterministic filtering first, Jev only for undecided chunks.
+  - The original is archived and linked.
+  - Errors, results, paths and ids are never dropped.
+- Advisory routing (`fcc jev route`, UserPromptSubmit), a structured precheck before the professional reviewer
+  (`fcc jev precheck`, never a pass), and visual inspection of stills and clips with contact sheets and full-frame
+  verification (`fcc jev inspect`).
+- `fcc jev status|report`.
+- `.fcc/jev/**` protected.
+- New telemetry types `jev.decision` and `jev.context`.
+
+## 0.8.2 — 2026-11-30
+Owner remark on Segment 03: people stand like mannequins.
+- `DD-15` (directing): every person in a shot has physical business tied to their objective, or a recorded reason for
+  stillness; posture or gaze alone is not business; conversation bodies angled, not squared; the guide pose carries the task.
+- `fcc-performance`: a "Business" row in the decision table.
+
+## 0.8.1 — 2026-11-30
+Review rubrics: three defects the owner caught in the Segment 03 D2 cut passed every review packet (production
+retrospective, 2026-11-30). Each now has a rubric item.
+- `CI-14` (cinematography): people sharing one frame in one exchange; relative size
+  (H_far/H_near)·(d_near/d_far) from F4 is shown; below 0.6 the far adult reads as a child (F3 unless decided). Case:
+  two adults at one door at 1.30 m and 2.91 m, 0.45, in a geometrically correct plate.
+- `TC-1` (continuity): facing is a ledger state, so TC-2 catches a turn that happens between two cuts (a flip).
+- `TE-3` (technical): the grade is measured against the numeric look target in the finish configuration; no target is
+  UNKNOWN, not PASS.
+
 ## 0.8.0 — 2026-11-29
 Token economy of long production runs (E36): cost ≈ model calls × context re-read per call.
 - New `runtime/fcclib/economy.py`, project settings `token_economy` (all optional):

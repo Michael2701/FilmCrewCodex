@@ -2,8 +2,8 @@
  "agents": {
   "fcc-reviewer": "ee49c26eadb8284e634f91b6c4c71030ce3a5c1e04d152905441031c5bbb46a1"
  },
- "fcc_version": "0.8.0",
- "library_sha256": "69c265d402a45715accc80c77d8712dcf01d16e1e03f9e8df96f9257fdcf3043",
+ "fcc_version": "0.9.0",
+ "library_sha256": "02590477feaeca6d43bd62dee6241e4c20dca548d0254ca1d302d955869142a4",
  "schema": "fcc.skills_manifest@1",
  "skills": {
   "fcc-casting-identity": {
@@ -129,7 +129,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "f28b0c26f06de1faa0e5497ebae3486023449c618c1e609a67b5c9dd2f52563a",
+   "sha256": "992be8956745ed10ab6d8a800f4824ad64fe5f22499b8847f1a7ca84c6b450e0",
    "version": "0.1.0"
   },
   "fcc-previs-spatial": {
@@ -174,7 +174,7 @@
    "layer": "L4",
    "requires": [],
    "requires_mode": null,
-   "sha256": "a2815fc54037ded6c4a0ac454de2ffde1688190931368af2850a16314f2d965b",
+   "sha256": "950852867b69d52098abd4861ce554f09fc40cf3096441a6f150954e983dad2f",
    "version": "0.1.0"
   },
   "fcc-screenwriting": {

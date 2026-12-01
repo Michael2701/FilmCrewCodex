@@ -18,7 +18,7 @@
 ## Temporal
 | # | Check | Class | Cite |
 |---|---|---|---|
-| TC-1 | Ledger complete per shot: presence, position, in-view flag, held items (which hand), prop and practical states, wardrobe state | D | CK-22.D1 |
+| TC-1 | Ledger complete per shot: presence, position, facing (heading), in-view flag, held items (which hand), prop and practical states, wardrobe state | D | CK-22.D1 |
 | TC-2 | Every state change between shots has an action that causes it | D | CK-22.D1 |
 | TC-3 | Presence ≠ visibility: off-frame characters remain in the ledger and constrain eyelines/sound | D | CK-10.D2 `[P1:15 RQ-25]` |
 | TC-4 | Match on action: overlap/handles exist at the cut; exit/entry timing plausible | D | CK-21.D1, CK-21.D2 |
@@ -37,4 +37,6 @@ Mug changes hands between S02 and S05 with no action (F2 against the canon ledge
 ledger); a person inside the frustum missing from the frame (F1, CK-10.D2); seated vs standing heights mixed across a
 reverse (F1 when computed). A person who walks out through a door at the end of one clip's window walks out
 through it again at the start of the next (F1, TC-8): independently generated clips each play the whole action, so
-the cut must take the second clip after the shared moment (match on action).
+the cut must take the second clip after the shared moment (match on action). A person faces the other at the end of one
+window and has their back to them at the start of the next, the turn shown in neither (F1, TC-2 on facing): the viewer
+sees a flip; the turn needs its own shot or must play inside one window (production evidence 2026-11-30).

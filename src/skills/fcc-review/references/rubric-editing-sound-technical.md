@@ -28,4 +28,5 @@ shot verdicts.
 |---|---|---|
 | TE-1 | Measured values from fcc-technical-qc against the deliverable spec (loudness, true peak, frame rate, resolution, captions) | D |
 | TE-2 | Generative artefacts: flicker, warping, text garbage, frame-edge anomalies | M |
+| TE-3 | Grade against the look: neutral balance (R/B of a neutral patch or skin) and exposure measured per shot and across the sequence, compared with the numeric target in the finish configuration (CK-36.D1); a look with no numeric target is UNKNOWN, not PASS | D |
 Technical findings come from measurements in the packet; the reviewer never estimates a loudness or a frame rate.

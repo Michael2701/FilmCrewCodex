@@ -136,6 +136,12 @@ belongs in the harness. Coverage: `docs/implementation/phase4/CAPABILITY_COVERAG
 | OM-7 MCP facade | **Rejected** (ADR-0025); `tools.run` is the structured contract | |
 | R-1 per-segment state | **Implemented** in FCC (per-scope state files, digest per segment, instrument status) | `fcclib/state.py` |
 
+## 6a. A decision provider through a capability: Jev
+`analysis.external` is also how FCC reaches [Jev](JEV.md) (TypeSafe AI), a decision model for cheap typed checks.
+FCC writes a request file and runs the bound command. The instrument holds the API key, applies owner authority and
+the `usd` budget, and returns typed answers. The binding, the request/response contract and the activation steps are
+in [JEV.md](JEV.md) §§ 3 and 6.
+
 ## 7. Missing capability handling
 Unbound capabilities: skills report `MISSING <capability>`, use a declared substitute (labelled) or a recorded manual
 step, or escalate. They never call a provider directly.

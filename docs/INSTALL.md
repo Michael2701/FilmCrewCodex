@@ -116,6 +116,15 @@ your key; sign a delegation per segment. Rollback: `fcc init --uninstall` and `g
 `python3 -I <FilmCrewCodex>/runtime/fcc.py init <project>` once (records, state and configuration are kept; the config
 approval stays valid). OpenMontage reads the events with its analytics sync (`docs/FCC_ANALYTICS.md` there).
 
+## 4d. Optional: Jev checks
+Jev (TypeSafe AI) is off by default. To use it:
+1. put the key in the instrument's credential store;
+2. add the `analysis.external` binding and a `jev` block;
+3. have the owner sign a config approval and a small `usd` delegation;
+4. re-run `fcc init` (0.9.0+ installs the PostToolUse hook).
+
+Step by step: [JEV.md](JEV.md) § 3.
+
 ## 5. Uninstall
 
 ```bash

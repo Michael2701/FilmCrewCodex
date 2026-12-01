@@ -55,7 +55,9 @@ def fcc_hooks(anchor_args: list[str]) -> dict[str, list[dict[str, Any]]]:
         "SessionStart": [{"matcher": "startup|resume|clear|compact",
                           "hooks": [_hook(["hook", "session-start"] + anchor_args, timeout=15, block=False)]}],
         "SubagentStop": [{"hooks": [_hook(["hook", "subagent-stop"], timeout=15, block=False)]}],
-        "UserPromptSubmit": [{"hooks": [_hook(["hook", "user-prompt"], timeout=10, block=False)]}],
+        "UserPromptSubmit": [{"hooks": [_hook(["hook", "user-prompt"], timeout=60, block=False)]}],
+        # Jev context economy (jev.features.context); returns nothing while Jev is off
+        "PostToolUse": [{"matcher": "Bash", "hooks": [_hook(["hook", "post-tool-use"], timeout=60, block=False)]}],
     }
 
 

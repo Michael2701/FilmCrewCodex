@@ -44,6 +44,8 @@ One JSON object per line, UTF-8, keys sorted. Machine schema: `runtime/schemas/f
 | `agent.requested` | PreToolUse (Agent/Task) | `subagent_type`, `packet` (from "Review packet: <id>"), `tool_use_id`, `denied` |
 | `gate.denied` | PreToolUse (any denial) | `tool`, `gate` (G-… id or a class: OPAQUE-COMMAND, PROTECTED-PATH, CREDENTIALS, REVIEW-ISOLATION, CONFIG, INTERNAL-ERROR, INPUT, OTHER), `unit`, `tool_use_id` (no reason text: gate reasons can quote the command) |
 | `agent.stopped` | SubagentStop | `packet` (from the agent's `PACKET:` line), `capture` (review capture result) |
+| `jev.decision` | Any Jev call ([JEV.md](JEV.md)) | `feature`, `mode`, `outcome` (ok/cache/error/invalid/refused), `cached`, `latency_ms`, `input_tokens`, `cost_usd`, `questions`, `images` (counts), `request_id`. **No question, state or answer text** |
+| `jev.context` | PostToolUse (Bash), `fcc jev squeeze` | `mode`, `method`, `skipped` (reason), `original_chars`, `delivered_chars`, `est_tokens_excluded`, `est_tokens_would_exclude` (shadow). **No command output** |
 
 Skill identity: `skill_sha256` is the content hash of the built skill directory (SKILL.md, references, vendored
 foundation) as the agent loads it. A skill's version therefore changes exactly when its loaded content changes. The

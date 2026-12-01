@@ -85,6 +85,9 @@ the session digest). An operation whose submission status is unknown is never re
 | `fcc doctor` | Readiness: BLOCKERs vs recommendations, incl. OpenMontage's own checks |
 | `bin/om-control status --json` | Authoritative spend, open operations, remembered/revoked records (OpenMontage) |
 | `python -m lib.asset_registry verify REGISTRY --season N` | Approved/locked assets whose bytes changed (STALE) |
+| `fcc jev status` · `fcc jev report` | Jev modes, allowlist, caps and usage · calls, cost, cache hits, filtered output ([JEV.md](JEV.md)) |
+| `fcc jev precheck --packet ID` | Cheap screening of a review packet before the professional reviewer (never a pass) |
+| `fcc jev inspect --media F --spec-json S` · `fcc jev faces --media F --t S --ref NAME=REF` | Frame/clip checks; face pairs for an identity review |
 (`fcc` = `python3 -I .fcc/runtime/fcc.py` from the project root.)
 
 ## 7. Recovery after restart, resume or compaction

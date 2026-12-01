@@ -33,7 +33,7 @@ SCHEMA = "fcc.event@1"
 SPOOL = ".fcc/telemetry/events.jsonl"
 ERRORS = ".fcc/telemetry/emit_errors.log"
 EVENT_TYPES = {"session.started", "prompt.submitted", "skill.invoked", "agent.requested", "gate.denied",
-               "agent.stopped"}
+               "agent.stopped", "jev.decision", "jev.context"}
 MAX_STR = 240
 _PACKET = re.compile(r"Review packet:\s*([A-Za-z0-9._-]+)")
 _GATE = re.compile(r"\b(G-[A-Z-]+)\b")

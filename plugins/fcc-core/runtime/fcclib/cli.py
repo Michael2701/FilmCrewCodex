@@ -85,6 +85,10 @@ def cmd_hook(args: argparse.Namespace) -> int:
         return 0
     if args.event == "user-prompt":
         telemetry.safe(telemetry.on_prompt, _telemetry_root(root, payload) if isinstance(payload, dict) else root, payload)
+        _jev_hook("routing", root, payload)
+        return 0
+    if args.event == "post-tool-use":
+        _jev_hook("context", root, payload)
         return 0
     if args.event == "session-start":
         r = root or find_root(Path(payload.get("cwd") or os.getcwd()))
@@ -124,6 +128,101 @@ def cmd_hook(args: argparse.Namespace) -> int:
         sys.stdout.flush()
         telemetry.safe(telemetry.on_subagent_stop, r, payload, captured=msg)
         return 0
+    return 0
+
+
+def _jev_hook(feature: str, root: Path | None, payload: Any) -> None:
+    """Jev hooks never fail or block a tool call: any problem leaves Claude's input/output as it was."""
+    if root is None or not isinstance(payload, dict):
+        return
+    try:
+        p = load(root)
+        if not (p.data.get("jev") or {}).get("mode", "off") in ("shadow", "active"):
+            return
+        if feature == "context":
+            from . import jev_context
+            out = jev_context.on_posttooluse(root, payload, p)
+        else:
+            from . import jev_route
+            out = jev_route.on_user_prompt(root, payload, p)
+        if out:
+            print(json.dumps(out, ensure_ascii=False))
+    except Exception as e:  # noqa: BLE001
+        telemetry.log_error(root, f"jev.{feature}", e)
+
+
+def cmd_jev(args: argparse.Namespace) -> int:
+    from . import jev as J
+    root = Path(args.project) if args.project else find_root(Path.cwd())
+    if root is None:
+        raise ConfigError("not inside an FCC project (.fcc/project.json)")
+    p = load(root)
+    cfg = J.JevConfig.from_project(p.data)
+    client = J.Jev(p, config=cfg)
+    if args.action == "status":
+        modes = {f: cfg.feature_mode(f) for f in J.FEATURES}
+        try:
+            bound = " ".join(J.bound_command(p))
+        except J.JevError as e:
+            bound = f"not bound ({e})"
+        print(json.dumps({"mode": cfg.mode, "features": modes, "send": cfg.send, "model": cfg.model, "unit": cfg.unit,
+                          "caps": {"max_usd": cfg.max_usd, "max_requests": cfg.max_requests},
+                          "usage": client.usage(), "binding": bound}, indent=1))
+        return 0
+    if args.action == "report":
+        from . import jev_report
+        print(jev_report.report(root))
+        return 0
+    if args.action == "squeeze":
+        from . import jev_context
+        text = Path(args.file).read_text(encoding="utf-8", errors="replace") if args.file else sys.stdin.read()
+        mode = cfg.feature_mode("context")
+        jv = client if mode == "active" and "tool_output" in cfg.send else None
+        out, stats = jev_context.squeeze(root, args.label or "", text, jev=jv, min_chars=args.min_chars)
+        jev_context.record(root, stats, "manual", args.label or "")
+        print(out)
+        return 0
+    feature = {"route": "routing", "precheck": "review", "inspect": "visual", "faces": "visual"}[args.action]
+    if cfg.feature_mode(feature) == "off":
+        print(json.dumps({"feature": feature, "mode": "off", "result": None}))
+        return 0
+    try:
+        if args.action == "route":
+            from . import jev_route
+            res = jev_route.route(client, args.task or sys.stdin.read())
+        elif args.action == "precheck":
+            from . import jev_review
+            if args.packet:
+                pk = (p.packets_dir / args.packet).resolve()
+                if not pk.is_relative_to(p.packets_dir.resolve()) or not pk.is_dir():
+                    raise ValueError(f"no review packet {args.packet}")
+                res = jev_review.precheck_packet(client, root, pk, failure=args.failure)
+            else:
+                res = jev_review.precheck(client, root, spec=[Path(x) for x in args.spec], failure=args.failure,
+                                          requirements=[Path(x) for x in args.requirements or []],
+                                          canon=[Path(x) for x in args.canon or []],
+                                          continuity=[Path(x) for x in args.continuity or []],
+                                          name=args.name or "precheck")
+        elif args.action == "faces":
+            from . import jev_visual
+            media = Path(args.media).resolve()
+            refs = {k: Path(v).resolve() for k, v in (r.split("=", 1) for r in args.ref or [])}
+            for src in [media, *refs.values()]:
+                if p.rel(src) is None:
+                    raise ValueError(f"{src} is outside the project")
+            work = root / ".fcc/jev/visual" / jev_visual.sha256_file(media)[:16]
+            res = [jev_visual.identity(client, media, args.t, n, rp, work) for n, rp in refs.items()]
+        else:
+            from . import jev_visual
+            spec = json.loads(Path(args.spec_json).read_text(encoding="utf-8")) if args.spec_json else {}
+            refs = dict(r.split("=", 1) for r in args.ref or [])
+            res = jev_visual.inspect(client, root, Path(args.media), spec,
+                                     references={k: Path(v) for k, v in refs.items()})
+    except Exception as e:  # noqa: BLE001 - any failure: no result, ordinary FCC behaviour continues
+        print(json.dumps({"feature": feature, "result": None, "fallback": f"{type(e).__name__}: {e}"[:300]}))
+        return 0
+    print(json.dumps({"feature": feature, "mode": cfg.feature_mode(feature), "result": res}, ensure_ascii=False,
+                     indent=1, default=str))
     return 0
 
 
@@ -391,7 +490,8 @@ def build_parser() -> argparse.ArgumentParser:
         sp.add_argument("--anchor")
         sp.add_argument("--anchor-policy", choices=["strict", "user"])
 
-    h = sub.add_parser("hook"); h.add_argument("event", choices=["pretooluse", "session-start", "subagent-stop", "user-prompt"]); common(h)
+    h = sub.add_parser("hook"); h.add_argument("event", choices=["pretooluse", "session-start", "subagent-stop", "user-prompt",
+                                                       "post-tool-use"]); common(h)
     h.set_defaults(fn=cmd_hook)
     c = sub.add_parser("check"); c.add_argument("capability"); c.add_argument("unit")
     c.add_argument("--estimate", type=float); common(c); c.set_defaults(fn=cmd_check)
@@ -439,6 +539,15 @@ def build_parser() -> argparse.ArgumentParser:
     ow.add_argument("--revokes", nargs="*"); ow.add_argument("--identity"); ow.add_argument("--person")
     ow.add_argument("--uses", nargs="*"); ow.add_argument("--evidence")
     ow.set_defaults(fn=cmd_owner)
+    jv = sub.add_parser("jev", help="Jev decision provider: status, report, squeeze, route, precheck, inspect")
+    jv.add_argument("action", choices=["status", "report", "squeeze", "route", "precheck", "inspect", "faces"])
+    common(jv); jv.add_argument("--file"); jv.add_argument("--label")
+    jv.add_argument("--min-chars", type=int, default=4_000); jv.add_argument("--task")
+    jv.add_argument("--packet"); jv.add_argument("--spec", nargs="*", default=[]); jv.add_argument("--requirements", nargs="*")
+    jv.add_argument("--canon", nargs="*"); jv.add_argument("--continuity", nargs="*"); jv.add_argument("--failure")
+    jv.add_argument("--name"); jv.add_argument("--media"); jv.add_argument("--spec-json")
+    jv.add_argument("--ref", action="append", metavar="NAME=PATH"); jv.add_argument("--t", type=float)
+    jv.set_defaults(fn=cmd_jev)
     return ap
 
 
