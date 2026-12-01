@@ -76,10 +76,10 @@ reserved; a different lens or position that serves the same look is not.
 - Three-point lighting is a studio standard, not motivation `[VP; S-CK-28]`; generators add rim light and haze unasked
   `[AI; ck-light-colour]`.
 - A colour or exposure mismatch is a grade note, not a regeneration `[P1:15 RM-M4, RQ-13]`.
-- Provider limits (people per frame, minimum distance) are dated project data; never write them as craft rules
-  `[P1:15 RM-PR5]`. Cite the card id and keep its exact scope: a limit per generation pass is not a limit per frame
-  (fcc-generation-planning provider-limit register). A blocked close-up or OTS has a standard substitute
-  (`references/shot-design.md` §3) before the instrument is dropped `[RETRO-2 C§4, R4, R6]`.
+- Design set-ups inside the craft defaults (fcc-generation-planning: at most two people per generated shot, handled small objects as inserts, complex action split or off screen): a table of four is covered by singles, two-shots, over-shoulders and reactions;
+  hand work is an insert. A beat's instrument is kept by a substitute inside the defaults
+  (`references/shot-design.md` §3), never by forcing a shot beyond them. A shot beyond the defaults needs a card that
+  qualified that exact configuration `[owner 2026-12-01]`.
 
 ## Procedure
 1. Read the beat: what the audience must understand and feel, whose point of view (CK-07), what the edit needs.

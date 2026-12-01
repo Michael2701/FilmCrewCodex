@@ -59,8 +59,9 @@ Ask in this order; stop at the first origin that explains the evidence.
 `stochastic-artefact`, `minor-motion-glitch` — regeneration can fix (retry with the same spec or one variable) ·
 `behaviour-miss`, `identity-drift`, `timing-drift` — usually a spec/reference defect first; retry only after the spec
 names the fix · `grade-recoverable` — route to post (colour/VFX/edit), do not regenerate · `spec-defect`,
-`planning-defect`, `reference-defect` — fix upstream, re-lock, then regenerate · `model-limitation` — change method or
-escalate · `technical-failure` — re-run the tool · `superseded-upstream`, `editorial` — not a defect of the shot.
+`planning-defect`, `reference-defect` — fix upstream, re-lock, then regenerate · `model-limitation` — redesign the
+coverage inside the craft defaults (insert, split, fewer people per shot, off screen, sound), never retry the same
+composition · `technical-failure` — re-run the tool · `superseded-upstream`, `editorial` — not a defect of the shot.
 The enum is machine-checked in `runtime/schemas/generation_spec.schema.json` (`$defs.failure_class`).
 
 ## Attempt tracking
@@ -78,6 +79,17 @@ The enum is machine-checked in `runtime/schemas/generation_spec.schema.json` (`$
    correct spec).
 4. The fix needs a reserved decision (fcc-authority).
 5. No credible improvement path remains (the last two different corrections did not move the measured defect).
+6. **Two failures of the same goal.** Stop. No third run, no new fix in between. This condition takes precedence over 3
+   and 5 `[owner 2026-12-01]`.
+   - *Failure:* a run or attempt rejected by review or BLOCKED, or an engineering fix after which the next run still
+     fails. A `technical-failure` re-run (the tool crashed) does not count.
+   - *Same goal:* the same unit, stage run or blocker, however the prompt, spec, check or tool setting changed. Only a
+     change of coverage (people per shot, inserts, off screen) or of method makes a new goal, and the owner approves it.
+   - *Deliver to the owner* (escalation packet below): why the *method* fails, not the last detail; the evidence
+     (attempt and run ids); 2–3 redesign options with cost and risk; a recommendation. Options include fewer people
+     per shot, inserts for hand work, an off-screen action, a pilot of 2–3 units, another tool.
+
+   Repeating the same approach and hoping for a different result is what this condition exists to stop.
 
 ## Escalation packet (what the owner receives)
 ```

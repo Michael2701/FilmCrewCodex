@@ -62,7 +62,7 @@ Decide before spend, from the risk factors: interaction between bodies, object h
 off-screen gaze with two faces in frame, partial secondary figures, close-to-camera subjects, physical events. The reference production
 saw extra/double people and swaps with 3–4 people per frame, partial-person requests drawn as whole heads, and people
 near the camera pushed back `[P1:15 RM-G1, RM-O5, RM-G4]` — dated observations of specific models, recorded as T4 notes,
-not rules; the craft allows partial figures and crowds `[P1:15 RM-PR5, §8]`. A workaround that lowers the approved
+not rules; the craft allows partial figures, and crowds are covered inside the craft defaults by singles and reactions `[P1:15 RM-PR5, §8; owner 2026-12-01]`. A workaround that lowers the approved
 creative bar (e.g. never showing two people touching) is a compromise for the owner `[06 §6 rule 3]`.
 
 ## 6. Fidelity ladder

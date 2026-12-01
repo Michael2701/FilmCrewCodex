@@ -2,8 +2,8 @@
  "agents": {
   "fcc-reviewer": "ee49c26eadb8284e634f91b6c4c71030ce3a5c1e04d152905441031c5bbb46a1"
  },
- "fcc_version": "0.9.0",
- "library_sha256": "02590477feaeca6d43bd62dee6241e4c20dca548d0254ca1d302d955869142a4",
+ "fcc_version": "0.10.0",
+ "library_sha256": "49e609b2317439970ff82eb421e4a2ac17da26321a1312dcd6b4a4dc0b148ca4",
  "schema": "fcc.skills_manifest@1",
  "skills": {
   "fcc-casting-identity": {
@@ -12,7 +12,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "792f579b4ed1bc33b3ace7a8a5d5b5c7781230ca312f72924a86af7f44471331",
+   "sha256": "a027603c147fa2181d3e2fefd02e9eb0f0da7c6834f9c33d3cdabc3f8a3c8879",
    "version": "0.1.0"
   },
   "fcc-character-look": {
@@ -21,7 +21,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "8073d8f0d27ff8c63365a2b5773eac16843078a325b42661954dee544ae70b92",
+   "sha256": "0b18a6174aef65975f5e15c28e43d64df22189710d8b8e4c4f0135c32d101303",
    "version": "0.1.0"
   },
   "fcc-cinematography": {
@@ -30,7 +30,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "473b29acf142eef46c51b7cee299fd35723ada080ecda69b3d67e3f3492bdb2e",
+   "sha256": "07d29d0714b8a9b8e584555919e918d40d6d73c0261a1fee8a82282f07310386",
    "version": "0.1.0"
   },
   "fcc-color": {
@@ -39,7 +39,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "2d83fcbfe6f8e94cc33d2691ca7db03b98d8f6e1d29a48cfbe8229796bb16e0b",
+   "sha256": "9a508542f5ba01417c1329b0eedb0b98ad44b13bb3069f2e387915c1b0b1ca8f",
    "version": "0.1.0"
   },
   "fcc-consistency-references": {
@@ -48,7 +48,7 @@
    "layer": "L3",
    "requires": [],
    "requires_mode": null,
-   "sha256": "b10a87e6c5bf295bbce947fa55ce760b7b2b0c9844b91292683d8781bb7acb78",
+   "sha256": "10cc0f5981b86aea6d95b6461cb5d08da2ef8d01e15c781bfafbb9e590d113a1",
    "version": "0.1.0"
   },
   "fcc-dialogue-voice": {
@@ -57,7 +57,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "c6ff7146329e770e58f83d6bd6cad17bc75b061dd2f8968d58cff955cb2a1061",
+   "sha256": "031b47fd4132deb17fff236c1c0cbd2ff37ee05257ce78552f4c82e7aeec5522",
    "version": "0.1.0"
   },
   "fcc-directing": {
@@ -66,7 +66,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "f431f9c64cb057b3c26f22e1c7c05b10e1dbeb3ae085eeaeb0f315300a9a36a2",
+   "sha256": "2917e1508d41d71dc015e24f0c446985afefec411f94a9f1c8f9a784a0f62a2d",
    "version": "0.1.0"
   },
   "fcc-editing": {
@@ -75,7 +75,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "b36a6688560078afc9a44b1f79cc04ec21272266579e342f0723a0d0c37008e5",
+   "sha256": "2e594200dce3dcb97700f7d8bb5af9376747484581e1043825001f449bfee108",
    "version": "0.1.0"
   },
   "fcc-generation-planning": {
@@ -84,7 +84,7 @@
    "layer": "L3",
    "requires": [],
    "requires_mode": null,
-   "sha256": "fcfef81f6ad9153da46688c776e9221b257c839223dfb2bc1e79a7211285d7a7",
+   "sha256": "3dab0b5cc20de758fbf52b9b73aab95db76dde256427e671cd43be47320ff505",
    "version": "0.1.0"
   },
   "fcc-init": {
@@ -102,7 +102,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "c7f2a7b16b1ae93b835985996b0379973aec97179baf930fe7065de247eb3f4c",
+   "sha256": "9d02333da9d8f294cd9863eea3b45d325829e290810f2dde2a1a677c275436e9",
    "version": "0.1.0"
   },
   "fcc-model-qualification": {
@@ -111,7 +111,7 @@
    "layer": "L3",
    "requires": [],
    "requires_mode": null,
-   "sha256": "335dcaaa13659b24aec9746bab61b2fc4cce55c49fc759cdbbd52b49a04656aa",
+   "sha256": "1be36ae448b0e6a245bcea27832a4ff8c44a8baa2fc82ff7d8d5a6ee5828768b",
    "version": "0.1.0"
   },
   "fcc-music": {
@@ -120,7 +120,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "a04c4295f1980f5a18b2ebcb650ab4d76e54544c41c9a5873400bbfcbdda4454",
+   "sha256": "d9adacfa012b243f9322f8028486159883bf95459fdab5f059b2d54261825a15",
    "version": "0.1.0"
   },
   "fcc-performance": {
@@ -129,7 +129,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "992be8956745ed10ab6d8a800f4824ad64fe5f22499b8847f1a7ca84c6b450e0",
+   "sha256": "2508291b63b3317ca3c50aaab6350cf6e97da18a65300fc42bc92e6d51402c64",
    "version": "0.1.0"
   },
   "fcc-previs-spatial": {
@@ -138,7 +138,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "f2e4fa355cbcf35899b246d8565bd65c1107d3f2e9106b81732e01c1d5980623",
+   "sha256": "9dd1dcd179b5ab16de544906e2e9ec92ae66d4ed812f2b1af27c169c75bdf20c",
    "version": "0.1.0"
   },
   "fcc-producing": {
@@ -147,7 +147,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "2b033f9bc2376cd1c0d9255fae48afcdabfd0969e51963dbc1b97348fe5e8833",
+   "sha256": "890a7b789ed24a776bffdc8e10de9c41c1a6fae40edfdeeefc1c67ab469f6753",
    "version": "0.1.0"
   },
   "fcc-production-design": {
@@ -156,7 +156,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "e72cfa54bd7b0073bb0b64f0ef26385370fb5b5cbb882ac419a8a259ecb4e97b",
+   "sha256": "35e22f1d2d71da912d2d24b8389a21057c230b515082027aaa574f4ba6c1b7d6",
    "version": "0.1.0"
   },
   "fcc-provenance-consent": {
@@ -165,7 +165,7 @@
    "layer": "L3",
    "requires": [],
    "requires_mode": null,
-   "sha256": "7c2565eb7c4d90e7cac73acee1d7a5d8707f6a2c301d21df369f981308896dc3",
+   "sha256": "f5b669c6894c6b95daa075e76ebf981212259dcd2e0ac6f1d7ad6ed8b5de9c3e",
    "version": "0.1.0"
   },
   "fcc-review": {
@@ -174,7 +174,7 @@
    "layer": "L4",
    "requires": [],
    "requires_mode": null,
-   "sha256": "950852867b69d52098abd4861ce554f09fc40cf3096441a6f150954e983dad2f",
+   "sha256": "add05bc1b822f873bb100f6fd532692b6efcfeede5d165f616f2c7103bba5091",
    "version": "0.1.0"
   },
   "fcc-screenwriting": {
@@ -183,7 +183,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "e01fd61a0d12948e0baeb84734d824b9d7bf6dbbe84bee2053e808130c55d1e7",
+   "sha256": "284bb7eeb3d9ad32eeb8602f0508e637bda939dfcb815b02b2ae377d21e40df5",
    "version": "0.1.0"
   },
   "fcc-script-supervision": {
@@ -192,7 +192,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "4f08ad1cdb2884f7ca341e054f024aa5e703371ecfeadb9c70b6f5e3fa5f91bc",
+   "sha256": "f26fb12bc76ee00bd0cee3ef4175f7ed112f83f71bc11927857a205038456e5c",
    "version": "0.1.0"
   },
   "fcc-sound": {
@@ -201,7 +201,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "bc69142812b6ee04c6e82c0be9d6f5a5ee249a40152be4ea490479e623b7066e",
+   "sha256": "e91de905bafac81d8461d560f88d1a4d51b516ac8550383694f99254d6acf4a5",
    "version": "0.1.0"
   },
   "fcc-story-development": {
@@ -210,7 +210,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "07644bf5238a832817c99cdc05783aa65b2dcc113ffc164f5d23f340e2945b74",
+   "sha256": "1d7f4b9734a51aae136b808a8b4379920c19089770bf36e9d9a186d697002e88",
    "version": "0.1.0"
   },
   "fcc-technical-qc": {
@@ -219,7 +219,7 @@
    "layer": "L4",
    "requires": [],
    "requires_mode": null,
-   "sha256": "695e9da938d53236d1c42c02a2d7af7163ef2fc3ac5e6daa31863a5660310b89",
+   "sha256": "7c80157179421c6826830df934c21789561e27e2eb451c67dfc47066d9baafcc",
    "version": "0.1.0"
   },
   "fcc-vfx-supervision": {
@@ -228,7 +228,7 @@
    "layer": "L2",
    "requires": [],
    "requires_mode": null,
-   "sha256": "2950f88139868631f300edffa7b665a39c7e0f1cc1d443c4e7dff6e6252a581d",
+   "sha256": "96d45acbb02ef4994619ca946faeac45141e8ee2fe18f158e189cc8209257619",
    "version": "0.1.0"
   },
   "fcc-wf-breakdown": {
@@ -286,7 +286,7 @@
     "fcc-editing"
    ],
    "requires_mode": "all",
-   "sha256": "4ac6e8835810aa625e9c4f512a4b5fc0fd145366897f819d8b91272871130e41",
+   "sha256": "42100aeec20503dc2c1d5743e016f63b5a6ae742f1a1135aa827f6d8fd500633",
    "version": "0.1.0"
   },
   "fcc-wf-produce-scene": {
@@ -305,7 +305,7 @@
     "fcc-wf-retrospective"
    ],
    "requires_mode": "per-stage",
-   "sha256": "19cedabf3dbf5365af99eb7b0a015bf8fefb1914fcf5571f4703e6b5c2965182",
+   "sha256": "f8029b7fcb19ac08b61d45e45e6565ec1a14642f4d0b357499aa879d347a57c5",
    "version": "0.1.0"
   },
   "fcc-wf-references": {
@@ -321,7 +321,7 @@
     "fcc-provenance-consent"
    ],
    "requires_mode": "all",
-   "sha256": "2abef04ee2afd7006c415f1a0dfabb51d93e94fde3905f97124eecd771542fcf",
+   "sha256": "d64e7fe04e08c07a37b3f3eee8774092055b20d161f8786f80163f59147dc30b",
    "version": "0.1.0"
   },
   "fcc-wf-retrospective": {
@@ -333,7 +333,7 @@
     "fcc-generation-planning"
    ],
    "requires_mode": "all",
-   "sha256": "44ef0e1d214d9523d64ed30ff71638b00c43126905a25f004a3417264232114d",
+   "sha256": "fddbc1584ad39d61e596d3914da2498266cd05c7ff3274ce9e0689e9f6a674d4",
    "version": "0.1.0"
   },
   "fcc-wf-review": {
@@ -342,7 +342,7 @@
    "layer": "L5",
    "requires": [],
    "requires_mode": "all",
-   "sha256": "f1c4d2070cca1a0b513e157ff98ccabe861df1ea4a53df3a4450c9fa16c215e0",
+   "sha256": "92f8cb2adc4b29173b11263aad9fb294ac4e5780f06bde0a7ac4d01e20564f9b",
    "version": "0.1.0"
   },
   "fcc-wf-scene-prep": {
@@ -358,7 +358,7 @@
     "fcc-editing"
    ],
    "requires_mode": "all",
-   "sha256": "ae8bf0538393cfbcad50479958dc81016132b2926366118d48ec07eabd9dc64f",
+   "sha256": "a1add6ac3518ed9c2c9f26bb1ba33c07f7f87cc1f0c8c001f2737e6461a71b0f",
    "version": "0.1.0"
   },
   "fcc-wf-sequence": {
@@ -372,7 +372,7 @@
     "fcc-sound"
    ],
    "requires_mode": "all",
-   "sha256": "4dcc75a5026596852c3bb1de957beeb364049b150059834b16e1113a2b8f875f",
+   "sha256": "d925f93baa4bd9a8f7dc32b3520beccd2d4d96b8fb3c9ce95eecfaccd46487a6",
    "version": "0.1.0"
   },
   "fcc-wf-shot-generation": {
@@ -389,7 +389,7 @@
     "fcc-wf-review"
    ],
    "requires_mode": "all",
-   "sha256": "de75f031cadef6cd52379ebdf361c48648aad27b2f7ecf180f39c165013634e8",
+   "sha256": "15d2d6f96bd038b9ce5ceea8898056b1b204a503e35045f713d2710bc92534ca",
    "version": "0.1.0"
   },
   "fcc-wf-sound-post": {
@@ -405,7 +405,7 @@
     "fcc-editing"
    ],
    "requires_mode": "all",
-   "sha256": "365046c1c0ccf998292f837ffaef4da53f18314f034a7f5b34a24cfc1bd2fb39",
+   "sha256": "1d2230a92f455433d44e6e38486dbdf51e5ea734cb14367c5667cdf00d1d32f2",
    "version": "0.1.0"
   }
  }

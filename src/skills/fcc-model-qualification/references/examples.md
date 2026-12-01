@@ -46,6 +46,7 @@ universal full-body framing requirement `[P1:15 RM-PR5]`.
 model, November 2026; QT-PRT `not-qualified` for intended partial figures on that operation; QT-MCS-3P/-4P
 `not-qualified`. Scope: that model, operation and month; confidence `repeated`. Production response recorded as
 method, not rule: re-cover off-screen looks as singles (worked at attempt 1) `[P1:EXP EXP-13-06]`.
-**What the card must not say:** "avoid partial figures", "max two people per frame" as FilmCrewCodex rules — these are
-the overfitting warnings of the case study `[P1:15 §8]`. Another model or a later version may pass; re-test per
-provider.
+**What the card is for:** evidence for one model, operation and month. Planning's craft defaults (at most two people
+per generated shot, hand work as inserts) need no card. A card that qualifies more (three people holding identity, a
+person in a mirror) lets a project go beyond the defaults for that model only. Another model or a later version may
+pass or fail: re-test per provider `[P1:15 §8; owner 2026-12-01]`.

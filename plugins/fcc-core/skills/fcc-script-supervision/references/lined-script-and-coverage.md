@@ -67,8 +67,8 @@ The lined script also records *how* each beat is covered. Per beat, three column
   seen — never the plan's label.
 A lost close-up or extreme close-up, insert, two-shot, wide, move or scripted person is an **instrument departure**.
 Each one needs, in the record, either a declared substitute that still carries the beat's need (fcc-cinematography
-`shot-design.md` §3) or a recorded acceptance by the directing role. An exclusion forced by a provider limit cites the
-capability-card id and its scope. A departure on a **turn beat** (a carrier's turning point) without a substitute or
+`shot-design.md` §3) or a recorded acceptance by the directing role. A substitute inside the craft defaults needs no card; a
+shot beyond the defaults cites its card id. A scripted person covered off screen stays in the ledger as present, not seen. A departure on a **turn beat** (a carrier's turning point) without a substitute or
 acceptance is F3 and goes back to fcc-directing as a beat problem ("what now carries this beat?"), not as a local fix
 of one shot. In one production 10 departures across two segments, including 4 of 6 scripted detail shots, were each
 accepted unit by unit, and the cut lost its range of scale `[RETRO-2 C§2, R5]`.

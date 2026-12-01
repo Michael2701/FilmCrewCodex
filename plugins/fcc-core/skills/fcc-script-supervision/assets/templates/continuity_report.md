@@ -27,7 +27,7 @@ F1 | SC-07/S03 PR-cup.location | S02 out counter.left_end → S03 in counter.rig
 |---|---|---|---|---|
 
 ## 4a. Instrument departures (scripted vs planned vs executed)
-| Beat | Turn beat? | Scripted | Planned | Executed (measured) | Departure | Substitute or acceptance (decision id; card id if a provider limit) | Finding |
+| Beat | Turn beat? | Scripted | Planned | Executed (measured) | Departure | Substitute or acceptance (decision id; card id only if beyond the craft defaults) | Finding |
 |---|---|---|---|---|---|---|---|
 <!-- A lost CU/insert/two-shot/move/person on a turn beat without a substitute or acceptance is F3 → fcc-directing. -->
 

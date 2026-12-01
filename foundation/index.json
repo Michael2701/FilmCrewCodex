@@ -447,7 +447,7 @@
         "fcc-wf-sound-post"
       ],
       "file": "fcc-correction-loop.md",
-      "sha256": "64d200e94d8d966d7185da1062d979a17ed1dba6a89ef88f3e2aca0a1d6aecce",
+      "sha256": "e1b5bf39923a1d14eacd4563ea2fded24edfec6974bec793b2c8b6632128cb5c",
       "title": "Autonomous correction loop",
       "units": [
         "loop",

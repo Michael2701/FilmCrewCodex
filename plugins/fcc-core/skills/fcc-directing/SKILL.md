@@ -47,7 +47,7 @@ definition of the shot's purpose; the camera requirement copies it), coverage ro
 | Staging intent | Distance and orientation are relationship; every move has a motive (approach, avoid, claim, task) `[PK; CK-09, CK-33]` | CK-09.J1; feasibility by previs (CK-09.D2) | Infeasible → change the staging, not the physics; keep the motive |
 | Entrances, exits, doors | An entrance has an established approach or a reaction; a door is an action with a doer, reason, state before/after `[P1:EXP EXP-03-05]` | Door state in ledger; door sweep by previs | Missing approach → add sound or a look; infeasible door → re-stage |
 | Presence vs visibility | "Where everyone is" (ledger) ≠ "who must be seen" (shot requirement); off-screen people are implied or heard `[P1:15 RQ-25]` | CK-10.D2 | Crowded frames → reduce required content, not presence |
-| Visual strategy | Before set-ups: narrative POV and eye height, scale arc (closest size on the turn; turn beats escalate), shared frame vs singles per relationship beat, instruments per beat, exclusions only with a provider-limit card id inside its scope (§1a) | Every instrument tied to a beat; every exclusion cites a card | A missing instrument → re-plan the beat; an exclusion without a card → restore the instrument |
+| Visual strategy | Before set-ups: narrative POV and eye height, scale arc (closest size on the turn; turn beats escalate), shared frame vs singles per relationship beat, instruments per beat, all inside the craft defaults of generation planning — at most two people per generated shot, hand work as inserts, complex action split or off screen; beyond them only with a qualifying card (§1a). Removing a scripted person, object or action from the story (not covering it differently) is a reserved decision; every scripted element stays visible, implied or heard. `[owner 2026-12-01]` | Every instrument tied to a beat; every shot inside the defaults or carded | A missing instrument → re-plan the beat with a substitute inside the defaults |
 | Coverage strategy | Choose the family (master+coverage, planned pieces, oner) for the beat's need and risk; plan reactions and cut points first `[P1:15 RM-ED3]` | CK-25.D1/D2; fcc-editing cuttability | Missing reaction or overlap → add set-up; repeated failure → re-cover |
 | Camera motivation | Height, angle and lens follow eye line and beat; variety is never a goal, and repetition needs a reason too `[P1:15 RM-C6, RM-C4]` | CK-12/CK-25.J1 | Unmotivated angle → state motive or return to default |
 | Requirement priority | Every requirement is must / should / prefer, with a stop condition for searches `[P1:15 RM-D5]` | Priority field present | Must unattainable → choose (move prop / insert / split) and record |
@@ -64,9 +64,11 @@ definition of the shot's purpose; the camera requirement copies it), coverage ro
 - Shots solved one at a time give jump cuts, repetition and eyelines that miss; design the cut pattern before the
   shots `[P1:15 RM-E1, RM-ED1, RM-ED2]`.
 - Durations shorter than line plus reaction space make scenes uncuttable `[P1:15 RM-D2; CK-25.D2]`.
-- A tool limit is not a craft rule; record its scope and origin, never generalise it into staging law
-  `[P1:15 RM-PR5, RQ-24]`. A per-pass limit restated as per-frame removed scripted people and inserts from a whole
-  scene `[RETRO-2 C§4, R4]`: cut an instrument only with a card id whose scope covers it (fcc-generation-planning provider-limit register).
+- Staging that defends the script's complexity against the generator loses the segment. A table of four with objects
+  passed hand to hand and a mirror went through 9 fixes and 7 frame runs for 9 accepted frames, while singles, inserts
+  and an off-screen action would each have carried the beats. Stage for the generator from the start: the craft
+  defaults first, beyond them only with a qualifying card. After two failures, change the coverage, not the detail
+  `[owner 2026-12-01]`.
 - A start frame that already shows the shot's event done comes from describing content, not the first moment; state
   before-state and event separately `[P1:15 RM-CS2; CK-04.D2]`.
 - Unmotivated variety (an overhead angle "to differ") was rejected; motivate or drop `[P1:EXP EXP-05-05]`. The
@@ -83,7 +85,7 @@ definition of the shot's purpose; the camera requirement copies it), coverage ro
 3. Stage: per beat, positions in world terms and why, motivated moves, entrances/exits, doors, props in hand, presence
    vs visibility, background action (`references/staging-and-coverage.md`).
 4. Visual strategy, then cover: fill §1a from the beats before any set-up exists (POV and eye height, scale arc, shared
-   vs singles, instruments per beat, exclusions with card ids). Then choose the coverage family, list set-ups by role (master, single, reaction, insert) and cut points with
+   vs singles, instruments per beat, inside the craft defaults). Then choose the coverage family, list set-ups by role (master, single, reaction, insert) and cut points with
    motivation; give each must-see item a priority and a stop condition. Ask fcc-editing for a cuttability pass.
 5. Brief departments with decisions they can execute (`references/department-briefs.md`); fill §9.
 6. Consolidate the scene package: request §4 marks (previs), §5 camera specs (cinematography), §3 performance spec

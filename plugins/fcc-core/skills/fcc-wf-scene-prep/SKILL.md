@@ -50,8 +50,9 @@ hash; production-state units `planned → reviewed`; review record in `reviews/`
 1. **Read state and inputs.** Production state, screenplay scene, canon, decisions. Note declared exceptions.
 2. **Directing (fcc-directing).** Dramatic question, beats, turning point, what the audience must understand and feel,
    staging intent, centre of interest per beat; then the **visual strategy** (scene package §1a) before any set-up:
-   narrative POV and eye height, scale arc, shared frame vs singles, instruments per beat, exclusions each with a
-   provider-limit card id inside its scope, a reason for every repetition. Variety is motivated, never arbitrary.
+   narrative POV and eye height, scale arc, shared frame vs singles, instruments per beat, all inside the craft
+   defaults of generation planning (at most two people per generated shot, hand work as inserts; beyond them only with
+   a qualifying card), a reason for every repetition. Variety is motivated, never arbitrary.
 3. **Performance (fcc-performance).** Per beat and character: intention, stimulus, reaction, gaze targets in world
    terms, mechanics, timing; listening behaviour.
 4. **Blocking (fcc-previs-spatial + directing).** Marks, paths, poses, door states, object interactions in set

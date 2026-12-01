@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.10.0 — 2026-12-01
+Owner, after a production segment was lost to repeated retries: "the director and his agents bang their heads
+against the wall … I expect much more flexibility".
+
+**Principle reversed: design for the generator first.**
+- New craft defaults in `fcc-generation-planning`, first Core decision. They need no evidence:
+  - at most two people per generated shot; larger groups are covered by singles, two-shots, over-shoulders and
+    reactions;
+  - hand work with small objects is an insert, with the person shown before or after without the hands;
+  - complex action is split or taken off screen.
+- Going *beyond* the defaults needs a card qualifying that exact configuration. Simplifying coverage never needs one.
+  This replaces the earlier rule that treated "two people per frame" as an over-generalisation and required a card to
+  drop an instrument.
+- Directing, scene prep, cinematography, model qualification and review rubrics DD-12 and CI follow the new
+  principle. Each beat still keeps its instrument, through a substitute inside the defaults.
+- `model-limitation` → redesign the coverage, never retry the same composition.
+- New stop condition 6 in `fcc-correction-loop`: two failures of the same goal (a unit, a stage run, or an
+  engineering fix meant to unblock them) → stop. Write why the method fails, with 2–3 redesign options; the owner
+  decides.
+- `fcc-wf-produce-scene` pilots the 2–3 hardest units before generating a scene. Progress reports name what is stuck.
+
 ## 0.9.0 — 2026-12-01
 Jev (TypeSafe AI) as an optional decision provider (docs/JEV.md). Default OFF; owner activation needed.
 - `fcclib/jev.py`: one stdlib client over the `analysis.external` binding (the instrument holds the key):

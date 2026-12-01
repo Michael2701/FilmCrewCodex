@@ -30,7 +30,7 @@ not a cause `[P1:15 RM-M3]`.
 | Unmotivated angle or height | Is there a stated motive? | camera motivation (brief) | §9 cinematography brief; default to eye line |
 | Shot right, sequence wrong | Was an animatic reviewed? | coverage / interpretation | sequence-level revision before spend |
 | Same defect after a correct, complete spec, twice | — | model limitation (not directing) | method change: re-cover, split, insert; record scope |
-| A planned instrument lost in execution (close-up became medium, insert or move dropped, two-shot split, a scripted person removed) | Which beat did the instrument carry, and what carries it now? Does a provider-limit card inside its scope force the loss? | visual strategy (§1a) | §1a re-plan the beat with a substitute (fcc-cinematography `shot-design.md` §3); an exclusion needs the card id; never accept it as a per-shot change |
+| A planned instrument lost in execution (close-up became medium, insert or move dropped, two-shot split, a scripted person removed) | Which beat did the instrument carry, and what carries it now? | visual strategy (§1a) | §1a re-plan the beat with a substitute inside the craft defaults (fcc-cinematography `shot-design.md` §3); a scripted person covered off screen stays in the ledger as present, not seen; removing them from the story is reserved; never accept it as a per-shot change |
 
 ## Worked diagnosis
 A two-person exchange: in the reverse, the listener looks into the lens. Observation: gaze within a few degrees of the

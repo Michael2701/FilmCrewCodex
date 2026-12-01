@@ -26,7 +26,7 @@ State units.
 **Typical findings.** "Eye level" camera at standing height on a seated subject (F1); a vertical crop "fixed" by
 panning (F1 on the correction — the defect is on the vertical axis: tilt or height) `[P1:15 §10]`; long lens loses
 geography at a position-dependent beat (F4 → E check, CK-10.E1) `[P1:15 RM-C7]`; unmotivated high angle (F4 unless a
-decision requires motivation, then F3) `[P1:15 RM-C6]`. An exclusion of a size or a move "because of the generator" without a
-card id inside its scope is DD-12; an adult-height camera on a child's turn beat with no motive is CI-3/CI-4 F3. Two adults talking at one door, camera
+decision requires motivation, then F3) `[P1:15 RM-C6]`. A generated shot beyond the craft defaults (more than two people, hand work in a wide)
+without a qualifying card is DD-12; an adult-height camera on a child's turn beat with no motive is CI-3/CI-4 F3. Two adults talking at one door, camera
 1.30 m from one and 2.91 m from the other: relative size 0.45, the far adult reads as a child in a geometrically correct
 plate (CI-14 F3; production evidence 2026-11-30); prompt wording does not repair it, the camera or the marks must move.

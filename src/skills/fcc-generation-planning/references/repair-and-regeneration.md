@@ -61,3 +61,11 @@ Before regenerating for a base-asset note (a stain on a wall that appears in loc
 shots and their redo cost and offer now / in the grade / from the next scene: a fix that re-rolled four accepted clips
 brought new errors `[P1:EXP OS-11]`. Reject drift against the approved reference rather than rerolling unrelated
 accepted work `[P1:EXP EXP-07-09]`.
+
+## Other gotchas
+- Large mixed reference sets blended identities; differently framed references re-framed the shot `[P1:EXP EXP-07-08]`.
+- A new tool or method silently dropped the old method's checks; carry every check over or have it retired `[P1:15 RM-M2]`.
+- After an infrastructure failure, check the instrument's job ledger before resubmitting: double payment `[P1:EXP EXP-13-10]`.
+- Negative prompts did not remove an unwanted flame (4 of 4); `must_not` is a review criterion, not a prompt tactic
+  `[P1:EXP EXP-08-04]`.
+- Ordered clauses ("then") were still executed out of order; split shots or start+end frames worked `[P1:EXP EXP-08-01]`.

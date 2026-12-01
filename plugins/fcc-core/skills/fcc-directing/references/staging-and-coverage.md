@@ -56,7 +56,7 @@ Background people perform tasks with their own logic and timing (a neighbour was
 density and tempo that do not compete with the beat (CK-01). Specify: who, task, path, timing relative to principals,
 and the beats during which they must not move or must leave frame. Every background person is in the ledger. Extra or
 missing people are a frequent generation failure `[P1:15 RM-G1]`: keep background minimal where the method is
-weak, and record that as a provider-limit choice, not a craft rule `[P1:15 RM-PR5]`.
+weak, and record that as a coverage choice inside the craft defaults `[P1:15 RM-PR5; owner 2026-12-01]`.
 
 ## Handing staging to previs
 Staging intent goes to fcc-previs-spatial as data: marks, routes, timings, door states, hands. Wait for

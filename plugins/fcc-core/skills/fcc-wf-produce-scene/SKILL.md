@@ -64,8 +64,11 @@ Everything the stage workflows produce, plus an assignment record in production 
    lengths, where it costs nothing; the owner approves takes only where the project's authority config reserves them
    (`protected_decisions` or the delegation's reserved list). Video is generated only against the animatic's timing, and rebuilt whenever a frame, a take or a
    length changes.
-5. **Vertical slice** if no measured cost exists: one representative unit through generation and into a cut; update
-   the estimate; if the scene cannot fit the budget, escalate with the measured numbers before continuing.
+5. **Pilot the hardest units, always.** Take the 2–3 hardest units (most people, hand work, mirrors, physical events)
+   through generation and into a cut, after redesigning every unit to the craft defaults (fcc-generation-planning,
+   first Core decision). Measure rejects and spend; update the estimate. If the scene cannot fit the budget, or the
+   pilot fails twice (stop condition 6), stop and bring the owner the numbers and 2–3 coverage options before generating the rest
+   `[owner 2026-12-01]`.
 6. **Generate and repair** (fcc-wf-shot-generation) unit by unit; respect gate denials as stage routing.
 7. **Assemble and review** (fcc-wf-sequence); route notes; minimal re-cuts.
 7a. **Sequence review of the picked windows, required.** Before finish and before asking for acceptance, an
@@ -111,8 +114,12 @@ validators and an independent review where the stage says so. State updated afte
 and correction (it is what survives compaction and restarts).
 
 ## Failure routes
-Use each stage's failure table; correct the earliest defective artifact; escalate only on a stop condition
-(fcc-correction-loop) with the escalation packet. Never stop the whole scene for one blocked unit.
+Use each stage's failure table; correct the earliest defective artifact; escalate on a stop condition
+(fcc-correction-loop) with the escalation packet. Never stop the whole scene for one blocked unit — but a stage that
+failed twice stops the run (stop condition 6, with its definitions of failure and same goal): after the second
+failure there is no further fix or relaunch without the owner's decision. Write why the method fails and give the
+owner 2–3 options. Progress reports name what is stuck: "frames run 2 failed, method does
+not work" — never "relaunched" `[owner 2026-12-01]`.
 
 ## Completion criteria
 All units accepted or escalated; a sequence review PASS of the current cut (step 7a); reviewed assembly delivered for

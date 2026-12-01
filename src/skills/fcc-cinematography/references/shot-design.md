@@ -61,7 +61,7 @@ of bans") `[P1:EXP EXP-05-02]`.
 | Isolation, exclusion (a door, a corridor) | a single that keeps the excluded space or the closing door in frame; separation by depth | separation is staged, not only cut `[AP; RETRO-2 C§5.5]` |
 
 Substitutes are cheap standard methods; use one before an instrument is dropped, and record the substitution in the
-scene's visual strategy (fcc-directing §1a). An exclusion cites a capability card inside its scope.
+scene's visual strategy (fcc-directing §1a). A substitute inside the craft defaults (fcc-generation-planning, first Core decision) needs no card; a shot beyond the defaults cites a card qualifying that exact configuration.
 
 Size is *computed*: frame height at the subject's depth (F2) against the shot-scale table (CK-12.D1). Paired singles of
 an equal relationship match size and angle (CK-19.D1); a declared asymmetry is recorded.
@@ -108,5 +108,6 @@ an equal relationship match size and angle (CK-19.D1); a declared asymmetry is r
 - Generators do not take lens, height or light as reliable controls `[HY; 02B R-C1 cluster]`; geometry comes from
   previs renders or plates, and the generated frame is checked against the previs frame `[AI]`.
 - Provider limits (people per frame, partial figures, minimum distance, gaze control) are consulted from dated
-  capability cards at design time and the shot is re-covered rather than retried `[P1:15 RQ-11]`. They are never
-  written into this skill as craft rules `[P1:15 RM-PR5]`.
+  capability cards at design time and the shot is re-covered rather than retried `[P1:15 RQ-11]`. The craft defaults
+  (at most two people per generated shot, hand work as inserts) are the owner's production defaults and need no card;
+  cards are evidence for going beyond them `[owner 2026-12-01]`.

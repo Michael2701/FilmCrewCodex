@@ -48,11 +48,12 @@ arbitrary; repetition needs a reason too. -->
 | Beat | Planned instrument (insert · POV · OTS/dirty single · reveal · motivated move · depth staging · held still · other) | What it does for the beat | Carrier |
 |---|---|---|---|
 
-- **Excluded instruments:** an instrument the scene would use but cannot — each with the capability-card id, its date
-  and its EXACT scope from the provider-limit register (fcc-generation-planning `references/provider-notes.md` §6),
-  and what that scope still allows. No card id → not excluded.
+- **Departures from the craft defaults:** a generated shot beyond the defaults of generation planning (more than two
+  people, hand work in a wide shot, a person in a mirror) — each with the card that qualified that exact configuration
+  (fcc-generation-planning `references/provider-notes.md` §6). No card → stay inside the defaults with a substitute.
+  Removing a scripted person, object or action from the story (not covering it differently) is a reserved decision; every scripted element stays visible, implied or heard.
 
-| Instrument | Beat | Card id · date | Scope of the limit | What the scope still allows (the substitute used) |
+| Shot | Beat | Beyond the defaults how | Card id · date | Substitute if no card |
 |---|---|---|---|---|
 
 - **Repetition with a reason:** each repeated set-up, and each run of the same size on a carrier's turn beat, with its
@@ -138,8 +139,8 @@ priorities) · **Deliverable and check** · **Due before** (gate).
 
 ## §12 Self-check and lock  `[owner: fcc-directing]`
 - [ ] Every beat: event, understand, feel, visible correlate (CK-03.D1)
-- [ ] §1a filled before §7a: POV and eye height, scale arc, shared vs singles, instruments per beat, exclusions each
-      with a card id inside its scope, a reason for every repeated set-up or same-size run on a turn beat
+- [ ] §1a filled before §7a: POV and eye height, scale arc, shared vs singles, instruments per beat, every shot inside
+      the craft defaults or carded, a reason for every repeated set-up or same-size run on a turn beat
 - [ ] Every shot: beat, coverage role, before-state separate from event (CK-03.D2, CK-04.D2)
 - [ ] No screen-relative positions or gaze; every look names a world target (CK-18.D3)
 - [ ] §4 feasibility PASS, no UNKNOWN on blocking items (CK-09.D2)

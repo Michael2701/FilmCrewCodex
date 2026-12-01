@@ -44,16 +44,17 @@ by guessing; ask the owning skill.
 ## Core decisions
 | Decision | Default and why | Evaluate | If it fails |
 |---|---|---|---|
+| Coverage within the generator's limits | Design for the generator FIRST; craft defaults need no evidence: at most **two people per generated shot** (a table of four → singles, two-shots, over-shoulders, reactions); **hand work with small objects is an insert**, the person shown before or after without hands, the action read from posture and sound; complex action split or off screen. Beyond the defaults only with a card qualifying that exact configuration `[owner 2026-12-01]` | GS-D10; plan review | Redesign the coverage; never defend the composition with fix after fix |
 | Intent → spec | State what the audience must understand, then observable mechanics; adjectives do not reach the image `[P1:15 RM-P1, RQ-09]` | CK-31.D1; GS-D2 | Ask directing/performance for the missing beat |
 | Operation | `video.from-key` from an approved, locked start frame; `video.between-keys` when the end state matters (handoff, arrival, occluded set); `still.*` first for anything new `[P1:15 RQ-12; 06 §1.12]` | GS-D1 prerequisites | Change operation, or prepare the missing frame |
 | Method | One unit = one main action; split interactions into cuttable singles; re-cover rather than retry what the generator cannot hold `[P1:15 RM-ED3, RM-E4]` | GS-D2 primary; GS-D10 | Fallback route recorded before spend |
 | Timing | Beats inside the clip; clip ≥ cut + handles; reaction after its trigger `[P1:15 RM-P3, RQ-10]` | GS-D2; CK-25.D2 | Re-time or split |
 | State and gaze | Start state = ledger `state_in` (before the event); gaze targets are present world ids `[P1:15 RM-CS2, RM-E3]` | GS-D3/D4 | Fix ledger or spec, not the prompt |
 | Risk | Classify per unit; 3+ people, off-screen gaze with two faces, physical events, handoffs = high `[P1:15 RM-G1, RM-E4; 06 §1.16]` | GS-D10 | Add anticipated failures and fallback |
-| Provider limits | Cite dated, scoped T4 notes; never write them as rules `[P1:15 RQ-11, RQ-24, §8]`. Every rule derived from a limit is in the provider-limit register: card id, measured evidence, date, EXACT scope and what it still allows ("two people per generation pass" is not "two people per frame") `[RETRO-2 C§4, R4]` | GS-D8; review DD-12 | Re-qualify (fcc-model-qualification); restore an instrument cut outside the scope |
+| Provider limits | Dated, scoped T4 notes are evidence that can widen or narrow the craft defaults; simplifying never needs one (`references/provider-notes.md` §5–6) `[P1:15 RQ-11, §8; owner 2026-12-01]` | GS-D8; review DD-12 | Re-qualify before planning beyond the defaults |
 | Spend | Lock only reviewed inputs; estimate; dry-run the gate; spend only inside the delegation `[P1:15 RM-M1]` | GS-D5/D7; `python3 -I .fcc/runtime/fcc.py check` | Stop; escalate budget questions |
 | Attempt review | Whole frame, used interval, against acceptance criteria; metrics reject, people accept `[P1:15 RQ-14, RQ-21]` | attempt log | Classify and route |
-| Repair | Failure class → route; one changed variable with a written hypothesis; planning defects upstream; recoverable → post `[P1:15 RQ-13, RM-M3, RM-M4]` | GS-D6; G-RETRY | Method change or escalation packet |
+| Repair | Failure class → route; one changed variable with a hypothesis; planning defects upstream; recoverable → post; `model-limitation` or a repeated `behaviour-miss` → **redesign the coverage**, not another attempt. **Two failures → stop** (fcc-correction-loop stop 6) `[P1:15 RQ-13, RM-M3, RM-M4; owner 2026-12-01]` | GS-D6; G-RETRY | Redesign or escalation packet |
 
 Delegated (record in `decisions_applied`): operation, method, beat timing, references chosen from the approved pack,
 risk class, retry use within the limit, rejecting attempts, switching to a planned fallback. Reserved: budget increases,
@@ -61,21 +62,17 @@ anything changing story, dialogue, identity or the creative brief; a workaround 
 is a compromise the owner approves `[06 §6 rule 3]`.
 
 ## Gotchas
+- Defending scripted complexity (four at a table, objects hand to hand, a mirror) cost a segment for 9 frames.
+  Failing twice means the method is wrong `[owner 2026-12-01]`.
 - Regenerating from an unchanged spec repeats a planning defect; most the reference production rejections were behaviour failures that
   recurred until the plan changed `[P1:15 §2, §4.1]`.
 - Spend before inputs were locked was the largest waste (≈ 26 % superseded upstream, ≈ 45 % with pre-lock rejects)
   `[P1:15 §2, RM-M1]`.
-- Negative prompts did not remove an unwanted flame (4 of 4); `must_not` is a review criterion, not a prompt tactic
-  `[P1:EXP EXP-08-04]`.
-- Ordered clauses ("then") were still executed out of order; split shots or start+end frames worked `[P1:EXP EXP-08-01]`.
 - A limit seen on one model ("tail frame needs high resolution") was applied to all models; scope and date every note
   `[P1:EXP X-20, OS-04]`. The reverse also happens: a provider refused an end (tail) image at its lowest resolution,
   and the refusal surfaced only at the paid submit. Plan the resolution together with the method (start + end frames
   need the tier that accepts an end image) and make the free dry run show the provider's preflight `[RETRO-2 D§2 C3]`.
-- Large mixed reference sets blended identities; differently framed references re-framed the shot `[P1:EXP EXP-07-08]`.
-- Colour and exposure differences go to the grade, never to regeneration `[P1:15 RM-M4]`.
-- A new tool or method silently dropped the old method's checks; carry every check over or have it retired `[P1:15 RM-M2]`.
-- After an infrastructure failure, check the instrument's job ledger before resubmitting: double payment `[P1:EXP EXP-13-10]`.
+- Colour and exposure differences go to the grade, never to regeneration `[P1:15 RM-M4]`. More: `references/repair-and-regeneration.md` § Other gotchas.
 - An agent's pick is not "accepted"; only owner/director acceptance locks `[P1:15 RQ-21]`.
 - Long batches hide systematic defects; run the first item alone `[P1:15 RM-M5]`.
 - Shooting video before the scene's animatic with its lines fixes the plan lengths and the line onsets at the most
@@ -88,8 +85,9 @@ is a compromise the owner approves `[06 §6 rule 3]`.
 
 ## Procedure
 1. **Plan the scene.** Fill `generation_plan.yaml`: units in order, risk, method, estimate per unit, totals within the
-   delegation; choose the vertical-slice unit and take it to an accepted, cut-in shot first
-   (`references/risk-economics-and-gates.md`).
+   delegation. Check every unit against the craft defaults (Core decisions, first row) and redesign the coverage
+   before anything is generated. Then **pilot the 2–3 hardest units** through the whole path (frames, clip, cut)
+   and measure rejects and spend before planning the rest (`references/risk-economics-and-gates.md`).
 2. **Write each spec** from the locked upstream artifacts (`references/spec-writing.md`): intent, operation and method
    (`references/operations-and-methods.md`), start/end state from the ledger, beats with mechanics, behaviour,
    constraints, risk, provider notes (`references/provider-notes.md`), retry policy, estimate, acceptance.
@@ -101,8 +99,8 @@ is a compromise the owner approves `[06 §6 rule 3]`.
 6. **Review the attempt** against the spec; write the attempt log entry (observation, finding, failure class, origin).
 7. **Route** (`references/repair-and-regeneration.md`): accept → hand to editing; stochastic → retry within limit;
    behaviour miss → one changed variable with hypothesis; spec/planning/reference defect → correct the earliest
-   artifact, re-check, re-lock; recoverable → post; limit reached or two failures with a correct spec → fallback method
-   or escalation packet.
+   artifact, re-check, re-lock; recoverable → post; model limitation → redesign the coverage; two failures → stop
+   (fcc-correction-loop stop 6).
 8. **Self-check and hand off:** spec PASS, lock hash = spec inputs, attempt log complete, spend read from
    `analytics.spend`, unit status updated, waste classes tagged, lessons recorded as candidates.
 
